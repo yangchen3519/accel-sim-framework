@@ -1,0 +1,1203 @@
+	.target	sm_80
+
+	.elftype	@"ET_EXEC"
+
+
+//--------------------- .text._ZN3cub17CUB_300104_SM_8006detail11EmptyKernelIvEEvv --------------------------
+	.section	.text._ZN3cub17CUB_300104_SM_8006detail11EmptyKernelIvEEvv,"ax",@progbits
+	.sectioninfo	@"SHI_REGISTERS=4"
+	.align	128
+        .global         _ZN3cub17CUB_300104_SM_8006detail11EmptyKernelIvEEvv
+        .type           _ZN3cub17CUB_300104_SM_8006detail11EmptyKernelIvEEvv,@function
+        .size           _ZN3cub17CUB_300104_SM_8006detail11EmptyKernelIvEEvv,(.L_x_18 - _ZN3cub17CUB_300104_SM_8006detail11EmptyKernelIvEEvv)
+        .other          _ZN3cub17CUB_300104_SM_8006detail11EmptyKernelIvEEvv,@"STO_CUDA_ENTRY STV_DEFAULT"
+_ZN3cub17CUB_300104_SM_8006detail11EmptyKernelIvEEvv:
+.text._ZN3cub17CUB_300104_SM_8006detail11EmptyKernelIvEEvv:
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/cub/util_device.cuh", line 83
+        /*0000*/                   MOV R1, c[0x0][0x28] ;
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/cub/util_device.cuh", line 84
+        /*0010*/                   EXIT ;
+.L_x_0:
+        /*0020*/                   BRA `(.L_x_0);
+        /*0030*/                   NOP;
+        /*0040*/                   NOP;
+        /*0050*/                   NOP;
+        /*0060*/                   NOP;
+        /*0070*/                   NOP;
+        /*0080*/                   NOP;
+        /*0090*/                   NOP;
+        /*00a0*/                   NOP;
+        /*00b0*/                   NOP;
+        /*00c0*/                   NOP;
+        /*00d0*/                   NOP;
+        /*00e0*/                   NOP;
+        /*00f0*/                   NOP;
+.L_x_18:
+
+
+//--------------------- .text._Z16conflict_resolveiPmPi9Worklist2S1_S0_ --------------------------
+	.section	.text._Z16conflict_resolveiPmPi9Worklist2S1_S0_,"ax",@progbits
+	.sectioninfo	@"SHI_REGISTERS=18"
+	.align	128
+        .global         _Z16conflict_resolveiPmPi9Worklist2S1_S0_
+        .type           _Z16conflict_resolveiPmPi9Worklist2S1_S0_,@function
+        .size           _Z16conflict_resolveiPmPi9Worklist2S1_S0_,(.L_x_19 - _Z16conflict_resolveiPmPi9Worklist2S1_S0_)
+        .other          _Z16conflict_resolveiPmPi9Worklist2S1_S0_,@"STO_CUDA_ENTRY STV_DEFAULT"
+_Z16conflict_resolveiPmPi9Worklist2S1_S0_:
+.text._Z16conflict_resolveiPmPi9Worklist2S1_S0_:
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 38
+        /*0000*/                   IMAD.MOV.U32 R1, RZ, RZ, c[0x0][0x28] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/include/worklistc.h", line 116
+        /*0010*/                   MOV R3, c[0x0][0x194] ;
+        /*0020*/                   IMAD.MOV.U32 R2, RZ, RZ, c[0x0][0x190] ;
+        /*0030*/                   ULDC.64 UR4, c[0x0][0x118] ;
+        /*0040*/                   LDG.E R3, [R2.64] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 44
+        /*0050*/                   S2R R0, SR_CTAID.X ;
+        /*0060*/                   S2R R5, SR_TID.X ;
+        /*0070*/                   IMAD R0, R0, c[0x0][0x0], R5 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/include/worklistc.h", line 116
+        /*0080*/                   ISETP.GT.AND P0, PT, R3, R0, PT ;
+        /*0090*/              @!P0 EXIT ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/include/worklistc.h", line 118
+        /*00a0*/                   IMAD.MOV.U32 R3, RZ, RZ, 0x4 ;
+        /*00b0*/                   IMAD.WIDE R2, R0, R3, c[0x0][0x178] ;
+        /*00c0*/                   LDG.E R0, [R2.64] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 48
+        /*00d0*/                   IMAD.MOV.U32 R5, RZ, RZ, 0x8 ;
+        /*00e0*/                   IMAD.WIDE R4, R0, R5, c[0x0][0x168] ;
+        /*00f0*/                   LDG.E R6, [R4.64] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 49
+        /*0100*/                   LDG.E R9, [R4.64+0x8] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 50
+        /*0110*/                   ISETP.GE.AND P0, PT, R6, R9, PT ;
+        /*0120*/               @P0 EXIT ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 48
+        /*0130*/                   SHF.R.S32.HI R3, RZ, 0x1f, R0 ;
+        /*0140*/                   LEA R2, P0, R0, c[0x0][0x1b8], 0x2 ;
+        /*0150*/                   LEA.HI.X R3, R0, c[0x0][0x1bc], R3, 0x2, P0 ;
+        /*0160*/                   LDG.E R10, [R2.64] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 50
+        /*0170*/                   BSSY B0, `(.L_x_1) ;
+        /*0180*/                   MOV R8, R6 ;
+.L_x_3:
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 51
+        /*0190*/                   IMAD.MOV.U32 R15, RZ, RZ, 0x4 ;
+        /*01a0*/                   IMAD.WIDE R4, R8, R15, c[0x0][0x170] ;
+        /*01b0*/                   LDG.E R5, [R4.64] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 52
+        /*01c0*/                   IMAD.WIDE R6, R5, R15, c[0x0][0x1b8] ;
+        /*01d0*/                   LDG.E R7, [R6.64] ;
+        /*01e0*/                   ISETP.LT.AND P1, PT, R0, R5, PT ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 50
+        /*01f0*/                   IADD3 R8, R8, 0x1, RZ ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 52
+        /*0200*/                   ISETP.NE.AND P0, PT, R10, R7, PT ;
+        /*0210*/              @!P0 BRA P1, `(.L_x_2) ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 50
+        /*0220*/                   ISETP.GE.AND P0, PT, R8, R9, PT ;
+        /*0230*/              @!P0 BRA `(.L_x_3) ;
+        /*0240*/                   EXIT ;
+.L_x_2:
+        /*0250*/                   BSYNC B0 ;
+.L_x_1:
+	//## File "/usr/local/cuda/include/device_atomic_functions.hpp", line 107
+        /*0260*/                   S2R R5, SR_LANEID ;
+        /*0270*/                   VOTEU.ANY UR6, UPT, PT ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 54
+        /*0280*/                   IMAD.MOV.U32 R13, RZ, RZ, 0x80 ;
+	//## File "/usr/local/cuda/include/device_atomic_functions.hpp", line 107
+        /*0290*/                   FLO.U32 R10, UR6 ;
+        /*02a0*/                   MOV R4, c[0x0][0x1b0] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 54
+        /*02b0*/                   STG.E [R2.64], R13 ;
+	//## File "/usr/local/cuda/include/device_atomic_functions.hpp", line 107
+        /*02c0*/                   POPC R9, UR6 ;
+        /*02d0*/                   ISETP.EQ.U32.AND P0, PT, R10, R5, PT ;
+        /*02e0*/                   IMAD.MOV.U32 R5, RZ, RZ, c[0x0][0x1b4] ;
+        /*02f0*/               @P0 ATOMG.E.ADD.STRONG.GPU PT, R5, [R4.64], R9 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/include/worklistc.h", line 46
+        /*0300*/                   IMAD.MOV.U32 R7, RZ, RZ, c[0x0][0x1ac] ;
+        /*0310*/                   MOV R6, c[0x0][0x1a8] ;
+        /*0320*/                   LDG.E R7, [R6.64] ;
+	//## File "/usr/local/cuda/include/device_atomic_functions.hpp", line 107
+        /*0330*/                   S2R R11, SR_LTMASK ;
+        /*0340*/                   LOP3.LUT R11, R11, UR6, RZ, 0xc0, !PT ;
+        /*0350*/                   POPC R11, R11 ;
+        /*0360*/                   SHFL.IDX PT, R8, R5, R10, 0x1f ;
+        /*0370*/                   IADD3 R8, R8, R11, RZ ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/include/worklistc.h", line 46
+        /*0380*/                   ISETP.GE.AND P0, PT, R8, R7, PT ;
+        /*0390*/               @P0 EXIT ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/include/worklistc.h", line 48
+        /*03a0*/                   IMAD.WIDE R2, R8, R15, c[0x0][0x198] ;
+        /*03b0*/                   STG.E [R2.64], R0 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 61
+        /*03c0*/                   EXIT ;
+.L_x_4:
+        /*03d0*/                   BRA `(.L_x_4);
+        /*03e0*/                   NOP;
+        /*03f0*/                   NOP;
+        /*0400*/                   NOP;
+        /*0410*/                   NOP;
+        /*0420*/                   NOP;
+        /*0430*/                   NOP;
+        /*0440*/                   NOP;
+        /*0450*/                   NOP;
+        /*0460*/                   NOP;
+        /*0470*/                   NOP;
+.L_x_19:
+
+
+//--------------------- .text._Z9first_fitiPmPi9Worklist2S0_ --------------------------
+	.section	.text._Z9first_fitiPmPi9Worklist2S0_,"ax",@progbits
+	.sectioninfo	@"SHI_REGISTERS=32"
+	.align	128
+        .global         _Z9first_fitiPmPi9Worklist2S0_
+        .type           _Z9first_fitiPmPi9Worklist2S0_,@function
+        .size           _Z9first_fitiPmPi9Worklist2S0_,(.L_x_20 - _Z9first_fitiPmPi9Worklist2S0_)
+        .other          _Z9first_fitiPmPi9Worklist2S0_,@"STO_CUDA_ENTRY STV_DEFAULT"
+_Z9first_fitiPmPi9Worklist2S0_:
+.text._Z9first_fitiPmPi9Worklist2S0_:
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 10
+        /*0000*/                   IMAD.MOV.U32 R1, RZ, RZ, c[0x0][0x28] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/include/worklistc.h", line 116
+        /*0010*/                   IMAD.MOV.U32 R2, RZ, RZ, c[0x0][0x190] ;
+        /*0020*/                   ULDC.64 UR36, c[0x0][0x118] ;
+        /*0030*/                   IMAD.MOV.U32 R3, RZ, RZ, c[0x0][0x194] ;
+        /*0040*/                   IADD3 R1, R1, -0x88, RZ ;
+        /*0050*/                   LDG.E R2, [R2.64] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 13
+        /*0060*/                   S2R R5, SR_CTAID.X ;
+        /*0070*/                   S2R R0, SR_TID.X ;
+        /*0080*/                   IMAD R5, R5, c[0x0][0x0], R0 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/include/worklistc.h", line 116
+        /*0090*/                   ISETP.GT.AND P0, PT, R2, R5, PT ;
+        /*00a0*/              @!P0 EXIT ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/include/worklistc.h", line 118
+        /*00b0*/                   IMAD.MOV.U32 R16, RZ, RZ, 0x4 ;
+        /*00c0*/                   IMAD.WIDE R2, R5, R16, c[0x0][0x178] ;
+        /*00d0*/                   LDG.E R17, [R2.64] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 17
+        /*00e0*/                   IMAD.MOV.U32 R4, RZ, RZ, 0x8 ;
+        /*00f0*/                   IMAD.WIDE R4, R17, R4, c[0x0][0x168] ;
+        /*0100*/                   LDG.E R20, [R4.64] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 18
+        /*0110*/                   LDG.E R18, [R4.64+0x8] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 17
+        /*0120*/                   BSSY B0, `(.L_x_5) ;
+        /*0130*/                   SHF.R.S32.HI R0, RZ, 0x1f, R17 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 20
+        /*0140*/                   STL.U8 [R1], RZ ;
+        /*0150*/                   STL.U8 [R1+0x1], RZ ;
+        /*0160*/                   STL.U8 [R1+0x2], RZ ;
+        /*0170*/                   STL.U8 [R1+0x3], RZ ;
+        /*0180*/                   STL.U8 [R1+0x4], RZ ;
+        /*0190*/                   STL.U8 [R1+0x5], RZ ;
+        /*01a0*/                   STL.U8 [R1+0x6], RZ ;
+        /*01b0*/                   STL.U8 [R1+0x7], RZ ;
+        /*01c0*/                   STL.U8 [R1+0x8], RZ ;
+        /*01d0*/                   STL.U8 [R1+0x9], RZ ;
+        /*01e0*/                   STL.U8 [R1+0xa], RZ ;
+        /*01f0*/                   STL.U8 [R1+0xb], RZ ;
+        /*0200*/                   STL.U8 [R1+0xc], RZ ;
+        /*0210*/                   STL.U8 [R1+0xd], RZ ;
+        /*0220*/                   STL.U8 [R1+0xe], RZ ;
+        /*0230*/                   STL.U8 [R1+0xf], RZ ;
+        /*0240*/                   STL.U8 [R1+0x10], RZ ;
+        /*0250*/                   STL.U8 [R1+0x11], RZ ;
+        /*0260*/                   STL.U8 [R1+0x12], RZ ;
+        /*0270*/                   STL.U8 [R1+0x13], RZ ;
+        /*0280*/                   STL.U8 [R1+0x14], RZ ;
+        /*0290*/                   STL.U8 [R1+0x15], RZ ;
+        /*02a0*/                   STL.U8 [R1+0x16], RZ ;
+        /*02b0*/                   STL.U8 [R1+0x17], RZ ;
+        /*02c0*/                   STL.U8 [R1+0x18], RZ ;
+        /*02d0*/                   STL.U8 [R1+0x19], RZ ;
+        /*02e0*/                   STL.U8 [R1+0x1a], RZ ;
+        /*02f0*/                   STL.U8 [R1+0x1b], RZ ;
+        /*0300*/                   STL.U8 [R1+0x1c], RZ ;
+        /*0310*/                   STL.U8 [R1+0x1d], RZ ;
+        /*0320*/                   STL.U8 [R1+0x1e], RZ ;
+        /*0330*/                   STL.U8 [R1+0x1f], RZ ;
+        /*0340*/                   STL.U8 [R1+0x20], RZ ;
+        /*0350*/                   STL.U8 [R1+0x21], RZ ;
+        /*0360*/                   STL.U8 [R1+0x22], RZ ;
+        /*0370*/                   STL.U8 [R1+0x23], RZ ;
+        /*0380*/                   STL.U8 [R1+0x24], RZ ;
+        /*0390*/                   STL.U8 [R1+0x25], RZ ;
+        /*03a0*/                   STL.U8 [R1+0x26], RZ ;
+        /*03b0*/                   STL.U8 [R1+0x27], RZ ;
+        /*03c0*/                   STL.U8 [R1+0x28], RZ ;
+        /*03d0*/                   STL.U8 [R1+0x29], RZ ;
+        /*03e0*/                   STL.U8 [R1+0x2a], RZ ;
+        /*03f0*/                   STL.U8 [R1+0x2b], RZ ;
+        /*0400*/                   STL.U8 [R1+0x2c], RZ ;
+        /*0410*/                   STL.U8 [R1+0x2d], RZ ;
+        /*0420*/                   STL.U8 [R1+0x2e], RZ ;
+        /*0430*/                   STL.U8 [R1+0x2f], RZ ;
+        /*0440*/                   STL.U8 [R1+0x30], RZ ;
+        /*0450*/                   STL.U8 [R1+0x31], RZ ;
+        /*0460*/                   STL.U8 [R1+0x32], RZ ;
+        /*0470*/                   STL.U8 [R1+0x33], RZ ;
+        /*0480*/                   STL.U8 [R1+0x34], RZ ;
+        /*0490*/                   STL.U8 [R1+0x35], RZ ;
+        /*04a0*/                   STL.U8 [R1+0x36], RZ ;
+        /*04b0*/                   STL.U8 [R1+0x37], RZ ;
+        /*04c0*/                   STL.U8 [R1+0x38], RZ ;
+        /*04d0*/                   STL.U8 [R1+0x39], RZ ;
+        /*04e0*/                   STL.U8 [R1+0x3a], RZ ;
+        /*04f0*/                   STL.U8 [R1+0x3b], RZ ;
+        /*0500*/                   STL.U8 [R1+0x3c], RZ ;
+        /*0510*/                   STL.U8 [R1+0x3d], RZ ;
+        /*0520*/                   STL.U8 [R1+0x3e], RZ ;
+        /*0530*/                   STL.U8 [R1+0x3f], RZ ;
+        /*0540*/                   STL.U8 [R1+0x40], RZ ;
+        /*0550*/                   STL.U8 [R1+0x41], RZ ;
+        /*0560*/                   STL.U8 [R1+0x42], RZ ;
+        /*0570*/                   STL.U8 [R1+0x43], RZ ;
+        /*0580*/                   STL.U8 [R1+0x44], RZ ;
+        /*0590*/                   STL.U8 [R1+0x45], RZ ;
+        /*05a0*/                   STL.U8 [R1+0x46], RZ ;
+        /*05b0*/                   STL.U8 [R1+0x47], RZ ;
+        /*05c0*/                   STL.U8 [R1+0x48], RZ ;
+        /*05d0*/                   STL.U8 [R1+0x49], RZ ;
+        /*05e0*/                   STL.U8 [R1+0x4a], RZ ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 21
+        /*05f0*/                   ISETP.GT.AND P0, PT, R18, R20, PT ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 20
+        /*0600*/                   STL.U8 [R1+0x4b], RZ ;
+        /*0610*/                   STL.U8 [R1+0x4c], RZ ;
+        /*0620*/                   STL.U8 [R1+0x4d], RZ ;
+        /*0630*/                   STL.U8 [R1+0x4e], RZ ;
+        /*0640*/                   STL.U8 [R1+0x4f], RZ ;
+        /*0650*/                   STL.U8 [R1+0x50], RZ ;
+        /*0660*/                   STL.U8 [R1+0x51], RZ ;
+        /*0670*/                   STL.U8 [R1+0x52], RZ ;
+        /*0680*/                   STL.U8 [R1+0x53], RZ ;
+        /*0690*/                   STL.U8 [R1+0x54], RZ ;
+        /*06a0*/                   STL.U8 [R1+0x55], RZ ;
+        /*06b0*/                   STL.U8 [R1+0x56], RZ ;
+        /*06c0*/                   STL.U8 [R1+0x57], RZ ;
+        /*06d0*/                   STL.U8 [R1+0x58], RZ ;
+        /*06e0*/                   STL.U8 [R1+0x59], RZ ;
+        /*06f0*/                   STL.U8 [R1+0x5a], RZ ;
+        /*0700*/                   STL.U8 [R1+0x5b], RZ ;
+        /*0710*/                   STL.U8 [R1+0x5c], RZ ;
+        /*0720*/                   STL.U8 [R1+0x5d], RZ ;
+        /*0730*/                   STL.U8 [R1+0x5e], RZ ;
+        /*0740*/                   STL.U8 [R1+0x5f], RZ ;
+        /*0750*/                   STL.U8 [R1+0x60], RZ ;
+        /*0760*/                   STL.U8 [R1+0x61], RZ ;
+        /*0770*/                   STL.U8 [R1+0x62], RZ ;
+        /*0780*/                   STL.U8 [R1+0x63], RZ ;
+        /*0790*/                   STL.U8 [R1+0x64], RZ ;
+        /*07a0*/                   STL.U8 [R1+0x65], RZ ;
+        /*07b0*/                   STL.U8 [R1+0x66], RZ ;
+        /*07c0*/                   STL.U8 [R1+0x67], RZ ;
+        /*07d0*/                   STL.U8 [R1+0x68], RZ ;
+        /*07e0*/                   STL.U8 [R1+0x69], RZ ;
+        /*07f0*/                   STL.U8 [R1+0x6a], RZ ;
+        /*0800*/                   STL.U8 [R1+0x6b], RZ ;
+        /*0810*/                   STL.U8 [R1+0x6c], RZ ;
+        /*0820*/                   STL.U8 [R1+0x6d], RZ ;
+        /*0830*/                   STL.U8 [R1+0x6e], RZ ;
+        /*0840*/                   STL.U8 [R1+0x6f], RZ ;
+        /*0850*/                   STL.U8 [R1+0x70], RZ ;
+        /*0860*/                   STL.U8 [R1+0x71], RZ ;
+        /*0870*/                   STL.U8 [R1+0x72], RZ ;
+        /*0880*/                   STL.U8 [R1+0x73], RZ ;
+        /*0890*/                   STL.U8 [R1+0x74], RZ ;
+        /*08a0*/                   STL.U8 [R1+0x75], RZ ;
+        /*08b0*/                   STL.U8 [R1+0x76], RZ ;
+        /*08c0*/                   STL.U8 [R1+0x77], RZ ;
+        /*08d0*/                   STL.U8 [R1+0x78], RZ ;
+        /*08e0*/                   STL.U8 [R1+0x79], RZ ;
+        /*08f0*/                   STL.U8 [R1+0x7a], RZ ;
+        /*0900*/                   STL.U8 [R1+0x7b], RZ ;
+        /*0910*/                   STL.U8 [R1+0x7c], RZ ;
+        /*0920*/                   STL.U8 [R1+0x7d], RZ ;
+        /*0930*/                   STL.U8 [R1+0x7e], RZ ;
+        /*0940*/                   STL.U8 [R1+0x7f], RZ ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 21
+        /*0950*/              @!P0 BRA `(.L_x_6) ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 24
+        /*0960*/                   IMAD.IADD R2, R18, 0x1, -R20 ;
+        /*0970*/                   LOP3.LUT R3, RZ, R20, RZ, 0x33, !PT ;
+        /*0980*/                   BSSY B1, `(.L_x_7) ;
+        /*0990*/                   LOP3.LUT P0, R2, R2, 0x3, RZ, 0xc0, !PT ;
+        /*09a0*/                   IMAD.IADD R3, R18, 0x1, R3 ;
+        /*09b0*/                   ISETP.GE.U32.AND P1, PT, R3, 0x3, PT ;
+        /*09c0*/              @!P0 BRA `(.L_x_8) ;
+        /*09d0*/                   IMAD.MOV.U32 R6, RZ, RZ, R2 ;
+.L_x_9:
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 22
+        /*09e0*/                   IMAD.MOV.U32 R16, RZ, RZ, 0x4 ;
+        /*09f0*/                   IMAD.WIDE R4, R20, R16, c[0x0][0x170] ;
+        /*0a00*/                   LDG.E R3, [R4.64] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 23
+        /*0a10*/                   IMAD.WIDE R2, R3, R16, c[0x0][0x198] ;
+        /*0a20*/                   LDG.E R2, [R2.64] ;
+        /*0a30*/                   HFMA2.MMA R7, -RZ, RZ, 0, 5.9604644775390625e-08 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 21
+        /*0a40*/                   IADD3 R6, R6, -0x1, RZ ;
+        /*0a50*/                   IADD3 R20, R20, 0x1, RZ ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 24
+        /*0a60*/                   ISETP.NE.AND P0, PT, R2, 0x80, PT ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 25
+        /*0a70*/               @P0 PRMT R3, R7, 0x7610, R3 ;
+        /*0a80*/               @P0 IMAD.IADD R7, R1, 0x1, R2 ;
+        /*0a90*/               @P0 STL.U8 [R7], R3 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 21
+        /*0aa0*/                   ISETP.NE.AND P0, PT, R6, RZ, PT ;
+        /*0ab0*/               @P0 BRA `(.L_x_9) ;
+.L_x_8:
+        /*0ac0*/                   BSYNC B1 ;
+.L_x_7:
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 24
+        /*0ad0*/              @!P1 BRA `(.L_x_6) ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 21
+        /*0ae0*/                   IMAD.IADD R2, R18, 0x1, -R20 ;
+        /*0af0*/                   BSSY B1, `(.L_x_10) ;
+        /*0b00*/                   PLOP3.LUT P0, PT, PT, PT, PT, 0x80, 0x0 ;
+        /*0b10*/                   ISETP.GT.AND P1, PT, R2, 0xc, PT ;
+        /*0b20*/              @!P1 BRA `(.L_x_11) ;
+        /*0b30*/                   PLOP3.LUT P0, PT, PT, PT, PT, 0x8, 0x0 ;
+        /*0b40*/                   IADD3 R19, R18, -0xc, RZ ;
+.L_x_12:
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 22
+        /*0b50*/                   IMAD.MOV.U32 R16, RZ, RZ, 0x4 ;
+        /*0b60*/                   IMAD.WIDE R14, R20, R16, c[0x0][0x170] ;
+        /*0b70*/                   LDG.E R23, [R14.64] ;
+        /*0b80*/                   LDG.E R13, [R14.64+0x4] ;
+        /*0b90*/                   LDG.E R9, [R14.64+0x8] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 21
+        /*0ba0*/                   IADD3 R5, R20, 0x4, RZ ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 22
+        /*0bb0*/                   LDG.E R8, [R14.64+0xc] ;
+        /*0bc0*/                   IMAD.WIDE R4, R5, R16, c[0x0][0x170] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 21
+        /*0bd0*/                   IADD3 R7, R20, 0x8, RZ ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 22
+        /*0be0*/                   LDG.E R11, [R4.64] ;
+        /*0bf0*/                   IMAD.WIDE R6, R7, R16, c[0x0][0x170] ;
+        /*0c00*/                   LDG.E R10, [R4.64+0x8] ;
+        /*0c10*/                   LDG.E R12, [R4.64+0x4] ;
+        /*0c20*/                   LDG.E R22, [R4.64+0xc] ;
+        /*0c30*/                   LDG.E R27, [R6.64] ;
+        /*0c40*/                   LDG.E R3, [R6.64+0x4] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 21
+        /*0c50*/                   IADD3 R29, R20, 0xc, RZ ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 22
+        /*0c60*/                   LDG.E R24, [R6.64+0x8] ;
+        /*0c70*/                   IMAD.WIDE R28, R29, R16.reuse, c[0x0][0x170] ;
+        /*0c80*/                   LDG.E R26, [R6.64+0xc] ;
+        /*0c90*/                   LDG.E R25, [R28.64] ;
+        /*0ca0*/                   LDG.E R15, [R28.64+0x4] ;
+        /*0cb0*/                   LDG.E R14, [R28.64+0x8] ;
+        /*0cc0*/                   LDG.E R21, [R28.64+0xc] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 23
+        /*0cd0*/                   IMAD.WIDE R4, R23, R16, c[0x0][0x198] ;
+        /*0ce0*/                   LDG.E R2, [R4.64] ;
+        /*0cf0*/                   IMAD.WIDE R6, R9, R16, c[0x0][0x198] ;
+        /*0d00*/                   LDG.E R6, [R6.64] ;
+        /*0d10*/                   IMAD.WIDE R4, R13, R16, c[0x0][0x198] ;
+        /*0d20*/                   LDG.E R9, [R4.64] ;
+        /*0d30*/                   IMAD.WIDE R4, R8, R16, c[0x0][0x198] ;
+        /*0d40*/                   LDG.E R8, [R4.64] ;
+        /*0d50*/                   IMAD.WIDE R12, R12, R16, c[0x0][0x198] ;
+        /*0d60*/                   IMAD.WIDE R4, R11, R16, c[0x0][0x198] ;
+        /*0d70*/                   IMAD.WIDE R10, R10, R16.reuse, c[0x0][0x198] ;
+        /*0d80*/                   LDG.E R4, [R4.64] ;
+        /*0d90*/                   IMAD.WIDE R22, R22, R16.reuse, c[0x0][0x198] ;
+        /*0da0*/                   LDG.E R7, [R10.64] ;
+        /*0db0*/                   LDG.E R5, [R12.64] ;
+        /*0dc0*/                   IMAD.WIDE R10, R27, R16, c[0x0][0x198] ;
+        /*0dd0*/                   IMAD.WIDE R12, R3, R16.reuse, c[0x0][0x198] ;
+        /*0de0*/                   LDG.E R3, [R22.64] ;
+        /*0df0*/                   LDG.E R22, [R10.64] ;
+        /*0e00*/                   LDG.E R23, [R12.64] ;
+        /*0e10*/                   IMAD.WIDE R10, R24, R16, c[0x0][0x198] ;
+        /*0e20*/                   IMAD.WIDE R12, R26, R16.reuse, c[0x0][0x198] ;
+        /*0e30*/                   LDG.E R24, [R10.64] ;
+        /*0e40*/                   LDG.E R26, [R12.64] ;
+        /*0e50*/                   IMAD.WIDE R10, R25, R16, c[0x0][0x198] ;
+        /*0e60*/                   IMAD.WIDE R12, R15, R16.reuse, c[0x0][0x198] ;
+        /*0e70*/                   LDG.E R28, [R10.64] ;
+        /*0e80*/                   IMAD.WIDE R14, R14, R16, c[0x0][0x198] ;
+        /*0e90*/                   LDG.E R14, [R14.64] ;
+        /*0ea0*/                   IMAD.WIDE R10, R21, R16, c[0x0][0x198] ;
+        /*0eb0*/                   LDG.E R21, [R12.64] ;
+        /*0ec0*/                   LDG.E R25, [R10.64] ;
+        /*0ed0*/                   IMAD.MOV.U32 R27, RZ, RZ, 0x1 ;
+        /*0ee0*/                   IMAD.MOV.U32 R13, RZ, RZ, 0x1 ;
+        /*0ef0*/                   IMAD.MOV.U32 R12, RZ, RZ, 0x1 ;
+        /*0f00*/                   IMAD.MOV.U32 R15, RZ, RZ, 0x1 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 21
+        /*0f10*/                   IADD3 R20, R20, 0x10, RZ ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 24
+        /*0f20*/                   ISETP.NE.AND P1, PT, R2, 0x80, PT ;
+        /*0f30*/                   ISETP.NE.AND P5, PT, R6, 0x80, PT ;
+        /*0f40*/                   ISETP.NE.AND P4, PT, R9, 0x80, PT ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 25
+        /*0f50*/               @P1 IMAD.IADD R2, R1, 0x1, R2 ;
+        /*0f60*/               @P1 PRMT R11, R27, 0x7610, R11 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 24
+        /*0f70*/                   ISETP.NE.AND P6, PT, R8, 0x80, PT ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 25
+        /*0f80*/               @P4 IMAD.IADD R9, R1, 0x1, R9 ;
+        /*0f90*/               @P4 PRMT R10, R27, 0x7610, R10 ;
+        /*0fa0*/               @P1 STL.U8 [R2], R11 ;
+        /*0fb0*/               @P5 IADD3 R6, R1, R6, RZ ;
+        /*0fc0*/               @P4 STL.U8 [R9], R10 ;
+        /*0fd0*/               @P6 PRMT R2, R13, 0x7610, R2 ;
+        /*0fe0*/               @P6 IMAD.IADD R8, R1, 0x1, R8 ;
+        /*0ff0*/               @P5 STL.U8 [R6], R12 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 24
+        /*1000*/                   ISETP.NE.AND P1, PT, R4, 0x80, PT ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 25
+        /*1010*/               @P6 STL.U8 [R8], R2 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 24
+        /*1020*/                   ISETP.NE.AND P3, PT, R7, 0x80, PT ;
+        /*1030*/                   ISETP.NE.AND P2, PT, R5, 0x80, PT ;
+        /*1040*/                   IMAD.MOV.U32 R11, RZ, RZ, 0x1 ;
+        /*1050*/                   ISETP.NE.AND P6, PT, R3, 0x80, PT ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 25
+        /*1060*/               @P1 IMAD.IADD R4, R1, 0x1, R4 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 24
+        /*1070*/                   ISETP.NE.AND P4, PT, R22, 0x80, PT ;
+        /*1080*/                   ISETP.NE.AND P5, PT, R23, 0x80, PT ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 25
+        /*1090*/               @P2 IMAD.IADD R5, R1.reuse, 0x1, R5 ;
+        /*10a0*/                   HFMA2.MMA R8, -RZ, RZ, 0, 5.9604644775390625e-08 ;
+        /*10b0*/               @P3 IMAD.IADD R7, R1.reuse, 0x1, R7 ;
+        /*10c0*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x1 ;
+        /*10d0*/               @P6 IMAD.IADD R3, R1.reuse, 0x1, R3 ;
+        /*10e0*/               @P1 STL.U8 [R4], R11 ;
+        /*10f0*/                   IMAD.MOV.U32 R6, RZ, RZ, 0x1 ;
+        /*1100*/               @P4 IMAD.IADD R22, R1.reuse, 0x1, R22 ;
+        /*1110*/               @P2 STL.U8 [R5], R13 ;
+        /*1120*/               @P5 IMAD.IADD R23, R1, 0x1, R23 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 24
+        /*1130*/                   ISETP.NE.AND P1, PT, R24, 0x80, PT ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 25
+        /*1140*/               @P3 STL.U8 [R7], R15 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 24
+        /*1150*/                   ISETP.NE.AND P2, PT, R26, 0x80, PT ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 25
+        /*1160*/               @P6 STL.U8 [R3], R2 ;
+        /*1170*/               @P4 STL.U8 [R22], R6 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 24
+        /*1180*/                   ISETP.NE.AND P3, PT, R28, 0x80, PT ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 25
+        /*1190*/               @P5 STL.U8 [R23], R8 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 24
+        /*11a0*/                   ISETP.NE.AND P5, PT, R14, 0x80, PT ;
+        /*11b0*/                   ISETP.NE.AND P4, PT, R21, 0x80, PT ;
+        /*11c0*/                   ISETP.NE.AND P6, PT, R25, 0x80, PT ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 25
+        /*11d0*/               @P1 IMAD.IADD R24, R1, 0x1, R24 ;
+        /*11e0*/               @P3 IADD3 R28, R1.reuse, R28, RZ ;
+        /*11f0*/               @P2 IMAD.IADD R26, R1.reuse, 0x1, R26 ;
+        /*1200*/                   IMAD.MOV.U32 R3, RZ, RZ, 0x1 ;
+        /*1210*/               @P1 STL.U8 [R24], R12 ;
+        /*1220*/                   IMAD.MOV.U32 R7, RZ, RZ, 0x1 ;
+        /*1230*/               @P4 IMAD.IADD R21, R1.reuse, 0x1, R21 ;
+        /*1240*/               @P5 IMAD.IADD R14, R1, 0x1, R14 ;
+        /*1250*/               @P2 STL.U8 [R26], R13 ;
+        /*1260*/                   IMAD.MOV.U32 R4, RZ, RZ, 0x1 ;
+        /*1270*/               @P6 IMAD.IADD R25, R1, 0x1, R25 ;
+        /*1280*/               @P3 STL.U8 [R28], R2 ;
+        /*1290*/               @P4 STL.U8 [R21], R3 ;
+        /*12a0*/               @P5 STL.U8 [R14], R7 ;
+        /*12b0*/               @P6 STL.U8 [R25], R4 ;
+        /*12c0*/                   ISETP.GE.AND P1, PT, R20, R19, PT ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 21
+        /*12d0*/              @!P1 BRA `(.L_x_12) ;
+.L_x_11:
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 24
+        /*12e0*/                   BSYNC B1 ;
+.L_x_10:
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 21
+        /*12f0*/                   IMAD.IADD R2, R18, 0x1, -R20 ;
+        /*1300*/                   BSSY B1, `(.L_x_13) ;
+        /*1310*/                   ISETP.GT.AND P1, PT, R2, 0x4, PT ;
+        /*1320*/              @!P1 BRA `(.L_x_14) ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 22
+        /*1330*/                   IMAD.WIDE R8, R20, R16, c[0x0][0x170] ;
+        /*1340*/                   LDG.E R23, [R8.64] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 21
+        /*1350*/                   IADD3 R3, R20, 0x4, RZ ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 22
+        /*1360*/                   LDG.E R5, [R8.64+0x4] ;
+        /*1370*/                   IMAD.WIDE R24, R3, R16.reuse, c[0x0][0x170] ;
+        /*1380*/                   LDG.E R7, [R8.64+0x8] ;
+        /*1390*/                   LDG.E R11, [R8.64+0xc] ;
+        /*13a0*/                   LDG.E R13, [R24.64] ;
+        /*13b0*/                   LDG.E R19, [R24.64+0x4] ;
+        /*13c0*/                   LDG.E R15, [R24.64+0x8] ;
+        /*13d0*/                   LDG.E R21, [R24.64+0xc] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 23
+        /*13e0*/                   IMAD.WIDE R22, R23, R16, c[0x0][0x198] ;
+        /*13f0*/                   LDG.E R2, [R22.64] ;
+        /*1400*/                   IMAD.WIDE R4, R5, R16, c[0x0][0x198] ;
+        /*1410*/                   IMAD.WIDE R6, R7, R16.reuse, c[0x0][0x198] ;
+        /*1420*/                   LDG.E R4, [R4.64] ;
+        /*1430*/                   IMAD.WIDE R8, R11, R16.reuse, c[0x0][0x198] ;
+        /*1440*/                   LDG.E R6, [R6.64] ;
+        /*1450*/                   IMAD.WIDE R10, R13, R16.reuse, c[0x0][0x198] ;
+        /*1460*/                   LDG.E R8, [R8.64] ;
+        /*1470*/                   IMAD.WIDE R12, R19, R16, c[0x0][0x198] ;
+        /*1480*/                   LDG.E R10, [R10.64] ;
+        /*1490*/                   IMAD.WIDE R14, R15, R16.reuse, c[0x0][0x198] ;
+        /*14a0*/                   LDG.E R12, [R12.64] ;
+        /*14b0*/                   IMAD.WIDE R20, R21, R16, c[0x0][0x198] ;
+        /*14c0*/                   LDG.E R14, [R14.64] ;
+        /*14d0*/                   LDG.E R20, [R20.64] ;
+        /*14e0*/                   IMAD.MOV.U32 R5, RZ, RZ, 0x1 ;
+        /*14f0*/                   IMAD.MOV.U32 R11, RZ, RZ, 0x1 ;
+        /*1500*/                   IMAD.MOV.U32 R7, RZ, RZ, 0x1 ;
+        /*1510*/                   IMAD.MOV.U32 R9, RZ, RZ, 0x1 ;
+        /*1520*/                   IMAD.MOV.U32 R13, RZ, RZ, 0x1 ;
+        /*1530*/                   IMAD.MOV.U32 R15, RZ, RZ, 0x1 ;
+        /*1540*/                   IMAD.MOV.U32 R19, RZ, RZ, 0x1 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 24
+        /*1550*/                   ISETP.NE.AND P2, PT, R2, 0x80, PT ;
+        /*1560*/                   ISETP.NE.AND P1, PT, R4, 0x80, PT ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 25
+        /*1570*/               @P2 IMAD.IADD R2, R1, 0x1, R2 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 24
+        /*1580*/                   ISETP.NE.AND P0, PT, R6, 0x80, PT ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 25
+        /*1590*/               @P2 STL.U8 [R2], R5 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 24
+        /*15a0*/                   ISETP.NE.AND P2, PT, R8, 0x80, PT ;
+        /*15b0*/                   ISETP.NE.AND P3, PT, R10, 0x80, PT ;
+        /*15c0*/                   ISETP.NE.AND P4, PT, R12, 0x80, PT ;
+        /*15d0*/                   ISETP.NE.AND P5, PT, R14, 0x80, PT ;
+        /*15e0*/                   ISETP.NE.AND P6, PT, R20, 0x80, PT ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 25
+        /*15f0*/               @P0 IMAD.IADD R6, R1.reuse, 0x1, R6 ;
+        /*1600*/               @P1 IADD3 R4, R1, R4, RZ ;
+        /*1610*/               @P2 IMAD.IADD R8, R1, 0x1, R8 ;
+        /*1620*/               @P2 PRMT R5, R11, 0x7610, R5 ;
+        /*1630*/               @P3 IMAD.IADD R10, R1.reuse, 0x1, R10 ;
+        /*1640*/               @P4 IMAD.IADD R12, R1.reuse, 0x1, R12 ;
+        /*1650*/               @P1 STL.U8 [R4], R7 ;
+        /*1660*/               @P5 IADD3 R14, R1, R14, RZ ;
+        /*1670*/               @P0 STL.U8 [R6], R9 ;
+        /*1680*/               @P6 IMAD.IADD R2, R1, 0x1, R20 ;
+        /*1690*/               @P2 STL.U8 [R8], R5 ;
+        /*16a0*/               @P3 STL.U8 [R10], R11 ;
+        /*16b0*/               @P4 STL.U8 [R12], R13 ;
+        /*16c0*/               @P5 STL.U8 [R14], R15 ;
+        /*16d0*/               @P6 STL.U8 [R2], R19 ;
+        /*16e0*/                   PLOP3.LUT P0, PT, PT, PT, PT, 0x8, 0x0 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 21
+        /*16f0*/                   IADD3 R20, R3, 0x4, RZ ;
+.L_x_14:
+        /*1700*/                   BSYNC B1 ;
+.L_x_13:
+        /*1710*/                   ISETP.LT.OR P0, PT, R20, R18, P0 ;
+        /*1720*/              @!P0 BRA `(.L_x_6) ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 22
+        /*1730*/                   IMAD.WIDE R20, R20, R16, c[0x0][0x170] ;
+        /*1740*/                   LDG.E R3, [R20.64] ;
+        /*1750*/                   LDG.E R5, [R20.64+0x4] ;
+        /*1760*/                   LDG.E R7, [R20.64+0x8] ;
+        /*1770*/                   LDG.E R9, [R20.64+0xc] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 23
+        /*1780*/                   IMAD.WIDE R2, R3, R16, c[0x0][0x198] ;
+        /*1790*/                   IMAD.WIDE R4, R5, R16.reuse, c[0x0][0x198] ;
+        /*17a0*/                   LDG.E R2, [R2.64] ;
+        /*17b0*/                   IMAD.WIDE R6, R7, R16.reuse, c[0x0][0x198] ;
+        /*17c0*/                   LDG.E R4, [R4.64] ;
+        /*17d0*/                   IMAD.WIDE R8, R9, R16, c[0x0][0x198] ;
+        /*17e0*/                   LDG.E R6, [R6.64] ;
+        /*17f0*/                   LDG.E R8, [R8.64] ;
+        /*1800*/                   IMAD.MOV.U32 R10, RZ, RZ, 0x1 ;
+        /*1810*/                   IMAD.MOV.U32 R11, RZ, RZ, 0x1 ;
+        /*1820*/                   IMAD.MOV.U32 R12, RZ, RZ, 0x1 ;
+        /*1830*/                   IMAD.MOV.U32 R13, RZ, RZ, 0x1 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 24
+        /*1840*/                   ISETP.NE.AND P0, PT, R2, 0x80, PT ;
+        /*1850*/                   ISETP.NE.AND P1, PT, R4, 0x80, PT ;
+        /*1860*/                   ISETP.NE.AND P2, PT, R6, 0x80, PT ;
+        /*1870*/                   ISETP.NE.AND P3, PT, R8, 0x80, PT ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 25
+        /*1880*/               @P0 IMAD.IADD R2, R1, 0x1, R2 ;
+        /*1890*/               @P0 PRMT R3, R10, 0x7610, R3 ;
+        /*18a0*/               @P1 PRMT R5, R11, 0x7610, R5 ;
+        /*18b0*/               @P1 IMAD.IADD R4, R1.reuse, 0x1, R4 ;
+        /*18c0*/               @P2 PRMT R7, R12, 0x7610, R7 ;
+        /*18d0*/               @P2 IMAD.IADD R6, R1, 0x1, R6 ;
+        /*18e0*/               @P0 STL.U8 [R2], R3 ;
+        /*18f0*/               @P3 PRMT R9, R13, 0x7610, R9 ;
+        /*1900*/               @P3 IADD3 R8, R1, R8, RZ ;
+        /*1910*/               @P1 STL.U8 [R4], R5 ;
+        /*1920*/               @P2 STL.U8 [R6], R7 ;
+        /*1930*/               @P3 STL.U8 [R8], R9 ;
+.L_x_6:
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 21
+        /*1940*/                   BSYNC B0 ;
+.L_x_5:
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 29
+        /*1950*/                   LDL.U8 R2, [R1] ;
+        /*1960*/                   BSSY B6, `(.L_x_15) ;
+        /*1970*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*1980*/                   IMAD.MOV.U32 R2, RZ, RZ, RZ ;
+        /*1990*/              @!P0 BRA `(.L_x_16) ;
+        /*19a0*/                   LDL.U8 R2, [R1+0x1] ;
+        /*19b0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*19c0*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x1 ;
+        /*19d0*/              @!P0 BRA `(.L_x_16) ;
+        /*19e0*/                   LDL.U8 R2, [R1+0x2] ;
+        /*19f0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*1a00*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x2 ;
+        /*1a10*/              @!P0 BRA `(.L_x_16) ;
+        /*1a20*/                   LDL.U8 R2, [R1+0x3] ;
+        /*1a30*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*1a40*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x3 ;
+        /*1a50*/              @!P0 BRA `(.L_x_16) ;
+        /*1a60*/                   LDL.U8 R2, [R1+0x4] ;
+        /*1a70*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*1a80*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x4 ;
+        /*1a90*/              @!P0 BRA `(.L_x_16) ;
+        /*1aa0*/                   LDL.U8 R2, [R1+0x5] ;
+        /*1ab0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*1ac0*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x5 ;
+        /*1ad0*/              @!P0 BRA `(.L_x_16) ;
+        /*1ae0*/                   LDL.U8 R2, [R1+0x6] ;
+        /*1af0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*1b00*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x6 ;
+        /*1b10*/              @!P0 BRA `(.L_x_16) ;
+        /*1b20*/                   LDL.U8 R2, [R1+0x7] ;
+        /*1b30*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*1b40*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x7 ;
+        /*1b50*/              @!P0 BRA `(.L_x_16) ;
+        /*1b60*/                   LDL.U8 R2, [R1+0x8] ;
+        /*1b70*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*1b80*/                   HFMA2.MMA R2, -RZ, RZ, 0, 4.76837158203125e-07 ;
+        /*1b90*/              @!P0 BRA `(.L_x_16) ;
+        /*1ba0*/                   LDL.U8 R2, [R1+0x9] ;
+        /*1bb0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*1bc0*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x9 ;
+        /*1bd0*/              @!P0 BRA `(.L_x_16) ;
+        /*1be0*/                   LDL.U8 R2, [R1+0xa] ;
+        /*1bf0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*1c00*/                   IMAD.MOV.U32 R2, RZ, RZ, 0xa ;
+        /*1c10*/              @!P0 BRA `(.L_x_16) ;
+        /*1c20*/                   LDL.U8 R2, [R1+0xb] ;
+        /*1c30*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*1c40*/                   IMAD.MOV.U32 R2, RZ, RZ, 0xb ;
+        /*1c50*/              @!P0 BRA `(.L_x_16) ;
+        /*1c60*/                   LDL.U8 R2, [R1+0xc] ;
+        /*1c70*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*1c80*/                   IMAD.MOV.U32 R2, RZ, RZ, 0xc ;
+        /*1c90*/              @!P0 BRA `(.L_x_16) ;
+        /*1ca0*/                   LDL.U8 R2, [R1+0xd] ;
+        /*1cb0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*1cc0*/                   IMAD.MOV.U32 R2, RZ, RZ, 0xd ;
+        /*1cd0*/              @!P0 BRA `(.L_x_16) ;
+        /*1ce0*/                   LDL.U8 R2, [R1+0xe] ;
+        /*1cf0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*1d00*/                   IMAD.MOV.U32 R2, RZ, RZ, 0xe ;
+        /*1d10*/              @!P0 BRA `(.L_x_16) ;
+        /*1d20*/                   LDL.U8 R2, [R1+0xf] ;
+        /*1d30*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*1d40*/                   IMAD.MOV.U32 R2, RZ, RZ, 0xf ;
+        /*1d50*/              @!P0 BRA `(.L_x_16) ;
+        /*1d60*/                   LDL.U8 R2, [R1+0x10] ;
+        /*1d70*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*1d80*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x10 ;
+        /*1d90*/              @!P0 BRA `(.L_x_16) ;
+        /*1da0*/                   LDL.U8 R2, [R1+0x11] ;
+        /*1db0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*1dc0*/                   MOV R2, 0x11 ;
+        /*1dd0*/              @!P0 BRA `(.L_x_16) ;
+        /*1de0*/                   LDL.U8 R2, [R1+0x12] ;
+        /*1df0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*1e00*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x12 ;
+        /*1e10*/              @!P0 BRA `(.L_x_16) ;
+        /*1e20*/                   LDL.U8 R2, [R1+0x13] ;
+        /*1e30*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*1e40*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x13 ;
+        /*1e50*/              @!P0 BRA `(.L_x_16) ;
+        /*1e60*/                   LDL.U8 R2, [R1+0x14] ;
+        /*1e70*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*1e80*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x14 ;
+        /*1e90*/              @!P0 BRA `(.L_x_16) ;
+        /*1ea0*/                   LDL.U8 R2, [R1+0x15] ;
+        /*1eb0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*1ec0*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x15 ;
+        /*1ed0*/              @!P0 BRA `(.L_x_16) ;
+        /*1ee0*/                   LDL.U8 R2, [R1+0x16] ;
+        /*1ef0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*1f00*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x16 ;
+        /*1f10*/              @!P0 BRA `(.L_x_16) ;
+        /*1f20*/                   LDL.U8 R2, [R1+0x17] ;
+        /*1f30*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*1f40*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x17 ;
+        /*1f50*/              @!P0 BRA `(.L_x_16) ;
+        /*1f60*/                   LDL.U8 R2, [R1+0x18] ;
+        /*1f70*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*1f80*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x18 ;
+        /*1f90*/              @!P0 BRA `(.L_x_16) ;
+        /*1fa0*/                   LDL.U8 R2, [R1+0x19] ;
+        /*1fb0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*1fc0*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x19 ;
+        /*1fd0*/              @!P0 BRA `(.L_x_16) ;
+        /*1fe0*/                   LDL.U8 R2, [R1+0x1a] ;
+        /*1ff0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2000*/                   HFMA2.MMA R2, -RZ, RZ, 0, 1.54972076416015625e-06 ;
+        /*2010*/              @!P0 BRA `(.L_x_16) ;
+        /*2020*/                   LDL.U8 R2, [R1+0x1b] ;
+        /*2030*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2040*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x1b ;
+        /*2050*/              @!P0 BRA `(.L_x_16) ;
+        /*2060*/                   LDL.U8 R2, [R1+0x1c] ;
+        /*2070*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2080*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x1c ;
+        /*2090*/              @!P0 BRA `(.L_x_16) ;
+        /*20a0*/                   LDL.U8 R2, [R1+0x1d] ;
+        /*20b0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*20c0*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x1d ;
+        /*20d0*/              @!P0 BRA `(.L_x_16) ;
+        /*20e0*/                   LDL.U8 R2, [R1+0x1e] ;
+        /*20f0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2100*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x1e ;
+        /*2110*/              @!P0 BRA `(.L_x_16) ;
+        /*2120*/                   LDL.U8 R2, [R1+0x1f] ;
+        /*2130*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2140*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x1f ;
+        /*2150*/              @!P0 BRA `(.L_x_16) ;
+        /*2160*/                   LDL.U8 R2, [R1+0x20] ;
+        /*2170*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2180*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x20 ;
+        /*2190*/              @!P0 BRA `(.L_x_16) ;
+        /*21a0*/                   LDL.U8 R2, [R1+0x21] ;
+        /*21b0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*21c0*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x21 ;
+        /*21d0*/              @!P0 BRA `(.L_x_16) ;
+        /*21e0*/                   LDL.U8 R2, [R1+0x22] ;
+        /*21f0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2200*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x22 ;
+        /*2210*/              @!P0 BRA `(.L_x_16) ;
+        /*2220*/                   LDL.U8 R2, [R1+0x23] ;
+        /*2230*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2240*/                   MOV R2, 0x23 ;
+        /*2250*/              @!P0 BRA `(.L_x_16) ;
+        /*2260*/                   LDL.U8 R2, [R1+0x24] ;
+        /*2270*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2280*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x24 ;
+        /*2290*/              @!P0 BRA `(.L_x_16) ;
+        /*22a0*/                   LDL.U8 R2, [R1+0x25] ;
+        /*22b0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*22c0*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x25 ;
+        /*22d0*/              @!P0 BRA `(.L_x_16) ;
+        /*22e0*/                   LDL.U8 R2, [R1+0x26] ;
+        /*22f0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2300*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x26 ;
+        /*2310*/              @!P0 BRA `(.L_x_16) ;
+        /*2320*/                   LDL.U8 R2, [R1+0x27] ;
+        /*2330*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2340*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x27 ;
+        /*2350*/              @!P0 BRA `(.L_x_16) ;
+        /*2360*/                   LDL.U8 R2, [R1+0x28] ;
+        /*2370*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2380*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x28 ;
+        /*2390*/              @!P0 BRA `(.L_x_16) ;
+        /*23a0*/                   LDL.U8 R2, [R1+0x29] ;
+        /*23b0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*23c0*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x29 ;
+        /*23d0*/              @!P0 BRA `(.L_x_16) ;
+        /*23e0*/                   LDL.U8 R2, [R1+0x2a] ;
+        /*23f0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2400*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x2a ;
+        /*2410*/              @!P0 BRA `(.L_x_16) ;
+        /*2420*/                   LDL.U8 R2, [R1+0x2b] ;
+        /*2430*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2440*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x2b ;
+        /*2450*/              @!P0 BRA `(.L_x_16) ;
+        /*2460*/                   LDL.U8 R2, [R1+0x2c] ;
+        /*2470*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2480*/                   HFMA2.MMA R2, -RZ, RZ, 0, 2.6226043701171875e-06 ;
+        /*2490*/              @!P0 BRA `(.L_x_16) ;
+        /*24a0*/                   LDL.U8 R2, [R1+0x2d] ;
+        /*24b0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*24c0*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x2d ;
+        /*24d0*/              @!P0 BRA `(.L_x_16) ;
+        /*24e0*/                   LDL.U8 R2, [R1+0x2e] ;
+        /*24f0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2500*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x2e ;
+        /*2510*/              @!P0 BRA `(.L_x_16) ;
+        /*2520*/                   LDL.U8 R2, [R1+0x2f] ;
+        /*2530*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2540*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x2f ;
+        /*2550*/              @!P0 BRA `(.L_x_16) ;
+        /*2560*/                   LDL.U8 R2, [R1+0x30] ;
+        /*2570*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2580*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x30 ;
+        /*2590*/              @!P0 BRA `(.L_x_16) ;
+        /*25a0*/                   LDL.U8 R2, [R1+0x31] ;
+        /*25b0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*25c0*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x31 ;
+        /*25d0*/              @!P0 BRA `(.L_x_16) ;
+        /*25e0*/                   LDL.U8 R2, [R1+0x32] ;
+        /*25f0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2600*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x32 ;
+        /*2610*/              @!P0 BRA `(.L_x_16) ;
+        /*2620*/                   LDL.U8 R2, [R1+0x33] ;
+        /*2630*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2640*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x33 ;
+        /*2650*/              @!P0 BRA `(.L_x_16) ;
+        /*2660*/                   LDL.U8 R2, [R1+0x34] ;
+        /*2670*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2680*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x34 ;
+        /*2690*/              @!P0 BRA `(.L_x_16) ;
+        /*26a0*/                   LDL.U8 R2, [R1+0x35] ;
+        /*26b0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*26c0*/                   MOV R2, 0x35 ;
+        /*26d0*/              @!P0 BRA `(.L_x_16) ;
+        /*26e0*/                   LDL.U8 R2, [R1+0x36] ;
+        /*26f0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2700*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x36 ;
+        /*2710*/              @!P0 BRA `(.L_x_16) ;
+        /*2720*/                   LDL.U8 R2, [R1+0x37] ;
+        /*2730*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2740*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x37 ;
+        /*2750*/              @!P0 BRA `(.L_x_16) ;
+        /*2760*/                   LDL.U8 R2, [R1+0x38] ;
+        /*2770*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2780*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x38 ;
+        /*2790*/              @!P0 BRA `(.L_x_16) ;
+        /*27a0*/                   LDL.U8 R2, [R1+0x39] ;
+        /*27b0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*27c0*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x39 ;
+        /*27d0*/              @!P0 BRA `(.L_x_16) ;
+        /*27e0*/                   LDL.U8 R2, [R1+0x3a] ;
+        /*27f0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2800*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x3a ;
+        /*2810*/              @!P0 BRA `(.L_x_16) ;
+        /*2820*/                   LDL.U8 R2, [R1+0x3b] ;
+        /*2830*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2840*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x3b ;
+        /*2850*/              @!P0 BRA `(.L_x_16) ;
+        /*2860*/                   LDL.U8 R2, [R1+0x3c] ;
+        /*2870*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2880*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x3c ;
+        /*2890*/              @!P0 BRA `(.L_x_16) ;
+        /*28a0*/                   LDL.U8 R2, [R1+0x3d] ;
+        /*28b0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*28c0*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x3d ;
+        /*28d0*/              @!P0 BRA `(.L_x_16) ;
+        /*28e0*/                   LDL.U8 R2, [R1+0x3e] ;
+        /*28f0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2900*/                   HFMA2.MMA R2, -RZ, RZ, 0, 3.69548797607421875e-06 ;
+        /*2910*/              @!P0 BRA `(.L_x_16) ;
+        /*2920*/                   LDL.U8 R2, [R1+0x3f] ;
+        /*2930*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2940*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x3f ;
+        /*2950*/              @!P0 BRA `(.L_x_16) ;
+        /*2960*/                   LDL.U8 R2, [R1+0x40] ;
+        /*2970*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2980*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x40 ;
+        /*2990*/              @!P0 BRA `(.L_x_16) ;
+        /*29a0*/                   LDL.U8 R2, [R1+0x41] ;
+        /*29b0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*29c0*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x41 ;
+        /*29d0*/              @!P0 BRA `(.L_x_16) ;
+        /*29e0*/                   LDL.U8 R2, [R1+0x42] ;
+        /*29f0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2a00*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x42 ;
+        /*2a10*/              @!P0 BRA `(.L_x_16) ;
+        /*2a20*/                   LDL.U8 R2, [R1+0x43] ;
+        /*2a30*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2a40*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x43 ;
+        /*2a50*/              @!P0 BRA `(.L_x_16) ;
+        /*2a60*/                   LDL.U8 R2, [R1+0x44] ;
+        /*2a70*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2a80*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x44 ;
+        /*2a90*/              @!P0 BRA `(.L_x_16) ;
+        /*2aa0*/                   LDL.U8 R2, [R1+0x45] ;
+        /*2ab0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2ac0*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x45 ;
+        /*2ad0*/              @!P0 BRA `(.L_x_16) ;
+        /*2ae0*/                   LDL.U8 R2, [R1+0x46] ;
+        /*2af0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2b00*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x46 ;
+        /*2b10*/              @!P0 BRA `(.L_x_16) ;
+        /*2b20*/                   LDL.U8 R2, [R1+0x47] ;
+        /*2b30*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2b40*/                   MOV R2, 0x47 ;
+        /*2b50*/              @!P0 BRA `(.L_x_16) ;
+        /*2b60*/                   LDL.U8 R2, [R1+0x48] ;
+        /*2b70*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2b80*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x48 ;
+        /*2b90*/              @!P0 BRA `(.L_x_16) ;
+        /*2ba0*/                   LDL.U8 R2, [R1+0x49] ;
+        /*2bb0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2bc0*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x49 ;
+        /*2bd0*/              @!P0 BRA `(.L_x_16) ;
+        /*2be0*/                   LDL.U8 R2, [R1+0x4a] ;
+        /*2bf0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2c00*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x4a ;
+        /*2c10*/              @!P0 BRA `(.L_x_16) ;
+        /*2c20*/                   LDL.U8 R2, [R1+0x4b] ;
+        /*2c30*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2c40*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x4b ;
+        /*2c50*/              @!P0 BRA `(.L_x_16) ;
+        /*2c60*/                   LDL.U8 R2, [R1+0x4c] ;
+        /*2c70*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2c80*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x4c ;
+        /*2c90*/              @!P0 BRA `(.L_x_16) ;
+        /*2ca0*/                   LDL.U8 R2, [R1+0x4d] ;
+        /*2cb0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2cc0*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x4d ;
+        /*2cd0*/              @!P0 BRA `(.L_x_16) ;
+        /*2ce0*/                   LDL.U8 R2, [R1+0x4e] ;
+        /*2cf0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2d00*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x4e ;
+        /*2d10*/              @!P0 BRA `(.L_x_16) ;
+        /*2d20*/                   LDL.U8 R2, [R1+0x4f] ;
+        /*2d30*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2d40*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x4f ;
+        /*2d50*/              @!P0 BRA `(.L_x_16) ;
+        /*2d60*/                   LDL.U8 R2, [R1+0x50] ;
+        /*2d70*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2d80*/                   HFMA2.MMA R2, -RZ, RZ, 0, 4.76837158203125e-06 ;
+        /*2d90*/              @!P0 BRA `(.L_x_16) ;
+        /*2da0*/                   LDL.U8 R2, [R1+0x51] ;
+        /*2db0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2dc0*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x51 ;
+        /*2dd0*/              @!P0 BRA `(.L_x_16) ;
+        /*2de0*/                   LDL.U8 R2, [R1+0x52] ;
+        /*2df0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2e00*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x52 ;
+        /*2e10*/              @!P0 BRA `(.L_x_16) ;
+        /*2e20*/                   LDL.U8 R2, [R1+0x53] ;
+        /*2e30*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2e40*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x53 ;
+        /*2e50*/              @!P0 BRA `(.L_x_16) ;
+        /*2e60*/                   LDL.U8 R2, [R1+0x54] ;
+        /*2e70*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2e80*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x54 ;
+        /*2e90*/              @!P0 BRA `(.L_x_16) ;
+        /*2ea0*/                   LDL.U8 R2, [R1+0x55] ;
+        /*2eb0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2ec0*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x55 ;
+        /*2ed0*/              @!P0 BRA `(.L_x_16) ;
+        /*2ee0*/                   LDL.U8 R2, [R1+0x56] ;
+        /*2ef0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2f00*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x56 ;
+        /*2f10*/              @!P0 BRA `(.L_x_16) ;
+        /*2f20*/                   LDL.U8 R2, [R1+0x57] ;
+        /*2f30*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2f40*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x57 ;
+        /*2f50*/              @!P0 BRA `(.L_x_16) ;
+        /*2f60*/                   LDL.U8 R2, [R1+0x58] ;
+        /*2f70*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2f80*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x58 ;
+        /*2f90*/              @!P0 BRA `(.L_x_16) ;
+        /*2fa0*/                   LDL.U8 R2, [R1+0x59] ;
+        /*2fb0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*2fc0*/                   MOV R2, 0x59 ;
+        /*2fd0*/              @!P0 BRA `(.L_x_16) ;
+        /*2fe0*/                   LDL.U8 R2, [R1+0x5a] ;
+        /*2ff0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*3000*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x5a ;
+        /*3010*/              @!P0 BRA `(.L_x_16) ;
+        /*3020*/                   LDL.U8 R2, [R1+0x5b] ;
+        /*3030*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*3040*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x5b ;
+        /*3050*/              @!P0 BRA `(.L_x_16) ;
+        /*3060*/                   LDL.U8 R2, [R1+0x5c] ;
+        /*3070*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*3080*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x5c ;
+        /*3090*/              @!P0 BRA `(.L_x_16) ;
+        /*30a0*/                   LDL.U8 R2, [R1+0x5d] ;
+        /*30b0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*30c0*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x5d ;
+        /*30d0*/              @!P0 BRA `(.L_x_16) ;
+        /*30e0*/                   LDL.U8 R2, [R1+0x5e] ;
+        /*30f0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*3100*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x5e ;
+        /*3110*/              @!P0 BRA `(.L_x_16) ;
+        /*3120*/                   LDL.U8 R2, [R1+0x5f] ;
+        /*3130*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*3140*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x5f ;
+        /*3150*/              @!P0 BRA `(.L_x_16) ;
+        /*3160*/                   LDL.U8 R2, [R1+0x60] ;
+        /*3170*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*3180*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x60 ;
+        /*3190*/              @!P0 BRA `(.L_x_16) ;
+        /*31a0*/                   LDL.U8 R2, [R1+0x61] ;
+        /*31b0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*31c0*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x61 ;
+        /*31d0*/              @!P0 BRA `(.L_x_16) ;
+        /*31e0*/                   LDL.U8 R2, [R1+0x62] ;
+        /*31f0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*3200*/                   HFMA2.MMA R2, -RZ, RZ, 0, 5.84125518798828125e-06 ;
+        /*3210*/              @!P0 BRA `(.L_x_16) ;
+        /*3220*/                   LDL.U8 R2, [R1+0x63] ;
+        /*3230*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*3240*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x63 ;
+        /*3250*/              @!P0 BRA `(.L_x_16) ;
+        /*3260*/                   LDL.U8 R2, [R1+0x64] ;
+        /*3270*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*3280*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x64 ;
+        /*3290*/              @!P0 BRA `(.L_x_16) ;
+        /*32a0*/                   LDL.U8 R2, [R1+0x65] ;
+        /*32b0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*32c0*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x65 ;
+        /*32d0*/              @!P0 BRA `(.L_x_16) ;
+        /*32e0*/                   LDL.U8 R2, [R1+0x66] ;
+        /*32f0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*3300*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x66 ;
+        /*3310*/              @!P0 BRA `(.L_x_16) ;
+        /*3320*/                   LDL.U8 R2, [R1+0x67] ;
+        /*3330*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*3340*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x67 ;
+        /*3350*/              @!P0 BRA `(.L_x_16) ;
+        /*3360*/                   LDL.U8 R2, [R1+0x68] ;
+        /*3370*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*3380*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x68 ;
+        /*3390*/              @!P0 BRA `(.L_x_16) ;
+        /*33a0*/                   LDL.U8 R2, [R1+0x69] ;
+        /*33b0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*33c0*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x69 ;
+        /*33d0*/              @!P0 BRA `(.L_x_16) ;
+        /*33e0*/                   LDL.U8 R2, [R1+0x6a] ;
+        /*33f0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*3400*/                   MOV R2, 0x6a ;
+        /*3410*/              @!P0 BRA `(.L_x_16) ;
+        /*3420*/                   LDL.U8 R2, [R1+0x6b] ;
+        /*3430*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*3440*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x6b ;
+        /*3450*/              @!P0 BRA `(.L_x_16) ;
+        /*3460*/                   LDL.U8 R2, [R1+0x6c] ;
+        /*3470*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*3480*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x6c ;
+        /*3490*/              @!P0 BRA `(.L_x_16) ;
+        /*34a0*/                   LDL.U8 R2, [R1+0x6d] ;
+        /*34b0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*34c0*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x6d ;
+        /*34d0*/              @!P0 BRA `(.L_x_16) ;
+        /*34e0*/                   LDL.U8 R2, [R1+0x6e] ;
+        /*34f0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*3500*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x6e ;
+        /*3510*/              @!P0 BRA `(.L_x_16) ;
+        /*3520*/                   LDL.U8 R2, [R1+0x6f] ;
+        /*3530*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*3540*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x6f ;
+        /*3550*/              @!P0 BRA `(.L_x_16) ;
+        /*3560*/                   LDL.U8 R2, [R1+0x70] ;
+        /*3570*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*3580*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x70 ;
+        /*3590*/              @!P0 BRA `(.L_x_16) ;
+        /*35a0*/                   LDL.U8 R2, [R1+0x71] ;
+        /*35b0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*35c0*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x71 ;
+        /*35d0*/              @!P0 BRA `(.L_x_16) ;
+        /*35e0*/                   LDL.U8 R2, [R1+0x72] ;
+        /*35f0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*3600*/                   HFMA2.MMA R2, -RZ, RZ, 0, 6.79492950439453125e-06 ;
+        /*3610*/              @!P0 BRA `(.L_x_16) ;
+        /*3620*/                   LDL.U8 R2, [R1+0x73] ;
+        /*3630*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*3640*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x73 ;
+        /*3650*/              @!P0 BRA `(.L_x_16) ;
+        /*3660*/                   LDL.U8 R2, [R1+0x74] ;
+        /*3670*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*3680*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x74 ;
+        /*3690*/              @!P0 BRA `(.L_x_16) ;
+        /*36a0*/                   LDL.U8 R2, [R1+0x75] ;
+        /*36b0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*36c0*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x75 ;
+        /*36d0*/              @!P0 BRA `(.L_x_16) ;
+        /*36e0*/                   LDL.U8 R2, [R1+0x76] ;
+        /*36f0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*3700*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x76 ;
+        /*3710*/              @!P0 BRA `(.L_x_16) ;
+        /*3720*/                   LDL.U8 R2, [R1+0x77] ;
+        /*3730*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*3740*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x77 ;
+        /*3750*/              @!P0 BRA `(.L_x_16) ;
+        /*3760*/                   LDL.U8 R2, [R1+0x78] ;
+        /*3770*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*3780*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x78 ;
+        /*3790*/              @!P0 BRA `(.L_x_16) ;
+        /*37a0*/                   LDL.U8 R2, [R1+0x79] ;
+        /*37b0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*37c0*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x79 ;
+        /*37d0*/              @!P0 BRA `(.L_x_16) ;
+        /*37e0*/                   LDL.U8 R2, [R1+0x7a] ;
+        /*37f0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*3800*/                   MOV R2, 0x7a ;
+        /*3810*/              @!P0 BRA `(.L_x_16) ;
+        /*3820*/                   LDL.U8 R2, [R1+0x7b] ;
+        /*3830*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*3840*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x7b ;
+        /*3850*/              @!P0 BRA `(.L_x_16) ;
+        /*3860*/                   LDL.U8 R2, [R1+0x7c] ;
+        /*3870*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*3880*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x7c ;
+        /*3890*/              @!P0 BRA `(.L_x_16) ;
+        /*38a0*/                   LDL.U8 R2, [R1+0x7d] ;
+        /*38b0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*38c0*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x7d ;
+        /*38d0*/              @!P0 BRA `(.L_x_16) ;
+        /*38e0*/                   LDL.U8 R2, [R1+0x7e] ;
+        /*38f0*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*3900*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x7e ;
+        /*3910*/              @!P0 BRA `(.L_x_16) ;
+        /*3920*/                   LDL.U8 R2, [R1+0x7f] ;
+        /*3930*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*3940*/                   IMAD.MOV.U32 R2, RZ, RZ, 0x7f ;
+        /*3950*/              @!P0 BRA `(.L_x_16) ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 34
+        /*3960*/                   MOV R2, 0x208 ;
+        /*3970*/                   IMAD.MOV.U32 R4, RZ, RZ, c[0x4][0x1f8] ;
+        /*3980*/                   MOV R6, c[0x4][0x200] ;
+        /*3990*/                   IMAD.MOV.U32 R5, RZ, RZ, c[0x4][0x1fc] ;
+        /*39a0*/                   IMAD.MOV.U32 R7, RZ, RZ, c[0x4][0x204] ;
+        /*39b0*/                   LDC.64 R2, c[0x4][R2] ;
+        /*39c0*/                   IMAD.MOV.U32 R8, RZ, RZ, 0x22 ;
+        /*39d0*/                   IMAD.MOV.U32 R10, RZ, RZ, c[0x4][0x0] ;
+        /*39e0*/                   IMAD.MOV.U32 R11, RZ, RZ, c[0x4][0x4] ;
+        /*39f0*/                   IMAD.MOV.U32 R12, RZ, RZ, 0x1 ;
+        /*3a00*/                   IMAD.MOV.U32 R13, RZ, RZ, RZ ;
+        /*3a10*/                   LEPC R14 ;
+        /*3a20*/                   MOV R9, 0x3a90 ;
+        /*3a30*/                   MOV R20, 0x3a10 ;
+        /*3a40*/                   MOV R21, 0x0 ;
+        /*3a50*/                   MOV R0, 0x0 ;
+        /*3a60*/                   IADD3 R20, P0, P1, -R20, R9, R14 ;
+        /*3a70*/                   IADD3.X R21, ~R0, R21, R15, P0, P1 ;
+        /*3a80*/                   CALL.ABS.NOINC R2 ;
+        /*3a90*/                   EXIT ;
+.L_x_16:
+        /*3aa0*/                   BSYNC B6 ;
+.L_x_15:
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 30
+        /*3ab0*/                   LEA R4, P0, R17, c[0x0][0x198], 0x2 ;
+        /*3ac0*/                   LEA.HI.X R5, R17, c[0x0][0x19c], R0, 0x2, P0 ;
+        /*3ad0*/                   STG.E [R4.64], R2 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/vc/linear_base.cu", line 36
+        /*3ae0*/                   EXIT ;
+.L_x_17:
+        /*3af0*/                   BRA `(.L_x_17);
+        /*3b00*/                   NOP;
+        /*3b10*/                   NOP;
+        /*3b20*/                   NOP;
+        /*3b30*/                   NOP;
+        /*3b40*/                   NOP;
+        /*3b50*/                   NOP;
+        /*3b60*/                   NOP;
+        /*3b70*/                   NOP;
+.L_x_20:
+
+
+//--------------------- SYMBOLS --------------------------
+
+	.type		__assertfail,@function

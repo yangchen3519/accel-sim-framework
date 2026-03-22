@@ -1,0 +1,171 @@
+Detailed Targets:
+File              Target#  Log_Line  Status        Reason                Match_Line  Delta  Anchor_PC  Anchor_Op       Addr_PC  Addr_Op    Index_PC  Index_Op 
+----------------  -------  --------  ------------  --------------------  ----------  -----  ---------  --------------  -------  ---------  --------  ---------
+atomic_free.cu    1        26        Mapped_Exact  EXACT_CHAIN           27          1      02c0       LDG.E           02b0     IMAD.WIDE  0290      LDG.E    
+atomic_free.cu    2        27        Mapped_Exact  EXACT_CHAIN           27          0      02c0       LDG.E           02b0     IMAD.WIDE  0290      LDG.E    
+atomic_free.cu    3        28        Mapped_Exact  EXACT_CHAIN           27          1      02c0       LDG.E           02b0     IMAD.WIDE  0290      LDG.E    
+bottom_up.cu      1        15        Mapped_Exact  EXACT_CHAIN           16          1      01b0       LDG.E.CONSTANT  01a0     IMAD.WIDE  0190      LDG.E    
+fusion.cu         1        45        Not_Mapped    NO_INDEX_PRODUCER     45          0      0840       LDG.E           0830     IMAD.WIDE  -         -        
+fusion.cu         2        47        Not_Mapped    NO_INDEX_PRODUCER     47          0      09e0       LDG.E           09d0     IMAD.WIDE  -         -        
+fusion.cu         3        48        Not_Mapped    NO_LDG_DATA_IN_BLOCK  48          0      -          -               -        -          -         -        
+fusion.cu         4        86        Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+fusion.cu         5        87        Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+fusion.cu         6        95        Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+fusion.cu         7        97        Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+fusion.cu         8        98        Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+fusion.cu         9        144       Not_Mapped    INDEX_NOT_FROM_LDG    144         0      21f0       LDG.E           21e0     IMAD.WIDE  21c0      LDS      
+fusion.cu         10       146       Not_Mapped    NO_INDEX_PRODUCER     146         0      2390       LDG.E           2380     IMAD.WIDE  -         -        
+fusion.cu         11       147       Not_Mapped    NO_LDG_DATA_IN_BLOCK  147         0      -          -               -        -          -         -        
+hybrid_base.cu    1        18        Mapped_Exact  EXACT_CHAIN           19          1      01b0       LDG.E.CONSTANT  01a0     IMAD.WIDE  0190      LDG.E    
+hybrid_base.cu    2        35        Mapped_Exact  EXACT_CHAIN           36          1      01f0       LDG.E           01e0     IMAD.WIDE  01c0      LDG.E    
+hybrid_base.cu    3        36        Mapped_Exact  EXACT_CHAIN           36          0      01f0       LDG.E           01e0     IMAD.WIDE  01c0      LDG.E    
+hybrid_base.cu    4        36        Mapped_Exact  EXACT_CHAIN           36          0      01f0       LDG.E           01e0     IMAD.WIDE  01c0      LDG.E    
+hybrid_lb.cu      1        42        Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+hybrid_lb.cu      2        43        Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+hybrid_lb.cu      3        50        Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+hybrid_lb.cu      4        51        Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+hybrid_lb.cu      5        69        Mapped_Exact  EXACT_CHAIN           70          1      01b0       LDG.E           01a0     IMAD.WIDE  0190      LDG.E    
+hybrid_lb.cu      6        70        Mapped_Exact  EXACT_CHAIN           70          0      01b0       LDG.E           01a0     IMAD.WIDE  0190      LDG.E    
+hybrid_lb.cu      7        119       Mapped_Exact  EXACT_CHAIN           120         1      0820       LDG.E           0810     IMAD.WIDE  0800      LDG.E    
+hybrid_lb.cu      8        120       Mapped_Exact  EXACT_CHAIN           120         0      0820       LDG.E           0810     IMAD.WIDE  0800      LDG.E    
+hybrid_lb.cu      9        121       Mapped_Exact  EXACT_CHAIN           120         1      0820       LDG.E           0810     IMAD.WIDE  0800      LDG.E    
+hybrid_lb.cu      10       122       Mapped_Exact  EXACT_CHAIN           120         2      0820       LDG.E           0810     IMAD.WIDE  0800      LDG.E    
+hybrid_lb.cu      11       123       Mapped_Exact  EXACT_CHAIN           120         3      0820       LDG.E           0810     IMAD.WIDE  0800      LDG.E    
+hybrid_lb.cu      12       163       Mapped_Exact  EXACT_CHAIN           164         1      0500       LDG.E           04f0     IMAD.WIDE  04e0      LDG.E    
+hybrid_lb.cu      13       164       Mapped_Exact  EXACT_CHAIN           164         0      0500       LDG.E           04f0     IMAD.WIDE  04e0      LDG.E    
+hybrid_lb.cu      14       165       Mapped_Exact  EXACT_CHAIN           164         1      0500       LDG.E           04f0     IMAD.WIDE  04e0      LDG.E    
+hybrid_lb.cu      15       166       Mapped_Exact  EXACT_CHAIN           164         2      0500       LDG.E           04f0     IMAD.WIDE  04e0      LDG.E    
+hybrid_lb.cu      16       198       Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+hybrid_lb.cu      17       199       Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+hybrid_lb.cu      18       207       Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+hybrid_lb.cu      19       208       Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+hybrid_lb.cu      20       209       Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+hybrid_lb.cu      21       210       Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+hybrid_lb.cu      22       226       Mapped_Exact  EXACT_CHAIN           227         1      01c0       LDG.E           01b0     IMAD.WIDE  0190      LDG.E    
+hybrid_lb.cu      23       227       Mapped_Exact  EXACT_CHAIN           227         0      01c0       LDG.E           01b0     IMAD.WIDE  0190      LDG.E    
+hybrid_lb.cu      24       227       Mapped_Exact  EXACT_CHAIN           227         0      01c0       LDG.E           01b0     IMAD.WIDE  0190      LDG.E    
+hybrid_lb.cu      25       229       Mapped_Exact  EXACT_CHAIN           227         2      01c0       LDG.E           01b0     IMAD.WIDE  0190      LDG.E    
+hybrid_lb.cu      26       270       Mapped_Exact  EXACT_CHAIN           271         1      1c30       LDG.E           1c20     IMAD.WIDE  1c10      LDG.E    
+hybrid_lb.cu      27       271       Mapped_Exact  EXACT_CHAIN           271         0      1c30       LDG.E           1c20     IMAD.WIDE  1c10      LDG.E    
+hybrid_lb.cu      28       272       Mapped_Exact  EXACT_CHAIN           271         1      1c30       LDG.E           1c20     IMAD.WIDE  1c10      LDG.E    
+hybrid_lb.cu      29       273       Mapped_Exact  EXACT_CHAIN           271         2      1c30       LDG.E           1c20     IMAD.WIDE  1c10      LDG.E    
+hybrid_tile.cu    1        30        Mapped_Exact  EXACT_CHAIN           31          1      01b0       LDG.E           01a0     IMAD.WIDE  0190      LDG.E    
+hybrid_tile.cu    2        31        Mapped_Exact  EXACT_CHAIN           31          0      01b0       LDG.E           01a0     IMAD.WIDE  0190      LDG.E    
+hybrid_tile.cu    3        51        Mapped_Exact  EXACT_CHAIN           51          0      00b0       LDG.E           00a0     IMAD.WIDE  0090      LDG.E    
+hybrid_tile.cu    4        55        Mapped_Exact  EXACT_CHAIN           56          1      01b0       LDG.E           01a0     IMAD.WIDE  0190      LDG.E    
+hybrid_tile.cu    5        56        Mapped_Exact  EXACT_CHAIN           56          0      01b0       LDG.E           01a0     IMAD.WIDE  0190      LDG.E    
+hybrid_tile.cu    6        57        Mapped_Exact  EXACT_CHAIN           56          1      01b0       LDG.E           01a0     IMAD.WIDE  0190      LDG.E    
+hybrid_tile.cu    7        108       Mapped_Exact  EXACT_CHAIN           109         1      0500       LDG.E           04f0     IMAD.WIDE  04e0      LDG.E    
+hybrid_tile.cu    8        109       Mapped_Exact  EXACT_CHAIN           109         0      0500       LDG.E           04f0     IMAD.WIDE  04e0      LDG.E    
+hybrid_tile.cu    9        110       Mapped_Exact  EXACT_CHAIN           109         1      0500       LDG.E           04f0     IMAD.WIDE  04e0      LDG.E    
+hybrid_tile.cu    10       111       Mapped_Exact  EXACT_CHAIN           109         2      0500       LDG.E           04f0     IMAD.WIDE  04e0      LDG.E    
+hybrid_tile.cu    11       143       Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+hybrid_tile.cu    12       144       Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+hybrid_tile.cu    13       152       Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+hybrid_tile.cu    14       153       Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+hybrid_tile.cu    15       154       Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+hybrid_tile.cu    16       155       Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+hybrid_tile.cu    17       171       Mapped_Exact  EXACT_CHAIN           172         1      01c0       LDG.E           01b0     IMAD.WIDE  0190      LDG.E    
+hybrid_tile.cu    18       172       Mapped_Exact  EXACT_CHAIN           172         0      01c0       LDG.E           01b0     IMAD.WIDE  0190      LDG.E    
+hybrid_tile.cu    19       172       Mapped_Exact  EXACT_CHAIN           172         0      01c0       LDG.E           01b0     IMAD.WIDE  0190      LDG.E    
+hybrid_tile.cu    20       174       Mapped_Exact  EXACT_CHAIN           172         2      01c0       LDG.E           01b0     IMAD.WIDE  0190      LDG.E    
+hybrid_tile.cu    21       215       Mapped_Exact  EXACT_CHAIN           216         1      1c30       LDG.E           1c20     IMAD.WIDE  1c10      LDG.E    
+hybrid_tile.cu    22       216       Mapped_Exact  EXACT_CHAIN           216         0      1c30       LDG.E           1c20     IMAD.WIDE  1c10      LDG.E    
+hybrid_tile.cu    23       217       Mapped_Exact  EXACT_CHAIN           216         1      1c30       LDG.E           1c20     IMAD.WIDE  1c10      LDG.E    
+hybrid_tile.cu    24       218       Mapped_Exact  EXACT_CHAIN           216         2      1c30       LDG.E           1c20     IMAD.WIDE  1c10      LDG.E    
+hybrid_vector.cu  1        19        Mapped_Exact  EXACT_CHAIN           20          1      01b0       LDG.E           01a0     IMAD.WIDE  0190      LDG.E    
+hybrid_vector.cu  2        20        Mapped_Exact  EXACT_CHAIN           20          0      01b0       LDG.E           01a0     IMAD.WIDE  0190      LDG.E    
+hybrid_vector.cu  3        49        Mapped_Exact  EXACT_CHAIN           49          0      0270       LDG.E           0260     IMAD.WIDE  0250      LDG.E    
+hybrid_vector.cu  4        67        Mapped_Exact  EXACT_CHAIN           68          1      01f0       LDG.E           01e0     IMAD.WIDE  01c0      LDG.E    
+hybrid_vector.cu  5        68        Mapped_Exact  EXACT_CHAIN           68          0      01f0       LDG.E           01e0     IMAD.WIDE  01c0      LDG.E    
+hybrid_vector.cu  6        68        Mapped_Exact  EXACT_CHAIN           68          0      01f0       LDG.E           01e0     IMAD.WIDE  01c0      LDG.E    
+hybrid_vector.cu  7        70        Mapped_Exact  EXACT_CHAIN           68          2      01f0       LDG.E           01e0     IMAD.WIDE  01c0      LDG.E    
+linear_base.cu    1        19        Mapped_Exact  EXACT_CHAIN           20          1      0200       LDG.E           01f0     IMAD.WIDE  01d0      LDG.E    
+linear_base.cu    2        20        Mapped_Exact  EXACT_CHAIN           20          0      0200       LDG.E           01f0     IMAD.WIDE  01d0      LDG.E    
+linear_base.cu    3        21        Mapped_Exact  EXACT_CHAIN           20          1      0200       LDG.E           01f0     IMAD.WIDE  01d0      LDG.E    
+linear_lb.cu      1        18        Mapped_Exact  EXACT_CHAIN           18          0      1b10       LDG.E           1b00     IMAD.WIDE  1af0      LDG.E    
+linear_lb.cu      2        19        Mapped_Exact  EXACT_CHAIN           18          1      1b10       LDG.E           1b00     IMAD.WIDE  1af0      LDG.E    
+linear_lb.cu      3        62        Mapped_Exact  EXACT_CHAIN           63          1      0510       LDG.E           0500     IMAD.WIDE  04f0      LDG.E    
+linear_lb.cu      4        63        Mapped_Exact  EXACT_CHAIN           63          0      0510       LDG.E           0500     IMAD.WIDE  04f0      LDG.E    
+linear_lb.cu      5        64        Mapped_Exact  EXACT_CHAIN           63          1      0510       LDG.E           0500     IMAD.WIDE  04f0      LDG.E    
+linear_lb.cu      6        106       Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+linear_lb.cu      7        107       Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+linear_pb.cu      1        45        Mapped_Exact  EXACT_CHAIN           46          1      0500       LDG.E           04f0     IMAD.WIDE  04e0      LDG.E    
+linear_pb.cu      2        46        Mapped_Exact  EXACT_CHAIN           46          0      0500       LDG.E           04f0     IMAD.WIDE  04e0      LDG.E    
+linear_pb.cu      3        47        Mapped_Exact  EXACT_CHAIN           46          1      0500       LDG.E           04f0     IMAD.WIDE  04e0      LDG.E    
+linear_pb.cu      4        85        Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+linear_pb.cu      5        86        Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+linear_pb.cu      6        94        Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+linear_pb.cu      7        95        Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+linear_pb.cu      8        96        Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+linear_pb.cu      9        140       Mapped_Exact  EXACT_CHAIN           141         1      1b40       LDG.E           1b30     IMAD.WIDE  1b20      LDG.E    
+linear_pb.cu      10       141       Mapped_Exact  EXACT_CHAIN           141         0      1b40       LDG.E           1b30     IMAD.WIDE  1b20      LDG.E    
+linear_pb.cu      11       142       Mapped_Exact  EXACT_CHAIN           141         1      1b40       LDG.E           1b30     IMAD.WIDE  1b20      LDG.E    
+linear_pb.cu      12       159       Mapped_Exact  EXACT_CHAIN           157         2      00f0       LDG.E           00d0     IMAD.WIDE  00c0      LDG.E    
+linear_pb.cu      13       160       Mapped_Exact  EXACT_CHAIN           157         3      00f0       LDG.E           00d0     IMAD.WIDE  00c0      LDG.E    
+linear_pb.cu      14       197       Not_Mapped    INDEX_NOT_FROM_LDG    197         0      0610       LDG.E           0600     IMAD.WIDE  05e0      IMAD.IADD
+linear_pb.cu      15       198       Not_Mapped    NO_LDG_DATA_IN_BLOCK  198         0      -          -               -        -          -         -        
+linear_pb.cu      16       228       Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+linear_pb.cu      17       229       Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+linear_pb.cu      18       236       Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+linear_pb.cu      19       237       Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+linear_pb.cu      20       276       Not_Mapped    INDEX_NOT_FROM_LDG    276         0      15b0       LDG.E           15a0     IMAD.WIDE  1590      LDS      
+linear_pb.cu      21       277       Not_Mapped    NO_LDG_DATA_IN_BLOCK  277         0      -          -               -        -          -         -        
+linear_vector.cu  1        33        Mapped_Exact  EXACT_CHAIN           33          0      0330       LDG.E           0320     IMAD.WIDE  0310      LDG.E    
+linear_vector.cu  2        34        Mapped_Exact  EXACT_CHAIN           33          1      0330       LDG.E           0320     IMAD.WIDE  0310      LDG.E    
+topo_base.cu      1        15        Mapped_Exact  EXACT_CHAIN           16          1      01e0       LDG.E           01d0     IMAD.WIDE  01b0      LDG.E    
+topo_base.cu      2        16        Mapped_Exact  EXACT_CHAIN           16          0      01e0       LDG.E           01d0     IMAD.WIDE  01b0      LDG.E    
+topo_base.cu      3        18        Mapped_Exact  EXACT_CHAIN           16          2      01e0       LDG.E           01d0     IMAD.WIDE  01b0      LDG.E    
+topo_lb.cu        1        41        Mapped_Exact  EXACT_CHAIN           42          1      04c0       LDG.E           04b0     IMAD.WIDE  04a0      LDG.E    
+topo_lb.cu        2        42        Mapped_Exact  EXACT_CHAIN           42          0      04c0       LDG.E           04b0     IMAD.WIDE  04a0      LDG.E    
+topo_lb.cu        3        42        Mapped_Exact  EXACT_CHAIN           42          0      04c0       LDG.E           04b0     IMAD.WIDE  04a0      LDG.E    
+topo_lb.cu        4        75        Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+topo_lb.cu        5        76        Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+topo_lb.cu        6        82        Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+topo_lb.cu        7        83        Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+topo_lb.cu        8        83        Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+topo_lb.cu        9        119       Mapped_Exact  EXACT_CHAIN           120         1      14a0       LDG.E           1490     IMAD.WIDE  1480      LDG.E    
+topo_lb.cu        10       120       Mapped_Exact  EXACT_CHAIN           120         0      14a0       LDG.E           1490     IMAD.WIDE  1480      LDG.E    
+topo_lb.cu        11       120       Mapped_Exact  EXACT_CHAIN           120         0      14a0       LDG.E           1490     IMAD.WIDE  1480      LDG.E    
+topo_pb.cu        1        48        Not_Mapped    INDEX_NOT_FROM_LDG    48          0      04a0       LDG.E           0490     IMAD.WIDE  0470      IMAD.IADD
+topo_pb.cu        2        49        Not_Mapped    NO_LDG_DATA_IN_BLOCK  49          0      -          -               -        -          -         -        
+topo_pb.cu        3        76        Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+topo_pb.cu        4        77        Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+topo_pb.cu        5        83        Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+topo_pb.cu        6        84        Not_Mapped    NO_LINE_ANCHOR        -           -      -          -               -        -          -         -        
+topo_pb.cu        7        96        Not_Mapped    NO_ADDR_PRODUCER      96          0      0210       LDG.E           -        -          -         -        
+topo_pb.cu        8        97        Not_Mapped    NO_LDG_DATA_IN_BLOCK  97          0      -          -               -        -          -         -        
+topo_pb.cu        9        143       Not_Mapped    INDEX_NOT_FROM_LDG    143         0      1460       LDG.E           1450     IMAD.WIDE  1440      LDS      
+topo_pb.cu        10       144       Not_Mapped    NO_LDG_DATA_IN_BLOCK  144         0      -          -               -        -          -         -        
+topo_vector.cu    1        40        Mapped_Exact  EXACT_CHAIN           40          0      0360       LDG.E           0350     IMAD.WIDE  0340      LDG.E    
+topo_vector.cu    2        43        Mapped_Exact  EXACT_CHAIN           40          3      0360       LDG.E           0350     IMAD.WIDE  0340      LDG.E    
+
+Reason Breakdown:
+Reason                Count
+--------------------  -----
+EXACT_CHAIN           81   
+NO_LINE_ANCHOR        41   
+NO_LDG_DATA_IN_BLOCK  7    
+INDEX_NOT_FROM_LDG    5    
+NO_INDEX_PRODUCER     3    
+NO_ADDR_PRODUCER      1    
+
+Summary:
+File              Log_Targets  Exact_SASS  Variant_SASS  Not_Mapped  Matched_Ratio
+----------------  -----------  ----------  ------------  ----------  -------------
+atomic_free.cu    3            3           0             0           100.0%       
+bottom_up.cu      1            1           0             0           100.0%       
+fusion.cu         11           0           0             11          0.0%         
+hybrid_base.cu    4            4           0             0           100.0%       
+hybrid_lb.cu      29           19          0             10          65.5%        
+hybrid_tile.cu    24           18          0             6           75.0%        
+hybrid_vector.cu  7            7           0             0           100.0%       
+linear_base.cu    3            3           0             0           100.0%       
+linear_lb.cu      7            5           0             2           71.4%        
+linear_pb.cu      21           8           0             13          38.1%        
+linear_vector.cu  2            2           0             0           100.0%       
+topo_base.cu      3            3           0             0           100.0%       
+topo_lb.cu        11           6           0             5           54.5%        
+topo_pb.cu        10           0           0             10          0.0%         
+topo_vector.cu    2            2           0             0           100.0%       
+ALL               138          81          0             57          58.7%        

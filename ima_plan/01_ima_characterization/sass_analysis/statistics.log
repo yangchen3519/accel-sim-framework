@@ -1,0 +1,1613 @@
+bc_hybrid_base.cu
+Metric | T1     | T2     | T3    | T4     | Total  
+-------+--------+--------+-------+--------+--------
+Count  | 8      | 12     | 1     | 5      | 26     
+Ratio  | 30.77% | 46.15% | 3.85% | 19.23% | 100.00%
+Details
+[L25-28] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L28-29] T2 | column_indices[offset] -> depths[dst] via dst
+[L28-33] T2 | column_indices[offset] -> depths[dst] via dst
+[L28-33] T4 | column_indices[offset] -> depths[dst] via dst ; column_indices[offset] -> depths[dst] via dst
+[L28-34] T2 | column_indices[offset] -> path_counts[dst] via dst
+[L44-47] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L47-48] T2 | column_indices[offset] -> depths[dst] via dst
+[L47-49] T2 | column_indices[offset] -> visited[dst] via dst
+[L47-50] T2 | column_indices[offset] -> path_counts[dst] via dst
+[L47-50] T4 | column_indices[offset] -> visited[dst] via dst ; column_indices[offset] -> path_counts[dst] via dst
+[L59-64] T1 | row_offsets[dst] -> column_indices[offset] via offset
+[L64-66] T2 | column_indices[offset] -> depths[src] via src
+[L64-68] T2 | column_indices[offset] -> path_counts[src] via src
+[L92-93] T1 | frontiers[start + tid] -> row_offsets[src] via src
+[L92-94] T3 | frontiers[start + tid] -> row_offsets[src+1] via src
+[L92-98] T1 | frontiers[start + tid] -> deltas[src] via src
+[L92-98] T1 | frontiers[start + tid] -> path_counts[src] via src
+[L92-98] T4 | frontiers[start + tid] -> deltas[src] via src ; frontiers[start + tid] -> path_counts[src] via src
+[L92-102] T1 | frontiers[start + tid] -> deltas[src] via src
+[L92-102] T1 | frontiers[start + tid] -> scores[src] via src
+[L92-102] T4 | frontiers[start + tid] -> row_offsets[src] via src ; frontiers[start + tid] -> deltas[src] via src ; frontiers[start + tid] -> scores[src] via src
+[L93-96] T2 | row_offsets[src] -> column_indices[offset] via offset
+[L96-97] T2 | column_indices[offset] -> depths[dst] via dst
+[L96-99] T2 | column_indices[offset] -> deltas[dst] via dst
+[L96-99] T2 | column_indices[offset] -> path_counts[dst] via dst
+[L96-99] T4 | column_indices[offset] -> deltas[dst] via dst ; column_indices[offset] -> path_counts[dst] via dst
+
+bc_hybrid_lb.cu
+Metric | T1     | T2     | T3    | T4     | Total  
+-------+--------+--------+-------+--------+--------
+Count  | 19     | 19     | 4     | 9      | 51     
+Ratio  | 37.25% | 37.25% | 7.84% | 17.65% | 100.00%
+Details
+[L80-83] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L83-84] T2 | column_indices[offset] -> depths[dst] via dst
+[L83-88] T2 | column_indices[offset] -> depths[dst] via dst
+[L83-88] T4 | column_indices[offset] -> depths[dst] via dst ; column_indices[offset] -> depths[dst] via dst
+[L83-89] T2 | column_indices[offset] -> path_counts[dst] via dst
+[L99-102] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L102-104] T2 | column_indices[offset] -> visited[dst] via dst
+[L102-105] T2 | column_indices[offset] -> path_counts[dst] via dst
+[L102-105] T4 | column_indices[offset] -> visited[dst] via dst ; column_indices[offset] -> path_counts[dst] via dst
+[L148-149] T1 | gather_offsets[tx] -> column_indices[offset] via offset
+[L150] T1 | srcsrc[tx] -> values[srcsrc[tx]] via srcsrc[tx]
+[L194-195] T1 | gather_offsets[tx] -> column_indices[offset] via offset
+[L195-197] T2 | column_indices[offset] -> visited[dst] via dst
+[L195-198] T2 | column_indices[offset] -> path_counts[dst] via dst
+[L195-198] T4 | column_indices[offset] -> visited[dst] via dst ; column_indices[offset] -> path_counts[dst] via dst
+[L198] T1 | srcsrc[tx] -> values[srcsrc[tx]] via srcsrc[tx]
+[L209-214] T1 | row_offsets[dst] -> column_indices[offset] via offset
+[L214-215] T2 | column_indices[offset] -> depths[src] via src
+[L214-217] T2 | column_indices[offset] -> path_counts[src] via src
+[L244-245] T1 | frontiers[start + tid] -> row_offsets[src] via src
+[L244-246] T3 | frontiers[start + tid] -> row_offsets[src+1] via src
+[L244-250] T1 | frontiers[start + tid] -> deltas[src] via src
+[L244-250] T1 | frontiers[start + tid] -> path_counts[src] via src
+[L244-250] T4 | frontiers[start + tid] -> deltas[src] via src ; frontiers[start + tid] -> path_counts[src] via src
+[L244-254] T1 | frontiers[start + tid] -> deltas[src] via src
+[L244-254] T1 | frontiers[start + tid] -> scores[src] via src
+[L244-254] T4 | frontiers[start + tid] -> row_offsets[src] via src ; frontiers[start + tid] -> deltas[src] via src ; frontiers[start + tid] -> scores[src] via src
+[L245-248] T2 | row_offsets[src] -> column_indices[offset] via offset
+[L248-249] T2 | column_indices[offset] -> depths[dst] via dst
+[L248-251] T2 | column_indices[offset] -> deltas[dst] via dst
+[L248-251] T2 | column_indices[offset] -> path_counts[dst] via dst
+[L248-251] T4 | column_indices[offset] -> deltas[dst] via dst ; column_indices[offset] -> path_counts[dst] via dst
+[L283-292] T3 | row_offsets[sh_src] -> column_indices[offset] via offset
+[L292-293] T2 | column_indices[offset] -> depths[dst] via dst
+[L292-295] T2 | column_indices[offset] -> deltas[dst] via dst
+[L333-334] T1 | sh_src[warp_id] -> row_offsets[winner] via winner
+[L333-335] T3 | sh_src[warp_id] -> row_offsets[winner+1] via winner
+[L333-338] T1 | sh_src[warp_id] -> path_counts[winner] via winner
+[L333-338] T4 | sh_src[warp_id] -> row_offsets[winner] via winner ; sh_src[warp_id] -> path_counts[winner] via winner
+[L333-358] T1 | sh_src[warp_id] -> deltas[winner] via winner
+[L333-359] T1 | sh_src[warp_id] -> scores[winner] via winner
+[L333-359] T4 | sh_src[warp_id] -> deltas[winner] via winner ; sh_src[warp_id] -> scores[winner] via winner
+[L334-343] T3 | row_offsets[winner] -> column_indices[edge] via edge
+[L343-344] T2 | column_indices[edge] -> depths[dst] via dst
+[L343-346] T2 | column_indices[edge] -> deltas[dst] via dst
+[L409-410] T1 | gather_offsets[tx] -> column_indices[offset] via offset
+[L410-411] T2 | column_indices[offset] -> depths[dst] via dst
+[L410-413] T2 | column_indices[offset] -> deltas[dst] via dst
+[L412] T1 | idx[tx] -> sh_counts[idx[tx]] via idx[tx]
+[L412-414] T4 | idx[tx] -> sh_counts[idx[tx]] via idx[tx] ; idx[tx] -> sh_deltas[idx[tx]] via idx[tx]
+[L414] T1 | idx[tx] -> sh_deltas[idx[tx]] via idx[tx]
+
+bc_hybrid_tile.cu
+Metric | T1     | T2     | T3     | T4     | Total  
+-------+--------+--------+--------+--------+--------
+Count  | 53     | 43     | 26     | 26     | 148    
+Ratio  | 35.81% | 29.05% | 17.57% | 17.57% | 100.00%
+Details
+[L74] T1 | frontier[tid] -> bm[frontier[tid]] via frontier[tid]
+[L89-92] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L92-93] T2 | column_indices[offset] -> depths[dst] via dst
+[L92-97] T2 | column_indices[offset] -> depths[dst] via dst
+[L92-97] T4 | column_indices[offset] -> depths[dst] via dst ; column_indices[offset] -> depths[dst] via dst
+[L92-98] T2 | column_indices[offset] -> path_counts[dst] via dst
+[L126-136] T3 | row_offsets[sh_src] -> column_indices[offset] via offset
+[L166-167] T1 | sh_src[warp_id] -> row_offsets[winner] via winner
+[L166-168] T3 | sh_src[warp_id] -> row_offsets[winner+1] via winner
+[L166-171] T1 | sh_src[warp_id] -> path_counts[winner] via winner
+[L166-171] T4 | sh_src[warp_id] -> row_offsets[winner] via winner ; sh_src[warp_id] -> path_counts[winner] via winner
+[L167-175] T3 | row_offsets[winner] -> column_indices[offset] via offset
+[L219-220] T1 | gather_offsets[tx] -> column_indices[offset] via offset
+[L221] T1 | srcsrc[tx] -> values[srcsrc[tx]] via srcsrc[tx]
+[L231-235] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L235-237] T2 | column_indices[offset] -> next[dst] via dst
+[L235-238] T2 | column_indices[offset] -> path_counts[dst] via dst
+[L235-238] T4 | column_indices[offset] -> next[dst] via dst ; column_indices[offset] -> path_counts[dst] via dst
+[L278-279] T1 | gather_offsets[tx] -> column_indices[offset] via offset
+[L279-281] T2 | column_indices[offset] -> next[dst] via dst
+[L279-282] T2 | column_indices[offset] -> path_counts[dst] via dst
+[L279-282] T4 | column_indices[offset] -> next[dst] via dst ; column_indices[offset] -> path_counts[dst] via dst
+[L282] T1 | srcsrc[tx] -> values[srcsrc[tx]] via srcsrc[tx]
+[L314-315] T1 | sh_src[warp_id] -> row_offsets[winner] via winner
+[L314-316] T3 | sh_src[warp_id] -> row_offsets[winner + 1] via winner
+[L314-319] T1 | sh_src[warp_id] -> path_counts[winner] via winner
+[L314-319] T4 | sh_src[warp_id] -> row_offsets[winner] via winner ; sh_src[warp_id] -> path_counts[winner] via winner
+[L315-323] T3 | row_offsets[winner] -> column_indices[offset] via offset
+[L323-325] T2 | column_indices[offset] -> next[dst] via dst
+[L323-326] T2 | column_indices[offset] -> path_counts[dst] via dst
+[L323-326] T4 | column_indices[offset] -> next[dst] via dst ; column_indices[offset] -> path_counts[dst] via dst
+[L349-350] T1 | idx_map[tid] -> depths[src] via src
+[L349-353] T1 | idx_map[tid] -> path_counts[src] via src
+[L370-371] T1 | gather_offsets[tx] -> column_indices[offset] via offset
+[L371-373] T2 | column_indices[offset] -> next[dst] via dst
+[L371-374] T2 | column_indices[offset] -> path_counts[dst] via dst
+[L371-374] T4 | column_indices[offset] -> next[dst] via dst ; column_indices[offset] -> path_counts[dst] via dst
+[L374] T1 | srcsrc[tx] -> values[srcsrc[tx]] via srcsrc[tx]
+[L386-389] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L389-391] T2 | column_indices[offset] -> visited[dst] via dst
+[L389-392] T2 | column_indices[offset] -> path_counts[dst] via dst
+[L389-392] T4 | column_indices[offset] -> visited[dst] via dst ; column_indices[offset] -> path_counts[dst] via dst
+[L435-436] T1 | gather_offsets[tx] -> column_indices[offset] via offset
+[L436-438] T2 | column_indices[offset] -> visited[dst] via dst
+[L436-439] T2 | column_indices[offset] -> path_counts[dst] via dst
+[L436-439] T4 | column_indices[offset] -> visited[dst] via dst ; column_indices[offset] -> path_counts[dst] via dst
+[L439] T1 | srcsrc[tx] -> values[srcsrc[tx]] via srcsrc[tx]
+[L457-458] T1 | idx_map[tid] -> depths[dst] via dst
+[L474-482] T3 | row_offsets[sh_dst] -> column_indices[offset] via offset
+[L482-483] T2 | column_indices[offset] -> depths[src] via src
+[L482-485] T2 | column_indices[offset] -> path_counts[src] via src
+[L508-509] T1 | idx_map[tid] -> depths[dst] via dst
+[L521-522] T1 | sh_dst[warp_id] -> row_offsets[winner] via winner
+[L521-523] T3 | sh_dst[warp_id] -> row_offsets[winner+1] via winner
+[L521-546] T1 | sh_dst[warp_id] -> next[winner] via winner
+[L521-547] T1 | sh_dst[warp_id] -> partial_counts[winner] via winner
+[L521-547] T4 | sh_dst[warp_id] -> next[winner] via winner ; sh_dst[warp_id] -> partial_counts[winner] via winner
+[L522-531] T3 | row_offsets[winner] -> column_indices[edge] via edge
+[L531-532] T2 | column_indices[edge] -> depths[src] via src
+[L531-534] T2 | column_indices[edge] -> path_counts[src] via src
+[L558-561] T1 | idx_map[id] -> depths[dst] via dst
+[L562-565] T1 | row_offsets[id] -> column_indices[offset] via offset
+[L565-566] T2 | column_indices[offset] -> depths[src] via src
+[L565-568] T2 | column_indices[offset] -> path_counts[src] via src
+[L599-600] T1 | idx_map[tid] -> depths[dst] via dst
+[L620-621] T1 | gather_offsets[tx] -> column_indices[edge] via edge
+[L621-622] T2 | column_indices[edge] -> depths[src] via src
+[L623] T1 | dst_idx[tx] -> sums[dst_idx[tx]] via dst_idx[tx]
+[L623-624] T4 | dst_idx[tx] -> sums[dst_idx[tx]] via dst_idx[tx] ; dst_idx[tx] -> is_next[dst_idx[tx]] via dst_idx[tx]
+[L624] T1 | dst_idx[tx] -> is_next[dst_idx[tx]] via dst_idx[tx]
+[L648-655] T3 | range_indices[bid][rid] -> idx_map[bid][lid] via lid
+[L648-657] T3 | range_indices[bid][rid] -> partial_counts[bid][lid] via lid
+[L648-659] T3 | range_indices[bid][rid] -> partial_next[bid][lid] via lid
+[L648-659] T4 | range_indices[bid][rid] -> idx_map[bid][lid] via lid ; range_indices[bid][rid] -> partial_counts[bid][lid] via lid ; range_indices[bid][rid] -> partial_next[bid][lid] via lid
+[L655-658] T3 | idx_map[bid][lid] -> scounts[sidx] via sidx
+[L655-660] T3 | idx_map[bid][lid] -> snext[sidx] via sidx
+[L655-660] T4 | idx_map[bid][lid] -> scounts[sidx] via sidx ; idx_map[bid][lid] -> snext[sidx] via sidx
+[L683-690] T3 | range_indices[bid][rid] -> idx_map[bid][lid] via lid
+[L683-691] T3 | range_indices[bid][rid] -> partial_next[bid][lid] via lid
+[L683-691] T4 | range_indices[bid][rid] -> idx_map[bid][lid] via lid ; range_indices[bid][rid] -> partial_next[bid][lid] via lid
+[L690-692] T3 | idx_map[bid][lid] -> snext[gid%RANGE_WIDTH] via gid
+[L722-723] T1 | frontiers[start + tid] -> row_offsets[src] via src
+[L722-724] T3 | frontiers[start + tid] -> row_offsets[src+1] via src
+[L722-725] T1 | frontiers[start + tid] -> path_counts[src] via src
+[L722-734] T1 | frontiers[start + tid] -> deltas[src] via src
+[L722-735] T1 | frontiers[start + tid] -> scores[src] via src
+[L722-735] T4 | frontiers[start + tid] -> row_offsets[src] via src ; frontiers[start + tid] -> path_counts[src] via src ; frontiers[start + tid] -> deltas[src] via src ; frontiers[start + tid] -> scores[src] via src
+[L723-728] T2 | row_offsets[src] -> column_indices[offset] via offset
+[L728-729] T2 | column_indices[offset] -> depths[dst] via dst
+[L728-731] T2 | column_indices[offset] -> deltas[dst] via dst
+[L728-731] T2 | column_indices[offset] -> path_counts[dst] via dst
+[L728-731] T4 | column_indices[offset] -> deltas[dst] via dst ; column_indices[offset] -> path_counts[dst] via dst
+[L742-747] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L747-748] T2 | column_indices[offset] -> depths[dst] via dst
+[L747-750] T2 | column_indices[offset] -> deltas[dst] via dst
+[L747-750] T2 | column_indices[offset] -> path_counts[dst] via dst
+[L747-750] T4 | column_indices[offset] -> deltas[dst] via dst ; column_indices[offset] -> path_counts[dst] via dst
+[L783-792] T3 | row_offsets[sh_src] -> column_indices[offset] via offset
+[L792-793] T2 | column_indices[offset] -> depths[dst] via dst
+[L792-795] T2 | column_indices[offset] -> deltas[dst] via dst
+[L833-834] T1 | sh_src[warp_id] -> row_offsets[winner] via winner
+[L833-835] T3 | sh_src[warp_id] -> row_offsets[winner+1] via winner
+[L833-838] T1 | sh_src[warp_id] -> path_counts[winner] via winner
+[L833-838] T4 | sh_src[warp_id] -> row_offsets[winner] via winner ; sh_src[warp_id] -> path_counts[winner] via winner
+[L833-858] T1 | sh_src[warp_id] -> deltas[winner] via winner
+[L833-859] T1 | sh_src[warp_id] -> scores[winner] via winner
+[L833-859] T4 | sh_src[warp_id] -> deltas[winner] via winner ; sh_src[warp_id] -> scores[winner] via winner
+[L834-843] T3 | row_offsets[winner] -> column_indices[edge] via edge
+[L843-844] T2 | column_indices[edge] -> depths[dst] via dst
+[L843-846] T2 | column_indices[edge] -> deltas[dst] via dst
+[L909-910] T1 | gather_offsets[tx] -> column_indices[offset] via offset
+[L910-911] T2 | column_indices[offset] -> depths[dst] via dst
+[L910-913] T2 | column_indices[offset] -> deltas[dst] via dst
+[L912] T1 | idx[tx] -> sh_counts[idx[tx]] via idx[tx]
+[L912-914] T4 | idx[tx] -> sh_counts[idx[tx]] via idx[tx] ; idx[tx] -> sh_deltas[idx[tx]] via idx[tx]
+[L914] T1 | idx[tx] -> sh_deltas[idx[tx]] via idx[tx]
+[L949-958] T3 | row_offsets[sh_src] -> column_indices[offset] via offset
+[L958-959] T2 | column_indices[offset] -> depths[dst] via dst
+[L958-961] T2 | column_indices[offset] -> deltas[dst] via dst
+[L994-995] T1 | sh_src[warp_id] -> row_offsets[winner] via winner
+[L994-996] T3 | sh_src[warp_id] -> row_offsets[winner+1] via winner
+[L994-999] T1 | sh_src[warp_id] -> path_counts[winner] via winner
+[L994-999] T4 | sh_src[warp_id] -> row_offsets[winner] via winner ; sh_src[warp_id] -> path_counts[winner] via winner
+[L994-1019] T1 | sh_src[warp_id] -> deltas[winner] via winner
+[L994-1020] T1 | sh_src[warp_id] -> scores[winner] via winner
+[L994-1020] T4 | sh_src[warp_id] -> deltas[winner] via winner ; sh_src[warp_id] -> scores[winner] via winner
+[L995-1004] T3 | row_offsets[winner] -> column_indices[offset] via offset
+[L1004-1005] T2 | column_indices[offset] -> depths[dst] via dst
+[L1004-1007] T2 | column_indices[offset] -> deltas[dst] via dst
+[L1063-1064] T1 | gather_offsets[tx] -> column_indices[offset] via offset
+[L1064-1065] T2 | column_indices[offset] -> depths[dst] via dst
+[L1064-1067] T2 | column_indices[offset] -> deltas[dst] via dst
+[L1066] T1 | idx[tx] -> sh_counts[idx[tx]] via idx[tx]
+[L1066-1068] T4 | idx[tx] -> sh_counts[idx[tx]] via idx[tx] ; idx[tx] -> sh_deltas[idx[tx]] via idx[tx]
+[L1068] T1 | idx[tx] -> sh_deltas[idx[tx]] via idx[tx]
+[L1123-1124] T1 | gather_offsets[tx] -> column_indices[offset] via offset
+[L1124-1125] T2 | column_indices[offset] -> depths[dst] via dst
+[L1124-1127] T2 | column_indices[offset] -> deltas[dst] via dst
+[L1126] T1 | idx[tx] -> sh_counts[idx[tx]] via idx[tx]
+[L1126-1128] T4 | idx[tx] -> sh_counts[idx[tx]] via idx[tx] ; idx[tx] -> sh_deltas[idx[tx]] via idx[tx]
+[L1128] T1 | idx[tx] -> sh_deltas[idx[tx]] via idx[tx]
+[L1141-1142] T1 | frontiers[tid] -> deltas[src] via src
+[L1141-1142] T1 | frontiers[tid] -> scores[src] via src
+[L1141-1142] T4 | frontiers[tid] -> deltas[src] via src ; frontiers[tid] -> scores[src] via src
+[L1155-1162] T3 | range_indices[bid][rid] -> idx_map[bid][lid] via lid
+[L1155-1164] T3 | range_indices[bid][rid] -> partial_deltas[bid][lid] via lid
+[L1155-1164] T4 | range_indices[bid][rid] -> idx_map[bid][lid] via lid ; range_indices[bid][rid] -> partial_deltas[bid][lid] via lid
+[L1162-1165] T3 | idx_map[bid][lid] -> sdeltas[sidx] via sidx
+
+bc_linear_base.cu
+Metric | T1     | T2     | T3    | T4     | Total  
+-------+--------+--------+-------+--------+--------
+Count  | 5      | 7      | 1     | 3      | 16     
+Ratio  | 31.25% | 43.75% | 6.25% | 18.75% | 100.00%
+Details
+[L49-52] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L52-53] T2 | column_indices[offset] -> depths[dst] via dst
+[L52-56] T2 | column_indices[offset] -> depths[dst] via dst
+[L52-56] T4 | column_indices[offset] -> depths[dst] via dst ; column_indices[offset] -> depths[dst] via dst
+[L52-57] T2 | column_indices[offset] -> path_counts[dst] via dst
+[L72-73] T1 | frontiers[tid] -> row_offsets[src] via src
+[L72-74] T3 | frontiers[tid] -> row_offsets[src+1] via src
+[L72-79] T1 | frontiers[tid] -> path_counts[src] via src
+[L72-83] T1 | frontiers[tid] -> deltas[src] via src
+[L72-84] T1 | frontiers[tid] -> scores[src] via src
+[L72-84] T4 | frontiers[tid] -> row_offsets[src] via src ; frontiers[tid] -> deltas[src] via src ; frontiers[tid] -> scores[src] via src
+[L73-77] T2 | row_offsets[src] -> column_indices[offset] via offset
+[L77-78] T2 | column_indices[offset] -> depths[dst] via dst
+[L77-80] T2 | column_indices[offset] -> deltas[dst] via dst
+[L77-80] T2 | column_indices[offset] -> path_counts[dst] via dst
+[L77-80] T4 | column_indices[offset] -> deltas[dst] via dst ; column_indices[offset] -> path_counts[dst] via dst
+
+bc_linear_lb.cu
+Metric | T1     | T2     | T3     | T4     | Total  
+-------+--------+--------+--------+--------+--------
+Count  | 25     | 12     | 7      | 9      | 53     
+Ratio  | 47.17% | 22.64% | 13.21% | 16.98% | 100.00%
+Details
+[L31-34] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L34-35] T2 | column_indices[offset] -> depths[dst] via dst
+[L34-38] T2 | column_indices[offset] -> depths[dst] via dst
+[L34-38] T4 | column_indices[offset] -> depths[dst] via dst ; column_indices[offset] -> depths[dst] via dst
+[L34-39] T2 | column_indices[offset] -> path_counts[dst] via dst
+[L53-54] T1 | frontiers[start + tid] -> row_offsets[src] via src
+[L53-55] T3 | frontiers[start + tid] -> row_offsets[src+1] via src
+[L53-59] T1 | frontiers[start + tid] -> deltas[src] via src
+[L53-59] T1 | frontiers[start + tid] -> path_counts[src] via src
+[L53-59] T4 | frontiers[start + tid] -> deltas[src] via src ; frontiers[start + tid] -> path_counts[src] via src
+[L53-63] T1 | frontiers[start + tid] -> deltas[src] via src
+[L53-63] T1 | frontiers[start + tid] -> scores[src] via src
+[L53-63] T4 | frontiers[start + tid] -> row_offsets[src] via src ; frontiers[start + tid] -> deltas[src] via src ; frontiers[start + tid] -> scores[src] via src
+[L54-57] T2 | row_offsets[src] -> column_indices[offset] via offset
+[L57-58] T2 | column_indices[offset] -> depths[dst] via dst
+[L57-60] T2 | column_indices[offset] -> deltas[dst] via dst
+[L71-72] T1 | column_indices[offset] -> depths[dst] via dst
+[L71-75] T1 | column_indices[offset] -> depths[dst] via dst
+[L71-75] T1 | column_indices[offset] -> path_counts[dst] via dst
+[L71-75] T4 | column_indices[offset] -> depths[dst] via dst ; column_indices[offset] -> depths[dst] via dst ; column_indices[offset] -> path_counts[dst] via dst
+[L105-115] T3 | row_offsets[sh_src] -> column_indices[offset] via offset
+[L157-158] T1 | sh_src[warp_id] -> row_offsets[winner] via winner
+[L157-159] T3 | sh_src[warp_id] -> row_offsets[winner+1] via winner
+[L157-162] T1 | sh_src[warp_id] -> path_counts[winner] via winner
+[L157-162] T4 | sh_src[warp_id] -> row_offsets[winner] via winner ; sh_src[warp_id] -> path_counts[winner] via winner
+[L214] T1 | srcsrc[tx] -> values[srcsrc[tx]] via srcsrc[tx]
+[L236-240] T3 | frontiers[start + index] -> row_offsets[src + thread_lane] via src
+[L236-247] T1 | frontiers[start + index] -> path_counts[src] via src
+[L236-261] T1 | frontiers[start + index] -> deltas[src] via src
+[L236-262] T1 | frontiers[start + index] -> deltas[src] via src
+[L236-262] T1 | frontiers[start + index] -> scores[src] via src
+[L236-262] T4 | frontiers[start + index] -> deltas[src] via src ; frontiers[start + index] -> deltas[src] via src ; frontiers[start + index] -> scores[src] via src
+[L245-246] T1 | column_indices[offset] -> depths[dst] via dst
+[L245-248] T1 | column_indices[offset] -> deltas[dst] via dst
+[L297-306] T3 | row_offsets[sh_src] -> column_indices[offset] via offset
+[L306-307] T2 | column_indices[offset] -> depths[dst] via dst
+[L306-309] T2 | column_indices[offset] -> deltas[dst] via dst
+[L352-353] T1 | sh_src[warp_id] -> row_offsets[winner] via winner
+[L352-354] T3 | sh_src[warp_id] -> row_offsets[winner+1] via winner
+[L352-357] T1 | sh_src[warp_id] -> path_counts[winner] via winner
+[L352-357] T4 | sh_src[warp_id] -> row_offsets[winner] via winner ; sh_src[warp_id] -> path_counts[winner] via winner
+[L352-377] T1 | sh_src[warp_id] -> deltas[winner] via winner
+[L352-378] T1 | sh_src[warp_id] -> scores[winner] via winner
+[L352-378] T4 | sh_src[warp_id] -> deltas[winner] via winner ; sh_src[warp_id] -> scores[winner] via winner
+[L353-362] T3 | row_offsets[winner] -> column_indices[edge] via edge
+[L362-363] T2 | column_indices[edge] -> depths[dst] via dst
+[L362-365] T2 | column_indices[edge] -> deltas[dst] via dst
+[L432-433] T1 | gather_offsets[tx] -> column_indices[offset] via offset
+[L433-434] T2 | column_indices[offset] -> depths[dst] via dst
+[L433-437] T2 | column_indices[offset] -> deltas[dst] via dst
+[L435] T1 | idx[tx] -> sh_counts[idx[tx]] via idx[tx]
+[L435-438] T4 | idx[tx] -> sh_counts[idx[tx]] via idx[tx] ; idx[tx] -> sh_deltas[idx[tx]] via idx[tx]
+[L438] T1 | idx[tx] -> sh_deltas[idx[tx]] via idx[tx]
+
+bc_linear_pb.cu
+Metric | T1     | T2     | T3     | T4     | Total  
+-------+--------+--------+--------+--------+--------
+Count  | 17     | 22     | 7      | 10     | 56     
+Ratio  | 30.36% | 39.29% | 12.50% | 17.86% | 100.00%
+Details
+[L26-29] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L29-30] T2 | column_indices[offset] -> depths[dst] via dst
+[L29-31] T2 | column_indices[offset] -> status[dst] via dst
+[L29-32] T2 | column_indices[offset] -> path_counts[dst] via dst
+[L29-32] T4 | column_indices[offset] -> status[dst] via dst ; column_indices[offset] -> path_counts[dst] via dst
+[L41-44] T1 | row_offsets[dst] -> column_indices[offset] via offset
+[L44-45] T2 | column_indices[offset] -> front[src] via src
+[L44-48] T2 | column_indices[offset] -> path_counts[src] via src
+[L85-93] T3 | row_offsets[sh_vertex] -> column_indices[offset] via offset
+[L93-94] T2 | column_indices[offset] -> depths[dst] via dst
+[L93-95] T2 | column_indices[offset] -> status[dst] via dst
+[L93-96] T2 | column_indices[offset] -> path_counts[dst] via dst
+[L93-96] T4 | column_indices[offset] -> status[dst] via dst ; column_indices[offset] -> path_counts[dst] via dst
+[L131-132] T1 | sh_vertex[warp_id] -> row_offsets[winner] via winner
+[L131-133] T3 | sh_vertex[warp_id] -> row_offsets[winner+1] via winner
+[L131-136] T1 | sh_vertex[warp_id] -> path_counts[winner] via winner
+[L131-136] T4 | sh_vertex[warp_id] -> row_offsets[winner] via winner ; sh_vertex[warp_id] -> path_counts[winner] via winner
+[L132-140] T3 | row_offsets[winner] -> column_indices[offset] via offset
+[L140-142] T2 | column_indices[offset] -> status[dst] via dst
+[L140-143] T2 | column_indices[offset] -> path_counts[dst] via dst
+[L140-143] T4 | column_indices[offset] -> status[dst] via dst ; column_indices[offset] -> path_counts[dst] via dst
+[L188-189] T1 | gather_offsets[tx] -> column_indices[offset] via offset
+[L189-191] T2 | column_indices[offset] -> status[dst] via dst
+[L189-192] T2 | column_indices[offset] -> path_counts[dst] via dst
+[L189-192] T4 | column_indices[offset] -> status[dst] via dst ; column_indices[offset] -> path_counts[dst] via dst
+[L192] T1 | srcsrc[tx] -> values[srcsrc[tx]] via srcsrc[tx]
+[L204-205] T1 | frontiers[start + tid] -> row_offsets[src] via src
+[L204-206] T3 | frontiers[start + tid] -> row_offsets[src+1] via src
+[L204-211] T1 | frontiers[start + tid] -> path_counts[src] via src
+[L204-215] T1 | frontiers[start + tid] -> deltas[src] via src
+[L204-216] T1 | frontiers[start + tid] -> scores[src] via src
+[L204-216] T4 | frontiers[start + tid] -> row_offsets[src] via src ; frontiers[start + tid] -> deltas[src] via src ; frontiers[start + tid] -> scores[src] via src
+[L205-209] T2 | row_offsets[src] -> column_indices[offset] via offset
+[L209-210] T2 | column_indices[offset] -> depths[dst] via dst
+[L209-212] T2 | column_indices[offset] -> deltas[dst] via dst
+[L209-212] T2 | column_indices[offset] -> path_counts[dst] via dst
+[L209-212] T4 | column_indices[offset] -> deltas[dst] via dst ; column_indices[offset] -> path_counts[dst] via dst
+[L245-254] T3 | row_offsets[sh_src] -> column_indices[offset] via offset
+[L254-255] T2 | column_indices[offset] -> depths[dst] via dst
+[L254-257] T2 | column_indices[offset] -> deltas[dst] via dst
+[L295-296] T1 | sh_src[warp_id] -> row_offsets[winner] via winner
+[L295-297] T3 | sh_src[warp_id] -> row_offsets[winner+1] via winner
+[L295-300] T1 | sh_src[warp_id] -> path_counts[winner] via winner
+[L295-300] T4 | sh_src[warp_id] -> row_offsets[winner] via winner ; sh_src[warp_id] -> path_counts[winner] via winner
+[L295-320] T1 | sh_src[warp_id] -> deltas[winner] via winner
+[L295-321] T1 | sh_src[warp_id] -> scores[winner] via winner
+[L295-321] T4 | sh_src[warp_id] -> deltas[winner] via winner ; sh_src[warp_id] -> scores[winner] via winner
+[L296-305] T3 | row_offsets[winner] -> column_indices[edge] via edge
+[L305-306] T2 | column_indices[edge] -> depths[dst] via dst
+[L305-308] T2 | column_indices[edge] -> deltas[dst] via dst
+[L371-372] T1 | gather_offsets[tx] -> column_indices[offset] via offset
+[L372-373] T2 | column_indices[offset] -> depths[dst] via dst
+[L372-376] T2 | column_indices[offset] -> deltas[dst] via dst
+[L374] T1 | idx[tx] -> sh_counts[idx[tx]] via idx[tx]
+[L374-377] T4 | idx[tx] -> sh_counts[idx[tx]] via idx[tx] ; idx[tx] -> sh_deltas[idx[tx]] via idx[tx]
+[L377] T1 | idx[tx] -> sh_deltas[idx[tx]] via idx[tx]
+
+bc_topo_base.cu
+Metric | T1     | T2     | T3    | T4     | Total  
+-------+--------+--------+-------+--------+--------
+Count  | 6      | 7      | 1     | 3      | 17     
+Ratio  | 35.29% | 41.18% | 5.88% | 17.65% | 100.00%
+Details
+[L39-42] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L42-43] T2 | column_indices[offset] -> depths[dst] via dst
+[L42-48] T2 | column_indices[offset] -> depths[dst] via dst
+[L42-48] T4 | column_indices[offset] -> depths[dst] via dst ; column_indices[offset] -> depths[dst] via dst
+[L42-49] T2 | column_indices[offset] -> path_counts[dst] via dst
+[L63-64] T1 | frontiers[start + id] -> row_offsets[src] via src
+[L63-65] T3 | frontiers[start + id] -> row_offsets[src+1] via src
+[L63-70] T1 | frontiers[start + id] -> path_counts[src] via src
+[L63-74] T1 | frontiers[start + id] -> deltas[src] via src
+[L63-75] T1 | frontiers[start + id] -> deltas[src] via src
+[L63-75] T1 | frontiers[start + id] -> scores[src] via src
+[L63-75] T4 | frontiers[start + id] -> row_offsets[src] via src ; frontiers[start + id] -> deltas[src] via src ; frontiers[start + id] -> deltas[src] via src ; frontiers[start + id] -> scores[src] via src
+[L64-68] T2 | row_offsets[src] -> column_indices[offset] via offset
+[L68-69] T2 | column_indices[offset] -> depths[dst] via dst
+[L68-71] T2 | column_indices[offset] -> deltas[dst] via dst
+[L68-71] T2 | column_indices[offset] -> path_counts[dst] via dst
+[L68-71] T4 | column_indices[offset] -> deltas[dst] via dst ; column_indices[offset] -> path_counts[dst] via dst
+
+bc_topo_lb.cu
+Metric | T1     | T2     | T3     | T4     | Total  
+-------+--------+--------+--------+--------+--------
+Count  | 24     | 14     | 8      | 9      | 55     
+Ratio  | 43.64% | 25.45% | 14.55% | 16.36% | 100.00%
+Details
+[L43-47] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L47-48] T2 | column_indices[offset] -> depths[dst] via dst
+[L47-49] T2 | column_indices[offset] -> depths[dst] via dst
+[L47-51] T2 | column_indices[offset] -> depths[dst] via dst
+[L47-51] T4 | column_indices[offset] -> depths[dst] via dst ; column_indices[offset] -> depths[dst] via dst
+[L47-52] T2 | column_indices[offset] -> path_counts[dst] via dst
+[L94-101] T3 | row_offsets[sh_src] -> column_indices[offset] via offset
+[L138-139] T1 | sh_src[warp_id] -> row_offsets[winner] via winner
+[L138-140] T3 | sh_src[warp_id] -> row_offsets[winner + 1] via winner
+[L138-143] T1 | sh_src[warp_id] -> path_counts[winner] via winner
+[L138-143] T4 | sh_src[warp_id] -> row_offsets[winner] via winner ; sh_src[warp_id] -> path_counts[winner] via winner
+[L139-146] T3 | row_offsets[winner] -> column_indices[edge] via edge
+[L192-193] T1 | gather_offsets[threadIdx.x] -> column_indices[offset] via offset
+[L194] T1 | srcsrc[threadIdx.x] -> values[srcsrc[threadIdx.x]] via srcsrc[threadIdx.x]
+[L208-209] T1 | frontiers[start + id] -> row_offsets[src] via src
+[L208-210] T3 | frontiers[start + id] -> row_offsets[src+1] via src
+[L208-215] T1 | frontiers[start + id] -> path_counts[src] via src
+[L208-219] T1 | frontiers[start + id] -> deltas[src] via src
+[L208-220] T1 | frontiers[start + id] -> deltas[src] via src
+[L208-220] T1 | frontiers[start + id] -> scores[src] via src
+[L208-220] T4 | frontiers[start + id] -> row_offsets[src] via src ; frontiers[start + id] -> deltas[src] via src ; frontiers[start + id] -> deltas[src] via src ; frontiers[start + id] -> scores[src] via src
+[L209-213] T2 | row_offsets[src] -> column_indices[offset] via offset
+[L213-214] T2 | column_indices[offset] -> depths[dst] via dst
+[L213-216] T2 | column_indices[offset] -> deltas[dst] via dst
+[L213-216] T2 | column_indices[offset] -> path_counts[dst] via dst
+[L213-216] T4 | column_indices[offset] -> deltas[dst] via dst ; column_indices[offset] -> path_counts[dst] via dst
+[L254-263] T3 | row_offsets[sh_src] -> column_indices[offset] via offset
+[L263-264] T2 | column_indices[offset] -> depths[dst] via dst
+[L263-266] T2 | column_indices[offset] -> deltas[dst] via dst
+[L309-310] T1 | sh_src[warp_id] -> row_offsets[winner] via winner
+[L309-311] T3 | sh_src[warp_id] -> row_offsets[winner+1] via winner
+[L309-314] T1 | sh_src[warp_id] -> path_counts[winner] via winner
+[L309-314] T4 | sh_src[warp_id] -> row_offsets[winner] via winner ; sh_src[warp_id] -> path_counts[winner] via winner
+[L309-334] T1 | sh_src[warp_id] -> deltas[winner] via winner
+[L309-335] T1 | sh_src[warp_id] -> scores[winner] via winner
+[L309-335] T4 | sh_src[warp_id] -> deltas[winner] via winner ; sh_src[warp_id] -> scores[winner] via winner
+[L310-319] T3 | row_offsets[winner] -> column_indices[edge] via edge
+[L319-320] T2 | column_indices[edge] -> depths[dst] via dst
+[L319-322] T2 | column_indices[edge] -> deltas[dst] via dst
+[L389-390] T1 | gather_offsets[tx] -> column_indices[offset] via offset
+[L390-391] T2 | column_indices[offset] -> depths[dst] via dst
+[L390-393] T2 | column_indices[offset] -> deltas[dst] via dst
+[L392] T1 | idx[tx] -> sh_counts[idx[tx]] via idx[tx]
+[L392-394] T4 | idx[tx] -> sh_counts[idx[tx]] via idx[tx] ; idx[tx] -> sh_deltas[idx[tx]] via idx[tx]
+[L394] T1 | idx[tx] -> sh_deltas[idx[tx]] via idx[tx]
+[L422-426] T3 | frontiers[start + index] -> row_offsets[src + thread_lane] via src
+[L422-433] T1 | frontiers[start + index] -> path_counts[src] via src
+[L422-447] T1 | frontiers[start + index] -> deltas[src] via src
+[L422-448] T1 | frontiers[start + index] -> deltas[src] via src
+[L422-448] T1 | frontiers[start + index] -> scores[src] via src
+[L422-448] T4 | frontiers[start + index] -> deltas[src] via src ; frontiers[start + index] -> deltas[src] via src ; frontiers[start + index] -> scores[src] via src
+[L431-432] T1 | column_indices[offset] -> depths[dst] via dst
+[L431-434] T1 | column_indices[offset] -> deltas[dst] via dst
+[L431-434] T1 | column_indices[offset] -> path_counts[dst] via dst
+[L431-434] T4 | column_indices[offset] -> deltas[dst] via dst ; column_indices[offset] -> path_counts[dst] via dst
+
+bc_topo_pb.cu
+Metric | T1     | T2     | T3     | T4     | Total  
+-------+--------+--------+--------+--------+--------
+Count  | 24     | 12     | 7      | 9      | 52     
+Ratio  | 46.15% | 23.08% | 13.46% | 17.31% | 100.00%
+Details
+[L38-42] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L42-44] T2 | column_indices[offset] -> visited[dst] via dst
+[L42-45] T2 | column_indices[offset] -> path_counts[dst] via dst
+[L42-45] T4 | column_indices[offset] -> visited[dst] via dst ; column_indices[offset] -> path_counts[dst] via dst
+[L95-96] T1 | sh_src[warp_id] -> row_offsets[winner] via winner
+[L95-97] T3 | sh_src[warp_id] -> row_offsets[winner+1] via winner
+[L95-100] T1 | sh_src[warp_id] -> path_counts[winner] via winner
+[L95-100] T4 | sh_src[warp_id] -> row_offsets[winner] via winner ; sh_src[warp_id] -> path_counts[winner] via winner
+[L96-103] T3 | row_offsets[winner] -> column_indices[offset] via offset
+[L145-146] T1 | gather_offsets[threadIdx.x] -> column_indices[offset] via offset
+[L147] T1 | srcsrc[threadIdx.x] -> values[srcsrc[threadIdx.x]] via srcsrc[threadIdx.x]
+[L157-158] T1 | frontiers[start + id] -> row_offsets[src] via src
+[L157-159] T3 | frontiers[start + id] -> row_offsets[src+1] via src
+[L157-164] T1 | frontiers[start + id] -> path_counts[src] via src
+[L157-168] T1 | frontiers[start + id] -> deltas[src] via src
+[L157-169] T1 | frontiers[start + id] -> deltas[src] via src
+[L157-169] T1 | frontiers[start + id] -> scores[src] via src
+[L157-169] T4 | frontiers[start + id] -> row_offsets[src] via src ; frontiers[start + id] -> deltas[src] via src ; frontiers[start + id] -> deltas[src] via src ; frontiers[start + id] -> scores[src] via src
+[L158-162] T2 | row_offsets[src] -> column_indices[offset] via offset
+[L162-163] T2 | column_indices[offset] -> depths[dst] via dst
+[L162-165] T2 | column_indices[offset] -> deltas[dst] via dst
+[L162-165] T2 | column_indices[offset] -> path_counts[dst] via dst
+[L162-165] T4 | column_indices[offset] -> deltas[dst] via dst ; column_indices[offset] -> path_counts[dst] via dst
+[L198-207] T3 | row_offsets[sh_src] -> column_indices[offset] via offset
+[L207-208] T2 | column_indices[offset] -> depths[dst] via dst
+[L207-210] T2 | column_indices[offset] -> deltas[dst] via dst
+[L248-249] T1 | sh_src[warp_id] -> row_offsets[winner] via winner
+[L248-250] T3 | sh_src[warp_id] -> row_offsets[winner+1] via winner
+[L248-253] T1 | sh_src[warp_id] -> path_counts[winner] via winner
+[L248-253] T4 | sh_src[warp_id] -> row_offsets[winner] via winner ; sh_src[warp_id] -> path_counts[winner] via winner
+[L248-273] T1 | sh_src[warp_id] -> deltas[winner] via winner
+[L248-274] T1 | sh_src[warp_id] -> scores[winner] via winner
+[L248-274] T4 | sh_src[warp_id] -> deltas[winner] via winner ; sh_src[warp_id] -> scores[winner] via winner
+[L249-258] T3 | row_offsets[winner] -> column_indices[edge] via edge
+[L258-259] T2 | column_indices[edge] -> depths[dst] via dst
+[L258-261] T2 | column_indices[edge] -> deltas[dst] via dst
+[L324-325] T1 | gather_offsets[tx] -> column_indices[offset] via offset
+[L325-326] T2 | column_indices[offset] -> depths[dst] via dst
+[L325-328] T2 | column_indices[offset] -> deltas[dst] via dst
+[L327] T1 | idx[tx] -> sh_counts[idx[tx]] via idx[tx]
+[L327-329] T4 | idx[tx] -> sh_counts[idx[tx]] via idx[tx] ; idx[tx] -> sh_deltas[idx[tx]] via idx[tx]
+[L329] T1 | idx[tx] -> sh_deltas[idx[tx]] via idx[tx]
+[L352-354] T3 | frontiers[start + index] -> row_offsets[src + thread_lane] via src
+[L352-361] T1 | frontiers[start + index] -> path_counts[src] via src
+[L352-372] T1 | frontiers[start + index] -> deltas[src] via src
+[L352-373] T1 | frontiers[start + index] -> deltas[src] via src
+[L352-373] T1 | frontiers[start + index] -> scores[src] via src
+[L352-373] T4 | frontiers[start + index] -> deltas[src] via src ; frontiers[start + index] -> deltas[src] via src ; frontiers[start + index] -> scores[src] via src
+[L359-360] T1 | column_indices[offset] -> depths[dst] via dst
+[L359-362] T1 | column_indices[offset] -> deltas[dst] via dst
+[L359-362] T1 | column_indices[offset] -> path_counts[dst] via dst
+[L359-362] T4 | column_indices[offset] -> deltas[dst] via dst ; column_indices[offset] -> path_counts[dst] via dst
+
+bfs_atomic_free.cu
+Metric | T1     | T2     | T3    | T4    | Total  
+-------+--------+--------+-------+-------+--------
+Count  | 1      | 2      | 0     | 0     | 3      
+Ratio  | 33.33% | 66.67% | 0.00% | 0.00% | 100.00%
+Details
+[L23-26] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L26-27] T2 | column_indices[offset] -> dist[dst] via dst
+[L26-28] T2 | column_indices[offset] -> dist[dst] via dst
+
+bfs_bottom_up.cu
+Metric | T1      | T2    | T3    | T4    | Total  
+-------+---------+-------+-------+-------+--------
+Count  | 1       | 0     | 0     | 0     | 1      
+Ratio  | 100.00% | 0.00% | 0.00% | 0.00% | 100.00%
+Details
+[L12-15] T1 | row_offsets[dst] -> column_indices[offset] via offset
+
+bfs_fusion.cu
+Metric | T1     | T2    | T3     | T4    | Total  
+-------+--------+-------+--------+-------+--------
+Count  | 2      | 0     | 3      | 0     | 5      
+Ratio  | 40.00% | 0.00% | 60.00% | 0.00% | 100.00%
+Details
+[L36-45] T3 | row_offsets[sh_vertex] -> column_indices[edge] via edge
+[L85-86] T1 | sh_vertex[warp_id] -> row_offsets[winner] via winner
+[L85-87] T3 | sh_vertex[warp_id] -> row_offsets[winner + 1] via winner
+[L86-95] T3 | row_offsets[winner] -> column_indices[edge] via edge
+[L142-144] T1 | gather_offsets[threadIdx.x] -> column_indices[edge] via edge
+
+bfs_hybrid_base.cu
+Metric | T1     | T2     | T3    | T4    | Total  
+-------+--------+--------+-------+-------+--------
+Count  | 2      | 1      | 0     | 0     | 3      
+Ratio  | 66.67% | 33.33% | 0.00% | 0.00% | 100.00%
+Details
+[L15-18] T1 | row_offsets[dst] -> column_indices[offset] via offset
+[L32-35] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L35-36] T2 | column_indices[offset] -> depths[dst] via dst
+
+bfs_hybrid_lb.cu
+Metric | T1     | T2     | T3     | T4    | Total  
+-------+--------+--------+--------+-------+--------
+Count  | 8      | 5      | 6      | 1     | 20     
+Ratio  | 40.00% | 25.00% | 30.00% | 5.00% | 100.00%
+Details
+[L41-42] T1 | sh_vertex[warp_id] -> row_offsets[winner] via winner
+[L41-43] T3 | sh_vertex[warp_id] -> row_offsets[winner+1] via winner
+[L42-50] T3 | row_offsets[winner] -> column_indices[edge] via edge
+[L50-51] T2 | column_indices[edge] -> front[src] via src
+[L66-69] T1 | row_offsets[dst] -> column_indices[offset] via offset
+[L69-70] T2 | column_indices[offset] -> front[src] via src
+[L117-119] T1 | gather_offsets[tx] -> column_indices[edge] via edge
+[L118-121] T1 | dst_id[tx] -> depths[dst] via dst
+[L118-122] T1 | dst_id[tx] -> next[dst] via dst
+[L118-122] T4 | dst_id[tx] -> depths[dst] via dst ; dst_id[tx] -> next[dst] via dst
+[L118-123] T3 | dst_id[tx] -> dstDone[dst%BLOCK_SIZE] via dst
+[L119-120] T2 | column_indices[edge] -> front[src] via src
+[L154-163] T3 | row_offsets[sh_vertex] -> column_indices[edge] via edge
+[L197-198] T1 | sh_vertex[warp_id] -> row_offsets[winner] via winner
+[L197-199] T3 | sh_vertex[warp_id] -> row_offsets[winner+1] via winner
+[L198-207] T3 | row_offsets[winner] -> column_indices[edge] via edge
+[L223-226] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L226-227] T2 | column_indices[offset] -> depths[dst] via dst
+[L226-229] T2 | column_indices[offset] -> degrees[dst] via dst
+[L268-270] T1 | gather_offsets[threadIdx.x] -> column_indices[edge] via edge
+
+bfs_hybrid_tile.cu
+Metric | T1     | T2     | T3     | T4    | Total  
+-------+--------+--------+--------+-------+--------
+Count  | 7      | 4      | 3      | 0     | 14     
+Ratio  | 50.00% | 28.57% | 21.43% | 0.00% | 100.00%
+Details
+[L27-30] T1 | row_offsets[dst] -> column_indices[offset] via offset
+[L30-31] T2 | column_indices[offset] -> front[src] via src
+[L50-51] T1 | idx_map[tid] -> next[dst] via dst
+[L50-57] T1 | idx_map[tid] -> next[dst] via dst
+[L52-55] T1 | row_offsets[tid] -> column_indices[offset] via offset
+[L55-56] T2 | column_indices[offset] -> front[src] via src
+[L99-108] T3 | row_offsets[sh_vertex] -> column_indices[edge] via edge
+[L142-143] T1 | sh_vertex[warp_id] -> row_offsets[winner] via winner
+[L142-144] T3 | sh_vertex[warp_id] -> row_offsets[winner+1] via winner
+[L143-152] T3 | row_offsets[winner] -> column_indices[edge] via edge
+[L168-171] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L171-172] T2 | column_indices[offset] -> depths[dst] via dst
+[L171-174] T2 | column_indices[offset] -> degrees[dst] via dst
+[L213-215] T1 | gather_offsets[threadIdx.x] -> column_indices[edge] via edge
+
+bfs_hybrid_vector.cu
+Metric | T1     | T2     | T3    | T4    | Total  
+-------+--------+--------+-------+-------+--------
+Count  | 3      | 3      | 0     | 0     | 6      
+Ratio  | 50.00% | 50.00% | 0.00% | 0.00% | 100.00%
+Details
+[L16-19] T1 | row_offsets[dst] -> column_indices[offset] via offset
+[L19-20] T2 | column_indices[offset] -> front[src] via src
+[L48-49] T1 | column_indices[offset] -> front[src] via src
+[L64-67] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L67-68] T2 | column_indices[offset] -> depths[dst] via dst
+[L67-70] T2 | column_indices[offset] -> degree[dst] via dst
+
+bfs_linear_base.cu
+Metric | T1     | T2     | T3    | T4     | Total  
+-------+--------+--------+-------+--------+--------
+Count  | 1      | 2      | 0     | 1      | 4      
+Ratio  | 25.00% | 50.00% | 0.00% | 25.00% | 100.00%
+Details
+[L16-19] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L19-20] T2 | column_indices[offset] -> dists[dst] via dst
+[L19-21] T2 | column_indices[offset] -> dists[dst] via dst
+[L19-21] T4 | column_indices[offset] -> dists[dst] via dst ; column_indices[offset] -> dists[dst] via dst
+
+bfs_linear_lb.cu
+Metric | T1     | T2    | T3     | T4    | Total  
+-------+--------+-------+--------+-------+--------
+Count  | 3      | 0     | 2      | 0     | 5      
+Ratio  | 60.00% | 0.00% | 40.00% | 0.00% | 100.00%
+Details
+[L16-18] T1 | column_indices[edge] -> depths[dst] via dst
+[L16-19] T1 | column_indices[edge] -> depths[dst] via dst
+[L50-62] T3 | row_offsets[sh_vertex] -> column_indices[edge] via edge
+[L105-106] T1 | sh_vertex[warp_id] -> row_offsets[winner] via winner
+[L105-107] T3 | sh_vertex[warp_id] -> row_offsets[winner+1] via winner
+
+bfs_linear_pb.cu
+Metric | T1     | T2     | T3     | T4    | Total  
+-------+--------+--------+--------+-------+--------
+Count  | 5      | 4      | 6      | 0     | 15     
+Ratio  | 33.33% | 26.67% | 40.00% | 0.00% | 100.00%
+Details
+[L36-45] T3 | row_offsets[sh_src] -> column_indices[edge] via edge
+[L84-85] T1 | sh_src[warp_id] -> row_offsets[winner] via winner
+[L84-86] T3 | sh_src[warp_id] -> row_offsets[winner+1] via winner
+[L85-94] T3 | row_offsets[winner] -> column_indices[edge] via edge
+[L138-140] T1 | gather_offsets[threadIdx.x] -> column_indices[edge] via edge
+[L156-159] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L159-160] T2 | column_indices[offset] -> visited[dst] via dst
+[L189-197] T3 | row_offsets[sh_src] -> column_indices[edge] via edge
+[L197-198] T2 | column_indices[edge] -> visited[dst] via dst
+[L227-228] T1 | sh_src[warp_id] -> row_offsets[winner] via winner
+[L227-229] T3 | sh_src[warp_id] -> row_offsets[winner+1] via winner
+[L228-236] T3 | row_offsets[winner] -> column_indices[edge] via edge
+[L236-237] T2 | column_indices[edge] -> visited[dst] via dst
+[L274-276] T1 | gather_offsets[threadIdx.x] -> column_indices[edge] via edge
+[L276-277] T2 | column_indices[edge] -> visited[dst] via dst
+
+bfs_linear_tex.cu
+Metric | T1    | T2    | T3    | T4    | Total
+-------+-------+-------+-------+-------+------
+Count  | 0     | 0     | 0     | 0     | 0    
+Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
+Details
+(none)
+
+bfs_linear_vector.cu
+Metric | T1      | T2    | T3    | T4    | Total  
+-------+---------+-------+-------+-------+--------
+Count  | 2       | 0     | 0     | 0     | 2      
+Ratio  | 100.00% | 0.00% | 0.00% | 0.00% | 100.00%
+Details
+[L31-33] T1 | column_indices[offset] -> dist[dst] via dst
+[L31-34] T1 | column_indices[offset] -> dist[dst] via dst
+
+bfs_merrill.cu
+Metric | T1    | T2    | T3    | T4    | Total
+-------+-------+-------+-------+-------+------
+Count  | 0     | 0     | 0     | 0     | 0    
+Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
+Details
+(none)
+
+bfs_topo_base.cu
+Metric | T1     | T2     | T3    | T4    | Total  
+-------+--------+--------+-------+-------+--------
+Count  | 1      | 2      | 0     | 0     | 3      
+Ratio  | 33.33% | 66.67% | 0.00% | 0.00% | 100.00%
+Details
+[L12-15] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L15-16] T2 | column_indices[offset] -> depths[dst] via dst
+[L15-18] T2 | column_indices[offset] -> depths[dst] via dst
+
+bfs_topo_lb.cu
+Metric | T1     | T2     | T3     | T4    | Total  
+-------+--------+--------+--------+-------+--------
+Count  | 2      | 3      | 3      | 0     | 8      
+Ratio  | 25.00% | 37.50% | 37.50% | 0.00% | 100.00%
+Details
+[L34-41] T3 | row_offsets[sh_src] -> column_indices[edge] via edge
+[L41-42] T2 | column_indices[edge] -> dist[dst] via dst
+[L74-75] T1 | sh_src[warp_id] -> row_offsets[winner] via winner
+[L74-76] T3 | sh_src[warp_id] -> row_offsets[winner+1] via winner
+[L75-82] T3 | row_offsets[winner] -> column_indices[edge] via edge
+[L82-83] T2 | column_indices[edge] -> dist[dst] via dst
+[L117-119] T1 | gather_offsets[threadIdx.x] -> column_indices[edge] via edge
+[L119-120] T2 | column_indices[edge] -> dist[dst] via dst
+
+bfs_topo_pb.cu
+Metric | T1     | T2     | T3     | T4    | Total  
+-------+--------+--------+--------+-------+--------
+Count  | 3      | 4      | 3      | 0     | 10     
+Ratio  | 30.00% | 40.00% | 30.00% | 0.00% | 100.00%
+Details
+[L41-48] T3 | row_offsets[sh_src] -> column_indices[offset] via offset
+[L48-49] T2 | column_indices[offset] -> visited[dst] via dst
+[L75-76] T1 | sh_src[warp_id] -> row_offsets[winner] via winner
+[L75-77] T3 | sh_src[warp_id] -> row_offsets[winner+1] via winner
+[L76-83] T3 | row_offsets[winner] -> column_indices[offset] via offset
+[L83-84] T2 | column_indices[offset] -> visited[dst] via dst
+[L93-96] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L96-97] T2 | column_indices[offset] -> visited[dst] via dst
+[L141-143] T1 | gather_offsets[threadIdx.x] -> column_indices[offset] via offset
+[L143-144] T2 | column_indices[offset] -> visited[dst] via dst
+
+bfs_topo_vector.cu
+Metric | T1      | T2    | T3    | T4    | Total  
+-------+---------+-------+-------+-------+--------
+Count  | 2       | 0     | 0     | 0     | 2      
+Ratio  | 100.00% | 0.00% | 0.00% | 0.00% | 100.00%
+Details
+[L38-40] T1 | column_indices[offset] -> dist[dst] via dst
+[L38-43] T1 | column_indices[offset] -> dist[dst] via dst
+
+cc_afforest.cu
+Metric | T1     | T2    | T3     | T4     | Total  
+-------+--------+-------+--------+--------+--------
+Count  | 6      | 1     | 6      | 2      | 15     
+Ratio  | 40.00% | 6.67% | 40.00% | 13.33% | 100.00%
+Details
+[L9-14] T3 | comp[u] -> comp[high] via high
+[L9-16] T3 | comp[u] -> comp[high] via high
+[L9-16] T4 | comp[u] -> comp[high] via high ; comp[u] -> comp[high] via high
+[L9-19] T3 | comp[u] -> comp[low] via low
+[L10-14] T3 | comp[v] -> comp[high] via high
+[L10-16] T3 | comp[v] -> comp[high] via high
+[L10-16] T4 | comp[v] -> comp[high] via high ; comp[v] -> comp[high] via high
+[L10-19] T3 | comp[v] -> comp[low] via low
+[L18] T2 | comp[high] -> comp[comp[high]] via comp[high]
+[L26] T1 | comp[src] -> comp[comp[src]] via comp[src]
+[L27] T1 | comp[src] -> comp[comp[src]] via comp[src]
+[L37-42] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L55-60] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L74-79] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L74-85] T1 | row_offsets[src] -> in_column_indices[offset] via offset
+
+cc_base.cu
+Metric | T1     | T2    | T3     | T4    | Total  
+-------+--------+-------+--------+-------+--------
+Count  | 3      | 0     | 4      | 0     | 7      
+Ratio  | 42.86% | 0.00% | 57.14% | 0.00% | 100.00%
+Details
+[L13-23] T3 | comp[src] -> comp[high_comp] via high_comp
+[L13-25] T3 | comp[src] -> comp[high_comp] via high_comp
+[L14-17] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L17-23] T3 | column_indices[offset] -> comp[high_comp] via high_comp
+[L17-25] T3 | column_indices[offset] -> comp[high_comp] via high_comp
+[L34] T1 | comp[src] -> comp[comp[src]] via comp[src]
+[L35] T1 | comp[src] -> comp[comp[src]] via comp[src]
+
+cc_fusion.cu
+Metric | T1     | T2    | T3     | T4    | Total  
+-------+--------+-------+--------+-------+--------
+Count  | 3      | 0     | 4      | 0     | 7      
+Ratio  | 42.86% | 0.00% | 57.14% | 0.00% | 100.00%
+Details
+[L16-26] T3 | comp[src] -> comp[high_comp] via high_comp
+[L16-28] T3 | comp[src] -> comp[high_comp] via high_comp
+[L17-20] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L20-26] T3 | column_indices[offset] -> comp[high_comp] via high_comp
+[L20-28] T3 | column_indices[offset] -> comp[high_comp] via high_comp
+[L40] T1 | comp[src] -> comp[comp[src]] via comp[src]
+[L41] T1 | comp[src] -> comp[comp[src]] via comp[src]
+
+cc_partition.cu
+Metric | T1     | T2     | T3     | T4    | Total  
+-------+--------+--------+--------+-------+--------
+Count  | 9      | 9      | 7      | 1     | 26     
+Ratio  | 34.62% | 34.62% | 26.92% | 3.85% | 100.00%
+Details
+[L33-42] T3 | row_offsets[sh_vertex] -> column_indices[edge] via edge
+[L37-38] T1 | idx_map[sh_vertex] -> comp[src] via src
+[L42-43] T2 | column_indices[edge] -> comp[dst] via dst
+[L43-44] T2 | comp[dst] -> comp[comp_dst] via comp_dst
+[L43-46] T2 | comp[dst] -> comp[comp_dst] via comp_dst
+[L79-80] T1 | sh_vertex[warp_id] -> row_offsets[winner] via winner
+[L79-81] T3 | sh_vertex[warp_id] -> row_offsets[winner+1] via winner
+[L79-84] T1 | sh_vertex[warp_id] -> idx_map[winner] via winner
+[L79-84] T4 | sh_vertex[warp_id] -> row_offsets[winner] via winner ; sh_vertex[warp_id] -> idx_map[winner] via winner
+[L80-89] T3 | row_offsets[winner] -> column_indices[edge] via edge
+[L84-85] T2 | idx_map[winner] -> comp[src] via src
+[L89-90] T2 | column_indices[edge] -> comp[dst] via dst
+[L90-91] T2 | comp[dst] -> comp[comp_dst] via comp_dst
+[L90-93] T2 | comp[dst] -> comp[comp_dst] via comp_dst
+[L105-106] T1 | idx_map[tid] -> comp[src] via src
+[L106-116] T3 | comp[src] -> comp[high_comp] via high_comp
+[L106-118] T3 | comp[src] -> comp[high_comp] via high_comp
+[L107-110] T1 | row_offsets[tid] -> column_indices[offset] via offset
+[L110-116] T3 | column_indices[offset] -> comp[high_comp] via high_comp
+[L110-118] T3 | column_indices[offset] -> comp[high_comp] via high_comp
+[L137-138] T1 | idx_map[i] -> comp[src] via src
+[L140-141] T1 | column_indices[offset] -> comp[dst] via dst
+[L141-142] T2 | comp[dst] -> comp[comp_dst] via comp_dst
+[L141-144] T2 | comp[dst] -> comp[comp_dst] via comp_dst
+[L153] T1 | comp[src] -> comp[comp[src]] via comp[src]
+[L154] T1 | comp[src] -> comp[comp[src]] via comp[src]
+
+cc_warp.cu
+Metric | T1     | T2    | T3     | T4    | Total  
+-------+--------+-------+--------+-------+--------
+Count  | 2      | 0     | 4      | 0     | 6      
+Ratio  | 33.33% | 0.00% | 66.67% | 0.00% | 100.00%
+Details
+[L24-32] T3 | comp[src] -> comp[high_comp] via high_comp
+[L24-34] T3 | comp[src] -> comp[high_comp] via high_comp
+[L26-32] T3 | column_indices[offset] -> comp[high_comp] via high_comp
+[L26-34] T3 | column_indices[offset] -> comp[high_comp] via high_comp
+[L43] T1 | comp[src] -> comp[comp[src]] via comp[src]
+[L44] T1 | comp[src] -> comp[comp[src]] via comp[src]
+
+mst_main.cu
+Metric | T1     | T2     | T3     | T4    | Total  
+-------+--------+--------+--------+-------+--------
+Count  | 7      | 2      | 1      | 0     | 10     
+Ratio  | 70.00% | 20.00% | 10.00% | 0.00% | 100.00%
+Details
+[L37-40] T1 | row_offsets[src] -> weight[offset] via offset
+[L37-42] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L69-72] T1 | row_offsets[src] -> weight[offset] via offset
+[L69-74] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L96-100] T1 | goaheadnodeofcomponent[id] -> row_offsets[minwt_node] via minwt_node
+[L96-101] T3 | goaheadnodeofcomponent[id] -> row_offsets[minwt_node + 1] via minwt_node
+[L96-107] T1 | goaheadnodeofcomponent[id] -> partners[minwt_node] via minwt_node
+[L96-108] T1 | goaheadnodeofcomponent[id] -> processinnextiteration[minwt_node] via minwt_node
+[L100-103] T2 | row_offsets[minwt_node] -> weight[offset] via offset
+[L100-105] T2 | row_offsets[minwt_node] -> column_indices[offset] via offset
+
+nvGRAPH_pr.cu
+Metric | T1    | T2    | T3    | T4    | Total
+-------+-------+-------+-------+-------+------
+Count  | 0     | 0     | 0     | 0     | 0    
+Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
+Details
+(none)
+
+nvGRAPH_spmv.cu
+Metric | T1    | T2    | T3    | T4    | Total
+-------+-------+-------+-------+-------+------
+Count  | 0     | 0     | 0     | 0     | 0    
+Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
+Details
+(none)
+
+nvGRAPH_sssp.cu
+Metric | T1    | T2    | T3    | T4    | Total
+-------+-------+-------+-------+-------+------
+Count  | 0     | 0     | 0     | 0     | 0    
+Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
+Details
+(none)
+
+pr_base.cu
+Metric | T1     | T2     | T3    | T4    | Total  
+-------+--------+--------+-------+-------+--------
+Count  | 1      | 1      | 0     | 0     | 2      
+Ratio  | 50.00% | 50.00% | 0.00% | 0.00% | 100.00%
+Details
+[L65-69] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L69-70] T2 | column_indices[offset] -> outgoing_contrib[dst] via dst
+
+pr_delta.cu
+Metric | T1     | T2     | T3    | T4    | Total  
+-------+--------+--------+-------+-------+--------
+Count  | 3      | 2      | 0     | 0     | 5      
+Ratio  | 60.00% | 40.00% | 0.00% | 0.00% | 100.00%
+Details
+[L28-33] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L33-34] T2 | column_indices[offset] -> sums[dst] via dst
+[L50-54] T1 | row_offsets[dst] -> column_indices[offset] via offset
+[L54-55] T2 | column_indices[offset] -> outgoing_contrib[src] via src
+[L80-81] T1 | column_indices[offset] -> outgoing_contrib[src] via src
+
+pr_fusion.cu
+Metric | T1     | T2     | T3    | T4    | Total  
+-------+--------+--------+-------+-------+--------
+Count  | 1      | 1      | 0     | 0     | 2      
+Ratio  | 50.00% | 50.00% | 0.00% | 0.00% | 100.00%
+Details
+[L29-33] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L33-34] T2 | column_indices[offset] -> contrib[dst] via dst
+
+pr_lb.cu
+Metric | T1     | T2    | T3     | T4     | Total  
+-------+--------+-------+--------+--------+--------
+Count  | 4      | 0     | 1      | 1      | 6      
+Ratio  | 66.67% | 0.00% | 16.67% | 16.67% | 100.00%
+Details
+[L101-102] T1 | sh_vertex[warp_id] -> row_offsets[winner] via winner
+[L101-103] T3 | sh_vertex[warp_id] -> row_offsets[winner+1] via winner
+[L101-122] T1 | sh_vertex[warp_id] -> sums[winner] via winner
+[L101-122] T4 | sh_vertex[warp_id] -> row_offsets[winner] via winner ; sh_vertex[warp_id] -> sums[winner] via winner
+[L179-180] T1 | gather_offsets[tx] -> column_indices[offset] via offset
+[L181] T1 | dst_idx[tx] -> sh_total[dst_idx[tx]] via dst_idx[tx]
+
+pr_nvgraph.cu
+Metric | T1    | T2    | T3    | T4    | Total
+-------+-------+-------+-------+-------+------
+Count  | 0     | 0     | 0     | 0     | 0    
+Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
+Details
+(none)
+
+pr_partition.cu
+Metric | T1     | T2    | T3     | T4     | Total  
+-------+--------+-------+--------+--------+--------
+Count  | 6      | 1     | 6      | 2      | 15     
+Ratio  | 40.00% | 6.67% | 40.00% | 13.33% | 100.00%
+Details
+[L109-110] T1 | sh_vertex[warp_id] -> row_offsets[winner] via winner
+[L109-111] T3 | sh_vertex[warp_id] -> row_offsets[winner+1] via winner
+[L109-130] T1 | sh_vertex[warp_id] -> sums[winner] via winner
+[L109-130] T4 | sh_vertex[warp_id] -> row_offsets[winner] via winner ; sh_vertex[warp_id] -> sums[winner] via winner
+[L194-195] T1 | gather_offsets[tx] -> column_indices[offset] via offset
+[L195-196] T2 | column_indices[offset] -> outgoing_contrib[src] via src
+[L196] T1 | dst_idx[tx] -> sh_total[dst_idx[tx]] via dst_idx[tx]
+[L226-227] T1 | column_indices[offset] -> outgoing_contrib[src] via src
+[L283-288] T1 | range_indices[bid][rid] -> partial_sums[bid][lid] via lid
+[L283-289] T3 | range_indices[bid][rid] -> sums[gid] via gid
+[L287-289] T3 | idx_map[bid] -> sums[gid] via gid
+[L304-313] T3 | range_indices[bid][rid] -> idx_map[bid][lid] via lid
+[L304-315] T3 | range_indices[bid][rid] -> partial_sums[bid][lid] via lid
+[L304-315] T4 | range_indices[bid][rid] -> idx_map[bid][lid] via lid ; range_indices[bid][rid] -> partial_sums[bid][lid] via lid
+[L313-316] T3 | idx_map[bid][lid] -> sdata[gid%RANGE_WIDTH] via gid
+
+pr_push.cu
+Metric | T1     | T2     | T3     | T4    | Total  
+-------+--------+--------+--------+-------+--------
+Count  | 5      | 4      | 3      | 1     | 13     
+Ratio  | 38.46% | 30.77% | 23.08% | 7.69% | 100.00%
+Details
+[L22-27] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L27-28] T2 | column_indices[offset] -> sums[dst] via dst
+[L55-63] T3 | row_offsets[sh_vertex] -> column_indices[edge] via edge
+[L63-64] T2 | column_indices[edge] -> sums[dst] via dst
+[L96-97] T1 | sh_vertex[warp_id] -> row_offsets[winner] via winner
+[L96-98] T3 | sh_vertex[warp_id] -> row_offsets[winner+1] via winner
+[L96-100] T1 | sh_vertex[warp_id] -> scores[winner] via winner
+[L96-100] T4 | sh_vertex[warp_id] -> row_offsets[winner] via winner ; sh_vertex[warp_id] -> scores[winner] via winner
+[L97-105] T3 | row_offsets[winner] -> column_indices[edge] via edge
+[L105-106] T2 | column_indices[edge] -> sums[dst] via dst
+[L152-153] T1 | gather_offsets[tx] -> column_indices[edge] via edge
+[L153-154] T2 | column_indices[edge] -> sums[dst] via dst
+[L154] T1 | src_idx[tx] -> values[src_idx[tx]] via src_idx[tx]
+
+pr_push_pb.cu
+Metric | T1     | T2    | T3     | T4    | Total  
+-------+--------+-------+--------+-------+--------
+Count  | 6      | 0     | 9      | 1     | 16     
+Ratio  | 37.50% | 0.00% | 56.25% | 6.25% | 100.00%
+Details
+[L53-64] T3 | row_offsets[sh_vertex] -> contri_bins[dest_bin] via dest_bin
+[L53-64] T3 | row_offsets[sh_vertex] -> pos[offset] via offset
+[L96-97] T1 | sh_vertex[warp_id] -> row_offsets[winner] via winner
+[L96-98] T3 | sh_vertex[warp_id] -> row_offsets[winner+1] via winner
+[L96-100] T1 | sh_vertex[warp_id] -> scores[winner] via winner
+[L96-100] T4 | sh_vertex[warp_id] -> row_offsets[winner] via winner ; sh_vertex[warp_id] -> scores[winner] via winner
+[L97-108] T3 | row_offsets[winner] -> contri_bins[dest_bin] via dest_bin
+[L97-108] T3 | row_offsets[winner] -> pos[offset] via offset
+[L154-158] T1 | gather_offsets[tx] -> pos[offset] via offset
+[L154-158] T3 | gather_offsets[tx] -> contri_bins[dest_bin] via dest_bin
+[L158] T1 | src_idx[tx] -> values[src_idx[tx]] via src_idx[tx]
+[L170-179] T1 | row_offsets[src] -> pos[offset] via offset
+[L170-179] T3 | row_offsets[src] -> contri_bins[dest_bin] via dest_bin
+[L197-198] T3 | vertex_bins[bid][id] -> sdata[v%BIN_WIDTH] via v
+[L219-220] T1 | vertex_bins[bid][id] -> sums[v] via v
+[L242-243] T3 | vertex_bins[bid][id] -> sdata[v%BIN_WIDTH] via v
+
+pr_push_tile.cu
+Metric | T1     | T2     | T3     | T4    | Total  
+-------+--------+--------+--------+-------+--------
+Count  | 8      | 5      | 3      | 1     | 17     
+Ratio  | 47.06% | 29.41% | 17.65% | 5.88% | 100.00%
+Details
+[L29-35] T1 | row_offsets[id] -> column_indices[offset] via offset
+[L31-32] T1 | idx_map[id] -> contrib[src] via src
+[L35-37] T2 | column_indices[offset] -> sums[dst] via dst
+[L64-73] T3 | row_offsets[sh_vertex] -> column_indices[edge] via edge
+[L66-67] T1 | idx_map[sh_vertex] -> contrib[src] via src
+[L73-74] T2 | column_indices[edge] -> sums[dst] via dst
+[L106-107] T1 | sh_vertex[warp_id] -> row_offsets[winner] via winner
+[L106-108] T3 | sh_vertex[warp_id] -> row_offsets[winner+1] via winner
+[L106-110] T1 | sh_vertex[warp_id] -> idx_map[winner] via winner
+[L106-110] T4 | sh_vertex[warp_id] -> row_offsets[winner] via winner ; sh_vertex[warp_id] -> idx_map[winner] via winner
+[L107-116] T3 | row_offsets[winner] -> column_indices[edge] via edge
+[L110-111] T2 | idx_map[winner] -> contrib[src] via src
+[L116-117] T2 | column_indices[edge] -> sums[dst] via dst
+[L144-145] T1 | idx_map[tid] -> contrib[src] via src
+[L162-163] T1 | gather_offsets[tx] -> column_indices[edge] via edge
+[L163-164] T2 | column_indices[edge] -> sums[dst] via dst
+[L164] T1 | src_idx[tx] -> values[src_idx[tx]] via src_idx[tx]
+
+pr_tiling.cu
+Metric | T1     | T2    | T3     | T4     | Total  
+-------+--------+-------+--------+--------+--------
+Count  | 2      | 0     | 1      | 1      | 4      
+Ratio  | 50.00% | 0.00% | 25.00% | 25.00% | 100.00%
+Details
+[L94-95] T1 | sh_vertex[warp_id] -> row_offsets[winner] via winner
+[L94-96] T3 | sh_vertex[warp_id] -> row_offsets[winner+1] via winner
+[L94-115] T1 | sh_vertex[warp_id] -> sums[winner] via winner
+[L94-115] T4 | sh_vertex[warp_id] -> row_offsets[winner] via winner ; sh_vertex[warp_id] -> sums[winner] via winner
+
+pr_vector.cu
+Metric | T1    | T2    | T3    | T4    | Total
+-------+-------+-------+-------+-------+------
+Count  | 0     | 0     | 0     | 0     | 0    
+Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
+Details
+(none)
+
+pr_warp.cu
+Metric | T1      | T2    | T3    | T4    | Total  
+-------+---------+-------+-------+-------+--------
+Count  | 1       | 0     | 0     | 0     | 1      
+Ratio  | 100.00% | 0.00% | 0.00% | 0.00% | 100.00%
+Details
+[L107-108] T1 | column_indices[offset] -> outgoing_contrib[src] via src
+
+scc_base.cu
+Metric | T1     | T2     | T3     | T4     | Total  
+-------+--------+--------+--------+--------+--------
+Count  | 3      | 10     | 6      | 4      | 23     
+Ratio  | 13.04% | 43.48% | 26.09% | 17.39% | 100.00%
+Details
+[L18-21] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L21-23] T2 | column_indices[offset] -> colors[dst] via dst
+[L21-23] T2 | column_indices[offset] -> mark[dst] via dst
+[L21-23] T2 | column_indices[offset] -> visited[dst] via dst
+[L21-23] T4 | column_indices[offset] -> colors[dst] via dst ; column_indices[offset] -> mark[dst] via dst ; column_indices[offset] -> visited[dst] via dst
+[L21-25] T2 | column_indices[offset] -> visited[dst] via dst
+[L40-43] T1 | in_row_offsets[src] -> in_column_indices[offset] via offset
+[L40-51] T1 | in_row_offsets[src] -> out_column_indices[offset] via offset
+[L43-44] T2 | in_column_indices[offset] -> colors[dst] via dst
+[L43-44] T2 | in_column_indices[offset] -> mark[dst] via dst
+[L43-44] T4 | in_column_indices[offset] -> colors[dst] via dst ; in_column_indices[offset] -> mark[dst] via dst
+[L43-52] T2 | in_column_indices[offset] -> colors[dst] via dst
+[L43-52] T2 | in_column_indices[offset] -> mark[dst] via dst
+[L43-52] T4 | in_column_indices[offset] -> colors[dst] via dst ; in_column_indices[offset] -> mark[dst] via dst
+[L51-52] T2 | out_column_indices[offset] -> colors[dst] via dst
+[L51-52] T2 | out_column_indices[offset] -> mark[dst] via dst
+[L51-52] T4 | out_column_indices[offset] -> colors[dst] via dst ; out_column_indices[offset] -> mark[dst] via dst
+[L111-127] T3 | bw_visited[src] -> locks[new_color & PIVOT_HASH_CONST] via new_color
+[L111-127] T3 | fw_visited[src] -> locks[new_color & PIVOT_HASH_CONST] via new_color
+[L111-128] T3 | bw_visited[src] -> locks[new_color & PIVOT_HASH_CONST] via new_color
+[L111-128] T3 | fw_visited[src] -> locks[new_color & PIVOT_HASH_CONST] via new_color
+[L118-127] T3 | colors[src] -> locks[new_color & PIVOT_HASH_CONST] via new_color
+[L118-128] T3 | colors[src] -> locks[new_color & PIVOT_HASH_CONST] via new_color
+
+scc_bitset.cu
+Metric | T1     | T2     | T3    | T4     | Total  
+-------+--------+--------+-------+--------+--------
+Count  | 12     | 36     | 4     | 12     | 64     
+Ratio  | 18.75% | 56.25% | 6.25% | 18.75% | 100.00%
+Details
+[L22-25] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L25-27] T2 | column_indices[offset] -> colors[dst] via dst
+[L25-27] T2 | column_indices[offset] -> status[dst] via dst
+[L25-27] T4 | column_indices[offset] -> colors[dst] via dst ; column_indices[offset] -> status[dst] via dst
+[L25-29] T2 | column_indices[offset] -> status[dst] via dst
+[L25-30] T2 | column_indices[offset] -> scc_root[dst] via dst
+[L25-30] T4 | column_indices[offset] -> status[dst] via dst ; column_indices[offset] -> scc_root[dst] via dst
+[L67-69] T1 | gather_offsets[threadIdx.x] -> column_indices[edge] via edge
+[L90-93] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L93-95] T2 | column_indices[offset] -> colors[dst] via dst
+[L93-95] T2 | column_indices[offset] -> status[dst] via dst
+[L93-95] T4 | column_indices[offset] -> colors[dst] via dst ; column_indices[offset] -> status[dst] via dst
+[L93-97] T2 | column_indices[offset] -> status[dst] via dst
+[L132-134] T1 | gather_offsets[threadIdx.x] -> column_indices[edge] via edge
+[L155-158] T1 | in_row_offsets[src] -> in_column_indices[offset] via offset
+[L155-166] T1 | in_row_offsets[src] -> out_column_indices[offset] via offset
+[L158-159] T2 | in_column_indices[offset] -> colors[dst] via dst
+[L158-159] T2 | in_column_indices[offset] -> status[dst] via dst
+[L158-159] T4 | in_column_indices[offset] -> colors[dst] via dst ; in_column_indices[offset] -> status[dst] via dst
+[L158-167] T2 | in_column_indices[offset] -> colors[dst] via dst
+[L158-167] T2 | in_column_indices[offset] -> status[dst] via dst
+[L158-167] T4 | in_column_indices[offset] -> colors[dst] via dst ; in_column_indices[offset] -> status[dst] via dst
+[L166-167] T2 | out_column_indices[offset] -> colors[dst] via dst
+[L166-167] T2 | out_column_indices[offset] -> status[dst] via dst
+[L166-167] T4 | out_column_indices[offset] -> colors[dst] via dst ; out_column_indices[offset] -> status[dst] via dst
+[L189-193] T1 | out_row_offsets[src] -> out_column_indices[offset] via offset
+[L189-205] T1 | out_row_offsets[src] -> out_column_indices[offset] via offset
+[L189-235] T1 | out_row_offsets[src] -> in_column_indices[offset] via offset
+[L189-247] T1 | out_row_offsets[src] -> in_column_indices[offset] via offset
+[L193-194] T2 | out_column_indices[offset] -> colors[dst] via dst
+[L193-194] T2 | out_column_indices[offset] -> status[dst] via dst
+[L193-194] T4 | out_column_indices[offset] -> colors[dst] via dst ; out_column_indices[offset] -> status[dst] via dst
+[L193-206] T2 | out_column_indices[offset] -> colors[dst] via dst
+[L193-206] T2 | out_column_indices[offset] -> status[dst] via dst
+[L193-206] T4 | out_column_indices[offset] -> colors[dst] via dst ; out_column_indices[offset] -> status[dst] via dst ; out_column_indices[offset] -> colors[dst] via dst ; out_column_indices[offset] -> status[dst] via dst
+[L193-236] T2 | out_column_indices[offset] -> colors[dst] via dst
+[L193-236] T2 | out_column_indices[offset] -> status[dst] via dst
+[L193-236] T4 | out_column_indices[offset] -> colors[dst] via dst ; out_column_indices[offset] -> status[dst] via dst ; out_column_indices[offset] -> colors[dst] via dst ; out_column_indices[offset] -> status[dst] via dst
+[L193-248] T2 | out_column_indices[offset] -> colors[dst] via dst
+[L193-248] T2 | out_column_indices[offset] -> status[dst] via dst
+[L193-248] T4 | out_column_indices[offset] -> colors[dst] via dst ; out_column_indices[offset] -> status[dst] via dst ; out_column_indices[offset] -> colors[dst] via dst ; out_column_indices[offset] -> status[dst] via dst
+[L205-206] T2 | out_column_indices[offset] -> colors[dst] via dst
+[L205-206] T2 | out_column_indices[offset] -> status[dst] via dst
+[L205-236] T2 | out_column_indices[offset] -> colors[dst] via dst
+[L205-236] T2 | out_column_indices[offset] -> status[dst] via dst
+[L205-248] T2 | out_column_indices[offset] -> colors[dst] via dst
+[L205-248] T2 | out_column_indices[offset] -> status[dst] via dst
+[L235-236] T2 | in_column_indices[offset] -> colors[dst] via dst
+[L235-236] T2 | in_column_indices[offset] -> status[dst] via dst
+[L235-236] T4 | in_column_indices[offset] -> colors[dst] via dst ; in_column_indices[offset] -> status[dst] via dst
+[L235-248] T2 | in_column_indices[offset] -> colors[dst] via dst
+[L235-248] T2 | in_column_indices[offset] -> status[dst] via dst
+[L235-248] T4 | in_column_indices[offset] -> colors[dst] via dst ; in_column_indices[offset] -> status[dst] via dst ; in_column_indices[offset] -> colors[dst] via dst ; in_column_indices[offset] -> status[dst] via dst
+[L247-248] T2 | in_column_indices[offset] -> colors[dst] via dst
+[L247-248] T2 | in_column_indices[offset] -> status[dst] via dst
+[L281-284] T1 | in_row_offsets[src] -> in_column_indices[offset] via offset
+[L281-292] T1 | in_row_offsets[src] -> out_column_indices[offset] via offset
+[L284-285] T2 | in_column_indices[offset] -> status[dst] via dst
+[L284-293] T2 | in_column_indices[offset] -> status[dst] via dst
+[L292-293] T2 | out_column_indices[offset] -> status[dst] via dst
+[L311-322] T3 | status[src] -> locks[new_color & PIVOT_HASH_CONST] via new_color
+[L311-323] T3 | status[src] -> locks[new_color & PIVOT_HASH_CONST] via new_color
+[L317-322] T3 | colors[src] -> locks[new_color & PIVOT_HASH_CONST] via new_color
+[L317-323] T3 | colors[src] -> locks[new_color & PIVOT_HASH_CONST] via new_color
+
+scc_topo.cu
+Metric | T1    | T2    | T3    | T4    | Total
+-------+-------+-------+-------+-------+------
+Count  | 0     | 0     | 0     | 0     | 0    
+Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
+Details
+(none)
+
+scc_two_phase.cu
+Metric | T1    | T2    | T3    | T4    | Total
+-------+-------+-------+-------+-------+------
+Count  | 0     | 0     | 0     | 0     | 0    
+Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
+Details
+(none)
+
+scc_wcc.cu
+Metric | T1     | T2     | T3    | T4     | Total  
+-------+--------+--------+-------+--------+--------
+Count  | 3      | 4      | 0     | 1      | 8      
+Ratio  | 37.50% | 50.00% | 0.00% | 12.50% | 100.00%
+Details
+[L6-10] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L10-11] T2 | column_indices[offset] -> colors[dst] via dst
+[L10-11] T2 | column_indices[offset] -> status[dst] via dst
+[L10-11] T4 | column_indices[offset] -> colors[dst] via dst ; column_indices[offset] -> status[dst] via dst
+[L10-12] T2 | column_indices[offset] -> wcc[dst] via dst
+[L10-13] T2 | column_indices[offset] -> wcc[dst] via dst
+[L25-26] T1 | wcc[src] -> wcc[wcc_src] via wcc_src
+[L51-53] T1 | wcc[src] -> colors[wcc_src] via wcc_src
+
+sgd_base.cu
+Metric | T1     | T2    | T3     | T4     | Total  
+-------+--------+-------+--------+--------+--------
+Count  | 2      | 0     | 1      | 1      | 4      
+Ratio  | 50.00% | 0.00% | 25.00% | 25.00% | 100.00%
+Details
+[L22-27] T1 | row_offsets[user_id] -> column_indices[offset] via offset
+[L22-33] T1 | row_offsets[user_id] -> rating[offset] via offset
+[L22-33] T4 | row_offsets[user_id] -> column_indices[offset] via offset ; row_offsets[user_id] -> rating[offset] via offset
+[L27-29] T3 | column_indices[offset] -> item_lv[item_offset] via item_offset
+
+sgd_vector.cu
+Metric | T1     | T2    | T3     | T4     | Total  
+-------+--------+-------+--------+--------+--------
+Count  | 2      | 0     | 2      | 1      | 5      
+Ratio  | 40.00% | 0.00% | 40.00% | 20.00% | 100.00%
+Details
+[L43-47] T1 | ptrs[warp_lane][0] -> column_indices[offset] via offset
+[L43-75] T1 | ptrs[warp_lane][0] -> rating[offset] via offset
+[L43-75] T4 | ptrs[warp_lane][0] -> column_indices[offset] via offset ; ptrs[warp_lane][0] -> rating[offset] via offset
+[L47-56] T3 | column_indices[offset] -> item_lv[base_q+thread_lane+i] via base_q
+[L47-82] T3 | column_indices[offset] -> item_lv[base_q+thread_lane+i] via base_q
+
+spmv_base.cu
+Metric | T1     | T2     | T3    | T4    | Total  
+-------+--------+--------+-------+-------+--------
+Count  | 1      | 1      | 0     | 0     | 2      
+Ratio  | 50.00% | 50.00% | 0.00% | 0.00% | 100.00%
+Details
+[L19-22] T1 | Ap[row] -> Ax[offset] via offset
+[L22] T2 | Aj[offset] -> x[Aj[offset]] via Aj[offset]
+
+spmv_cusparse.cu
+Metric | T1    | T2    | T3    | T4    | Total
+-------+-------+-------+-------+-------+------
+Count  | 0     | 0     | 0     | 0     | 0    
+Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
+Details
+(none)
+
+spmv_partition.cu
+Metric | T1     | T2    | T3     | T4     | Total  
+-------+--------+-------+--------+--------+--------
+Count  | 3      | 0     | 8      | 4      | 15     
+Ratio  | 20.00% | 0.00% | 53.33% | 26.67% | 100.00%
+Details
+[L56-65] T3 | Ap[row] -> Aj[offset] via offset
+[L56-65] T3 | Ap[row] -> Ax[offset] via offset
+[L56-65] T4 | Ap[row] -> Aj[offset] via offset ; Ap[row] -> Ax[offset] via offset
+[L101-102] T1 | sh_vertex[warp_id] -> Ap[winner] via winner
+[L101-103] T3 | sh_vertex[warp_id] -> Ap[winner+1] via winner
+[L101-120] T1 | sh_vertex[warp_id] -> partial_sums[winner] via winner
+[L101-120] T4 | sh_vertex[warp_id] -> Ap[winner] via winner ; sh_vertex[warp_id] -> partial_sums[winner] via winner
+[L102-111] T3 | Ap[winner] -> Aj[offset] via offset
+[L102-111] T3 | Ap[winner] -> Ax[offset] via offset
+[L102-111] T4 | Ap[winner] -> Aj[offset] via offset ; Ap[winner] -> Ax[offset] via offset
+[L129-133] T1 | Ap[row] -> Aj[offset] via offset
+[L182-189] T3 | range_indices[bid][rid] -> idx_map[bid][lid] via lid
+[L182-190] T3 | range_indices[bid][rid] -> partial_sums[bid][lid] via lid
+[L182-190] T4 | range_indices[bid][rid] -> idx_map[bid][lid] via lid ; range_indices[bid][rid] -> partial_sums[bid][lid] via lid
+[L189-191] T3 | idx_map[bid][lid] -> sdata[gid%RANGE_WIDTH] via gid
+
+spmv_push.cu
+Metric | T1     | T2     | T3     | T4     | Total  
+-------+--------+--------+--------+--------+--------
+Count  | 7      | 4      | 5      | 5      | 21     
+Ratio  | 33.33% | 19.05% | 23.81% | 23.81% | 100.00%
+Details
+[L16-20] T1 | Ap[row] -> Aj[offset] via offset
+[L16-21] T1 | Ap[row] -> Ax[offset] via offset
+[L16-21] T4 | Ap[row] -> Aj[offset] via offset ; Ap[row] -> Ax[offset] via offset
+[L20-22] T2 | Aj[offset] -> y[dst] via dst
+[L52-60] T3 | Ap[sh_vertex] -> Aj[edge] via edge
+[L52-61] T3 | Ap[sh_vertex] -> Ax[edge] via edge
+[L52-61] T4 | Ap[sh_vertex] -> Aj[edge] via edge ; Ap[sh_vertex] -> Ax[edge] via edge
+[L60-61] T2 | Aj[edge] -> y[dst] via dst
+[L96-97] T1 | sh_vertex[warp_id] -> Ap[winner] via winner
+[L96-98] T3 | sh_vertex[warp_id] -> Ap[winner+1] via winner
+[L96-100] T1 | sh_vertex[warp_id] -> x[winner] via winner
+[L96-100] T4 | sh_vertex[warp_id] -> Ap[winner] via winner ; sh_vertex[warp_id] -> x[winner] via winner
+[L97-105] T3 | Ap[winner] -> Aj[edge] via edge
+[L97-106] T3 | Ap[winner] -> Ax[edge] via edge
+[L97-106] T4 | Ap[winner] -> Aj[edge] via edge ; Ap[winner] -> Ax[edge] via edge
+[L105-106] T2 | Aj[edge] -> y[dst] via dst
+[L154-155] T1 | gather_offsets[tx] -> Aj[edge] via edge
+[L154-156] T1 | gather_offsets[tx] -> Ax[edge] via edge
+[L154-156] T4 | gather_offsets[tx] -> Aj[edge] via edge ; gather_offsets[tx] -> Ax[edge] via edge
+[L155-156] T2 | Aj[edge] -> y[dst] via dst
+[L156] T1 | src_idx[tx] -> values[src_idx[tx]] via src_idx[tx]
+
+spmv_push_tile.cu
+Metric | T1     | T2     | T3     | T4     | Total  
+-------+--------+--------+--------+--------+--------
+Count  | 10     | 5      | 5      | 5      | 25     
+Ratio  | 40.00% | 20.00% | 20.00% | 20.00% | 100.00%
+Details
+[L19-24] T1 | Ap[id] -> Aj[offset] via offset
+[L19-25] T1 | Ap[id] -> Ax[offset] via offset
+[L19-25] T4 | Ap[id] -> Aj[offset] via offset ; Ap[id] -> Ax[offset] via offset
+[L21-22] T1 | idx_map[id] -> x[row] via row
+[L24-26] T2 | Aj[offset] -> y[dst] via dst
+[L53-62] T3 | Ap[sh_vertex] -> Aj[edge] via edge
+[L53-63] T3 | Ap[sh_vertex] -> Ax[edge] via edge
+[L53-63] T4 | Ap[sh_vertex] -> Aj[edge] via edge ; Ap[sh_vertex] -> Ax[edge] via edge
+[L56-57] T1 | idx_map[sh_vertex] -> x[src] via src
+[L62-63] T2 | Aj[edge] -> y[dst] via dst
+[L95-96] T1 | sh_vertex[warp_id] -> Ap[winner] via winner
+[L95-97] T3 | sh_vertex[warp_id] -> Ap[winner+1] via winner
+[L95-99] T1 | sh_vertex[warp_id] -> idx_map[winner] via winner
+[L95-99] T4 | sh_vertex[warp_id] -> Ap[winner] via winner ; sh_vertex[warp_id] -> idx_map[winner] via winner
+[L96-105] T3 | Ap[winner] -> Aj[edge] via edge
+[L96-106] T3 | Ap[winner] -> Ax[edge] via edge
+[L96-106] T4 | Ap[winner] -> Aj[edge] via edge ; Ap[winner] -> Ax[edge] via edge
+[L99-100] T2 | idx_map[winner] -> x[src] via src
+[L105-106] T2 | Aj[edge] -> y[dst] via dst
+[L133-134] T1 | idx_map[tid] -> x[src] via src
+[L152-153] T1 | gather_offsets[tx] -> Aj[edge] via edge
+[L152-154] T1 | gather_offsets[tx] -> Ax[edge] via edge
+[L152-154] T4 | gather_offsets[tx] -> Aj[edge] via edge ; gather_offsets[tx] -> Ax[edge] via edge
+[L153-154] T2 | Aj[edge] -> y[dst] via dst
+[L154] T1 | src_idx[tx] -> values[src_idx[tx]] via src_idx[tx]
+
+spmv_tex.cu
+Metric | T1     | T2    | T3    | T4     | Total  
+-------+--------+-------+-------+--------+--------
+Count  | 2      | 0     | 0     | 1      | 3      
+Ratio  | 66.67% | 0.00% | 0.00% | 33.33% | 100.00%
+Details
+[L20-23] T1 | Ap[row] -> Aj[offset] via offset
+[L20-23] T1 | Ap[row] -> Ax[offset] via offset
+[L20-23] T4 | Ap[row] -> Aj[offset] via offset ; Ap[row] -> Ax[offset] via offset
+
+spmv_tiling.cu
+Metric | T1     | T2    | T3    | T4     | Total  
+-------+--------+-------+-------+--------+--------
+Count  | 2      | 0     | 0     | 1      | 3      
+Ratio  | 66.67% | 0.00% | 0.00% | 33.33% | 100.00%
+Details
+[L34-39] T1 | Ap[row] -> Aj[offset] via offset
+[L34-39] T1 | Ap[row] -> Ax[offset] via offset
+[L34-39] T4 | Ap[row] -> Aj[offset] via offset ; Ap[row] -> Ax[offset] via offset
+
+spmv_vector.cu
+Metric | T1    | T2    | T3    | T4    | Total
+-------+-------+-------+-------+-------+------
+Count  | 0     | 0     | 0     | 0     | 0    
+Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
+Details
+(none)
+
+spmv_warp.cu
+Metric | T1    | T2    | T3    | T4    | Total
+-------+-------+-------+-------+-------+------
+Count  | 0     | 0     | 0     | 0     | 0    
+Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
+Details
+(none)
+
+sssp_davidson.cu
+Metric | T1    | T2    | T3    | T4    | Total
+-------+-------+-------+-------+-------+------
+Count  | 0     | 0     | 0     | 0     | 0    
+Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
+Details
+(none)
+
+sssp_dstep.cu
+Metric | T1     | T2     | T3     | T4     | Total  
+-------+--------+--------+--------+--------+--------
+Count  | 3      | 2      | 2      | 1      | 8      
+Ratio  | 37.50% | 25.00% | 25.00% | 12.50% | 100.00%
+Details
+[L112-116] T1 | valid[tid] -> out_queue[pos] via pos
+[L128-134] T3 | valid1[tid] -> v1[pos+low_offset] via pos
+[L128-142] T3 | valid1[tid] -> v2[pos+up_offset] via pos
+[L171-174] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L171-176] T1 | row_offsets[src] -> weight[offset] via offset
+[L171-176] T4 | row_offsets[src] -> column_indices[offset] via offset ; row_offsets[src] -> weight[offset] via offset
+[L174-175] T2 | column_indices[offset] -> dist[dst] via dst
+[L174-179] T2 | column_indices[offset] -> dist[dst] via dst
+
+sssp_linear_base.cu
+Metric | T1     | T2     | T3    | T4     | Total  
+-------+--------+--------+-------+--------+--------
+Count  | 2      | 2      | 0     | 1      | 5      
+Ratio  | 40.00% | 40.00% | 0.00% | 20.00% | 100.00%
+Details
+[L36-39] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L36-41] T1 | row_offsets[src] -> weight[offset] via offset
+[L36-41] T4 | row_offsets[src] -> column_indices[offset] via offset ; row_offsets[src] -> weight[offset] via offset
+[L39-40] T2 | column_indices[offset] -> dist[dst] via dst
+[L39-43] T2 | column_indices[offset] -> dist[dst] via dst
+
+sssp_linear_lb.cu
+Metric | T1     | T2    | T3     | T4     | Total  
+-------+--------+-------+--------+--------+--------
+Count  | 3      | 0     | 3      | 1      | 7      
+Ratio  | 42.86% | 0.00% | 42.86% | 14.29% | 100.00%
+Details
+[L17-19] T1 | column_indices[edge] -> dist[dst] via dst
+[L17-20] T1 | column_indices[edge] -> dist[dst] via dst
+[L52-61] T3 | row_offsets[sh_vertex] -> column_indices[offset] via offset
+[L52-62] T3 | row_offsets[sh_vertex] -> weight[offset] via offset
+[L52-62] T4 | row_offsets[sh_vertex] -> column_indices[offset] via offset ; row_offsets[sh_vertex] -> weight[offset] via offset
+[L104-105] T1 | sh_vertex[warp_id] -> row_offsets[winner] via winner
+[L104-106] T3 | sh_vertex[warp_id] -> row_offsets[winner + 1] via winner
+
+sssp_topo_base.cu
+Metric | T1     | T2     | T3    | T4     | Total  
+-------+--------+--------+-------+--------+--------
+Count  | 2      | 3      | 0     | 1      | 6      
+Ratio  | 33.33% | 50.00% | 0.00% | 16.67% | 100.00%
+Details
+[L35-38] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L35-40] T1 | row_offsets[src] -> weight[offset] via offset
+[L35-40] T4 | row_offsets[src] -> column_indices[offset] via offset ; row_offsets[src] -> weight[offset] via offset
+[L38-39] T2 | column_indices[offset] -> dist[dst] via dst
+[L38-42] T2 | column_indices[offset] -> dist[dst] via dst
+[L38-43] T2 | column_indices[offset] -> expanded[dst] via dst
+
+sssp_topo_lb.cu
+Metric | T1     | T2    | T3     | T4    | Total  
+-------+--------+-------+--------+-------+--------
+Count  | 4      | 0     | 1      | 0     | 5      
+Ratio  | 80.00% | 0.00% | 20.00% | 0.00% | 100.00%
+Details
+[L14-17] T1 | column_indices[edge] -> dist[dst] via dst
+[L14-18] T1 | column_indices[edge] -> dist[dst] via dst
+[L14-19] T1 | column_indices[edge] -> expanded[dst] via dst
+[L89-90] T1 | sh_vertex[warp_id] -> row_offsets[winner] via winner
+[L89-91] T3 | sh_vertex[warp_id] -> row_offsets[winner + 1] via winner
+
+symgs_base.cu
+Metric | T1     | T2     | T3     | T4     | Total  
+-------+--------+--------+--------+--------+--------
+Count  | 3      | 4      | 1      | 2      | 10     
+Ratio  | 30.00% | 40.00% | 10.00% | 20.00% | 100.00%
+Details
+[L15-16] T1 | indices[id] -> Ap[inew] via inew
+[L15-17] T3 | indices[id] -> Ap[inew+1] via inew
+[L15-25] T1 | indices[id] -> b[inew] via inew
+[L15-25] T1 | indices[id] -> x[inew] via inew
+[L15-25] T4 | indices[id] -> Ap[inew] via inew ; indices[id] -> b[inew] via inew ; indices[id] -> x[inew] via inew
+[L16-21] T2 | Ap[inew] -> Aj[jj] via jj
+[L16-22] T2 | Ap[inew] -> Ax[jj] via jj
+[L16-23] T2 | Ap[inew] -> Ax[jj] via jj
+[L16-23] T4 | Ap[inew] -> Aj[jj] via jj ; Ap[inew] -> Ax[jj] via jj ; Ap[inew] -> Ax[jj] via jj
+[L21-23] T2 | Aj[jj] -> x[j] via j
+
+symgs_tex.cu
+Metric | T1     | T2     | T3     | T4     | Total  
+-------+--------+--------+--------+--------+--------
+Count  | 2      | 4      | 1      | 2      | 9      
+Ratio  | 22.22% | 44.44% | 11.11% | 22.22% | 100.00%
+Details
+[L17-18] T1 | indices[id] -> Ap[inew] via inew
+[L17-19] T3 | indices[id] -> Ap[inew+1] via inew
+[L17-27] T1 | indices[id] -> x[inew] via inew
+[L17-27] T4 | indices[id] -> Ap[inew] via inew ; indices[id] -> x[inew] via inew
+[L18-23] T2 | Ap[inew] -> Aj[jj] via jj
+[L18-24] T2 | Ap[inew] -> Ax[jj] via jj
+[L18-25] T2 | Ap[inew] -> Ax[jj] via jj
+[L18-25] T4 | Ap[inew] -> Aj[jj] via jj ; Ap[inew] -> Ax[jj] via jj ; Ap[inew] -> Ax[jj] via jj
+[L23-25] T2 | Aj[jj] -> x[j] via j
+
+symgs_vector.cu
+Metric | T1     | T2     | T3     | T4     | Total  
+-------+--------+--------+--------+--------+--------
+Count  | 4      | 2      | 4      | 3      | 13     
+Ratio  | 30.77% | 15.38% | 30.77% | 23.08% | 100.00%
+Details
+[L28-33] T3 | indices[index] -> Ap[row + thread_lane] via row
+[L28-84] T1 | indices[index] -> b[row] via row
+[L28-84] T1 | indices[index] -> x[row] via row
+[L28-84] T4 | indices[index] -> b[row] via row ; indices[index] -> x[row] via row
+[L35-47] T3 | ptrs[vector_lane][0] -> Aj[jj] via jj
+[L35-49] T3 | ptrs[vector_lane][0] -> Ax[jj] via jj
+[L35-50] T3 | ptrs[vector_lane][0] -> Ax[jj] via jj
+[L35-50] T4 | ptrs[vector_lane][0] -> Aj[jj] via jj ; ptrs[vector_lane][0] -> Ax[jj] via jj ; ptrs[vector_lane][0] -> Ax[jj] via jj
+[L47-49] T2 | Aj[jj] -> x[col] via col
+[L47-57] T2 | Aj[jj] -> x[col] via col
+[L47-57] T4 | Aj[jj] -> x[col] via col ; Aj[jj] -> x[col] via col
+[L55-57] T1 | Aj[jj] -> x[col] via col
+[L65-67] T1 | Aj[jj] -> x[col] via col
+
+symgs_warp.cu
+Metric | T1     | T2    | T3     | T4     | Total  
+-------+--------+-------+--------+--------+--------
+Count  | 3      | 0     | 1      | 1      | 5      
+Ratio  | 60.00% | 0.00% | 20.00% | 20.00% | 100.00%
+Details
+[L23-28] T3 | indices[index] -> Ap[row + thread_lane] via row
+[L23-55] T1 | indices[index] -> b[row] via row
+[L23-55] T1 | indices[index] -> x[row] via row
+[L23-55] T4 | indices[index] -> b[row] via row ; indices[index] -> x[row] via row
+[L37-39] T1 | Aj[jj] -> x[col] via col
+
+tc_bin.cu
+Metric | T1     | T2     | T3     | T4     | Total  
+-------+--------+--------+--------+--------+--------
+Count  | 1      | 3      | 1      | 1      | 6      
+Ratio  | 16.67% | 50.00% | 16.67% | 16.67% | 100.00%
+Details
+[L62-67] T1 | row_offsets[src] -> column_indices[offset] via offset
+[L67-69] T2 | column_indices[offset] -> degrees[dst] via dst
+[L67-78] T2 | column_indices[offset] -> degrees[search] via search
+[L67-78] T4 | column_indices[offset] -> degrees[dst] via dst ; column_indices[offset] -> degrees[search] via search
+[L67-83] T2 | column_indices[offset] -> row_offsets[search] via search
+[L76-82] T3 | row_offsets[lookup] -> column_indices[index] via index
+
+tc_gpu_base.cu
+Metric | T1    | T2    | T3    | T4    | Total
+-------+-------+-------+-------+-------+------
+Count  | 0     | 0     | 0     | 0     | 0    
+Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
+Details
+(none)
+
+vc_linear_base.cu
+Metric | T1     | T2     | T3    | T4    | Total  
+-------+--------+--------+-------+-------+--------
+Count  | 2      | 3      | 0     | 0     | 5      
+Ratio  | 40.00% | 60.00% | 0.00% | 0.00% | 100.00%
+Details
+[L17-22] T1 | row_offsets[vertex] -> column_indices[offset] via offset
+[L22-23] T2 | column_indices[offset] -> colors[neighbor] via neighbor
+[L23-25] T2 | colors[neighbor] -> forbiddenColors[color] via color
+[L48-51] T1 | row_offsets[vertex] -> column_indices[offset] via offset
+[L51-52] T2 | column_indices[offset] -> colors[neighbor] via neighbor
+
+vc_linear_bitset.cu
+Metric | T1     | T2     | T3     | T4    | Total  
+-------+--------+--------+--------+-------+--------
+Count  | 2      | 2      | 1      | 0     | 5      
+Ratio  | 40.00% | 40.00% | 20.00% | 0.00% | 100.00%
+Details
+[L49-54] T1 | row_offsets[vertex] -> column_indices[offset] via offset
+[L54-55] T2 | column_indices[offset] -> colors[neighbor] via neighbor
+[L55-56] T3 | colors[neighbor] -> forbiddenColors[color / 32] via color
+[L72-75] T1 | row_offsets[vertex] -> column_indices[offset] via offset
+[L75-76] T2 | column_indices[offset] -> colors[neighbor] via neighbor
+
+vc_linear_warp.cu
+Metric | T1     | T2     | T3     | T4    | Total  
+-------+--------+--------+--------+-------+--------
+Count  | 2      | 1      | 1      | 0     | 4      
+Ratio  | 50.00% | 25.00% | 25.00% | 0.00% | 100.00%
+Details
+[L28-33] T1 | row_offsets[vertex] -> column_indices[offset] via offset
+[L33-34] T2 | column_indices[offset] -> colors[neighbor] via neighbor
+[L34-35] T3 | colors[neighbor] -> forbiddenColors[color / 32] via color
+[L82-83] T1 | column_indices[offset] -> colors[dst] via dst
+
+vc_topo_base.cu
+Metric | T1     | T2     | T3    | T4    | Total  
+-------+--------+--------+-------+-------+--------
+Count  | 2      | 3      | 0     | 0     | 5      
+Ratio  | 40.00% | 60.00% | 0.00% | 0.00% | 100.00%
+Details
+[L15-18] T1 | row_offsets[id] -> column_indices[offset] via offset
+[L18-19] T2 | column_indices[offset] -> colors[neighbor] via neighbor
+[L19-20] T2 | colors[neighbor] -> forbiddenColors[color] via color
+[L37-41] T1 | row_offsets[id] -> column_indices[offset] via offset
+[L41-42] T2 | column_indices[offset] -> colors[neighbor] via neighbor
+
+vc_topo_bitset.cu
+Metric | T1     | T2     | T3     | T4    | Total  
+-------+--------+--------+--------+-------+--------
+Count  | 2      | 2      | 1      | 0     | 5      
+Ratio  | 40.00% | 40.00% | 20.00% | 0.00% | 100.00%
+Details
+[L25-30] T1 | row_offsets[id] -> column_indices[offset] via offset
+[L30-31] T2 | column_indices[offset] -> colors[neighbor] via neighbor
+[L31-32] T3 | colors[neighbor] -> forbiddenColors[color / 32] via color
+[L42-46] T1 | row_offsets[id] -> column_indices[offset] via offset
+[L46-47] T2 | column_indices[offset] -> colors[neighbor] via neighbor
+
+vc_topo_warp.cu
+Metric | T1     | T2     | T3     | T4    | Total  
+-------+--------+--------+--------+-------+--------
+Count  | 2      | 1      | 1      | 0     | 4      
+Ratio  | 50.00% | 25.00% | 25.00% | 0.00% | 100.00%
+Details
+[L27-32] T1 | row_offsets[id] -> column_indices[offset] via offset
+[L32-33] T2 | column_indices[offset] -> colors[neighbor] via neighbor
+[L33-34] T3 | colors[neighbor] -> forbiddenColors[color / 32] via color
+[L121-122] T1 | column_indices[offset] -> colors[dst] via dst
+
+vecAdd_base.cu
+Metric | T1    | T2    | T3    | T4    | Total
+-------+-------+-------+-------+-------+------
+Count  | 0     | 0     | 0     | 0     | 0    
+Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
+Details
+(none)
+
+vecAdd_hotspot.cu
+Metric | T1    | T2    | T3    | T4    | Total
+-------+-------+-------+-------+-------+------
+Count  | 0     | 0     | 0     | 0     | 0    
+Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
+Details
+(none)
+
+vecAdd_libor.cu
+Metric | T1    | T2    | T3    | T4    | Total
+-------+-------+-------+-------+-------+------
+Count  | 0     | 0     | 0     | 0     | 0    
+Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
+Details
+(none)
+
+================================================
+Overall Summary
+Metric | T1     | T2     | T3     | T4     | Total  
+-------+--------+--------+--------+--------+--------
+Count  | 377    | 296    | 186    | 143    | 1002   
+Ratio  | 37.62% | 29.54% | 18.56% | 14.27% | 100.00%

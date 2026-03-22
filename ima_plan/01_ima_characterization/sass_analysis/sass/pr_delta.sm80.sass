@@ -1,0 +1,1280 @@
+	.target	sm_80
+
+	.elftype	@"ET_EXEC"
+
+
+//--------------------- .text._ZN3cub17CUB_300104_SM_8006detail8for_each13static_kernelINS2_12policy_hub_t12policy_500_tElN6thrust23THRUST_300104_SM_800_NS8cuda_cub10__tabulate7functorIPiNS7_6system6detail7generic6detail22compute_sequence_valueIiEEEEEEvT0_T1_ --------------------------
+	.section	.text._ZN3cub17CUB_300104_SM_8006detail8for_each13static_kernelINS2_12policy_hub_t12policy_500_tElN6thrust23THRUST_300104_SM_800_NS8cuda_cub10__tabulate7functorIPiNS7_6system6detail7generic6detail22compute_sequence_valueIiEEEEEEvT0_T1_,"ax",@progbits
+	.sectioninfo	@"SHI_REGISTERS=12"
+	.align	128
+        .global         _ZN3cub17CUB_300104_SM_8006detail8for_each13static_kernelINS2_12policy_hub_t12policy_500_tElN6thrust23THRUST_300104_SM_800_NS8cuda_cub10__tabulate7functorIPiNS7_6system6detail7generic6detail22compute_sequence_valueIiEEEEEEvT0_T1_
+        .type           _ZN3cub17CUB_300104_SM_8006detail8for_each13static_kernelINS2_12policy_hub_t12policy_500_tElN6thrust23THRUST_300104_SM_800_NS8cuda_cub10__tabulate7functorIPiNS7_6system6detail7generic6detail22compute_sequence_valueIiEEEEEEvT0_T1_,@function
+        .size           _ZN3cub17CUB_300104_SM_8006detail8for_each13static_kernelINS2_12policy_hub_t12policy_500_tElN6thrust23THRUST_300104_SM_800_NS8cuda_cub10__tabulate7functorIPiNS7_6system6detail7generic6detail22compute_sequence_valueIiEEEEEEvT0_T1_,(.L_x_60 - _ZN3cub17CUB_300104_SM_8006detail8for_each13static_kernelINS2_12policy_hub_t12policy_500_tElN6thrust23THRUST_300104_SM_800_NS8cuda_cub10__tabulate7functorIPiNS7_6system6detail7generic6detail22compute_sequence_valueIiEEEEEEvT0_T1_)
+        .other          _ZN3cub17CUB_300104_SM_8006detail8for_each13static_kernelINS2_12policy_hub_t12policy_500_tElN6thrust23THRUST_300104_SM_800_NS8cuda_cub10__tabulate7functorIPiNS7_6system6detail7generic6detail22compute_sequence_valueIiEEEEEEvT0_T1_,@"STO_CUDA_ENTRY STV_DEFAULT"
+_ZN3cub17CUB_300104_SM_8006detail8for_each13static_kernelINS2_12policy_hub_t12policy_500_tElN6thrust23THRUST_300104_SM_800_NS8cuda_cub10__tabulate7functorIPiNS7_6system6detail7generic6detail22compute_sequence_valueIiEEEEEEvT0_T1_:
+.text._ZN3cub17CUB_300104_SM_8006detail8for_each13static_kernelINS2_12policy_hub_t12policy_500_tElN6thrust23THRUST_300104_SM_800_NS8cuda_cub10__tabulate7functorIPiNS7_6system6detail7generic6detail22compute_sequence_valueIiEEEEEEvT0_T1_:
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/cub/device/dispatch/kernels/for_each.cuh", line 109
+        /*0000*/                   IMAD.MOV.U32 R1, RZ, RZ, c[0x0][0x28] ;
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/cub/device/dispatch/kernels/for_each.cuh", line 117
+        /*0010*/                   S2R R4, SR_CTAID.X ;
+        /*0020*/                   ULDC.64 UR4, c[0x0][0x118] ;
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/cub/agent/agent_for.cuh", line 71
+        /*0030*/                   S2R R9, SR_TID.X ;
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/cub/device/dispatch/kernels/for_each.cuh", line 117
+        /*0040*/                   IMAD.WIDE.U32 R4, R4, 0x200, RZ ;
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/cub/device/dispatch/kernels/for_each.cuh", line 118
+        /*0050*/                   IADD3 R6, P1, -R4.reuse, c[0x0][0x160], RZ ;
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/cub/agent/agent_for.cuh", line 75
+        /*0060*/                   IADD3 R7, P2, R4, R9, RZ ;
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/cub/device/dispatch/kernels/for_each.cuh", line 119
+        /*0070*/                   ISETP.GT.U32.AND P0, PT, R6, 0x1ff, PT ;
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/cub/device/dispatch/kernels/for_each.cuh", line 118
+        /*0080*/                   IADD3.X R3, ~R5, c[0x0][0x164], RZ, P1, !PT ;
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/cub/agent/agent_for.cuh", line 75
+        /*0090*/                   IMAD.X R0, RZ, RZ, R5, P2 ;
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/thrust/system/cuda/detail/tabulate.h", line 60
+        /*00a0*/                   LEA R2, P1, R7, c[0x0][0x168], 0x2 ;
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/cub/device/dispatch/kernels/for_each.cuh", line 119
+        /*00b0*/                   ISETP.GT.AND.EX P0, PT, R3, RZ, PT, P0 ;
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/thrust/system/cuda/detail/tabulate.h", line 60
+        /*00c0*/                   LEA.HI.X R3, R7, c[0x0][0x16c], R0, 0x2, P1 ;
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/cub/device/dispatch/kernels/for_each.cuh", line 121
+        /*00d0*/               @P0 BRA `(.L_x_0) ;
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/cub/agent/agent_for.cuh", line 73
+        /*00e0*/                   ISETP.GT.U32.AND P0, PT, R6, R9, PT ;
+        /*00f0*/                   SHF.R.S32.HI R8, RZ, 0x1f, R6 ;
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/cub/agent/agent_for.cuh", line 71
+        /*0100*/                   IADD3 R9, R9, 0x100, RZ ;
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/cub/agent/agent_for.cuh", line 73
+        /*0110*/                   ISETP.GT.AND.EX P0, PT, R8, RZ, PT, P0 ;
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/thrust/system/detail/generic/sequence.h", line 48
+        /*0120*/               @P0 IMAD.MOV.U32 R0, RZ, RZ, c[0x0][0x174] ;
+        /*0130*/               @P0 IMAD R7, R7, R0, c[0x0][0x170] ;
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/thrust/system/cuda/detail/tabulate.h", line 60
+        /*0140*/               @P0 STG.E [R2.64], R7 ;
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/cub/agent/agent_for.cuh", line 73
+        /*0150*/                   ISETP.GT.U32.AND P0, PT, R6, R9, PT ;
+        /*0160*/                   ISETP.GT.AND.EX P0, PT, R8, RZ, PT, P0 ;
+        /*0170*/              @!P0 EXIT ;
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/cub/agent/agent_for.cuh", line 75
+        /*0180*/                   IMAD.IADD R5, R4, 0x1, R9 ;
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/thrust/system/detail/generic/sequence.h", line 48
+        /*0190*/                   IMAD.MOV.U32 R0, RZ, RZ, c[0x0][0x174] ;
+        /*01a0*/                   IMAD R5, R5, R0, c[0x0][0x170] ;
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/thrust/system/cuda/detail/tabulate.h", line 60
+        /*01b0*/                   STG.E [R2.64+0x400], R5 ;
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/cub/device/dispatch/kernels/for_each.cuh", line 129
+        /*01c0*/                   EXIT ;
+.L_x_0:
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/cub/agent/agent_for.cuh", line 75
+        /*01d0*/                   IADD3 R5, R4, 0x100, R9 ;
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/thrust/system/detail/generic/sequence.h", line 48
+        /*01e0*/                   IMAD.MOV.U32 R0, RZ, RZ, c[0x0][0x174] ;
+        /*01f0*/                   IMAD R7, R7, R0.reuse, c[0x0][0x170] ;
+        /*0200*/                   IMAD R5, R5, R0, c[0x0][0x170] ;
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/thrust/system/cuda/detail/tabulate.h", line 60
+        /*0210*/                   STG.E [R2.64], R7 ;
+        /*0220*/                   STG.E [R2.64+0x400], R5 ;
+        /*0230*/                   EXIT ;
+.L_x_1:
+        /*0240*/                   BRA `(.L_x_1);
+        /*0250*/                   NOP;
+        /*0260*/                   NOP;
+        /*0270*/                   NOP;
+        /*0280*/                   NOP;
+        /*0290*/                   NOP;
+        /*02a0*/                   NOP;
+        /*02b0*/                   NOP;
+        /*02c0*/                   NOP;
+        /*02d0*/                   NOP;
+        /*02e0*/                   NOP;
+        /*02f0*/                   NOP;
+.L_x_60:
+
+
+//--------------------- .text._ZN3cub17CUB_300104_SM_8006detail11EmptyKernelIvEEvv --------------------------
+	.section	.text._ZN3cub17CUB_300104_SM_8006detail11EmptyKernelIvEEvv,"ax",@progbits
+	.sectioninfo	@"SHI_REGISTERS=4"
+	.align	128
+        .global         _ZN3cub17CUB_300104_SM_8006detail11EmptyKernelIvEEvv
+        .type           _ZN3cub17CUB_300104_SM_8006detail11EmptyKernelIvEEvv,@function
+        .size           _ZN3cub17CUB_300104_SM_8006detail11EmptyKernelIvEEvv,(.L_x_61 - _ZN3cub17CUB_300104_SM_8006detail11EmptyKernelIvEEvv)
+        .other          _ZN3cub17CUB_300104_SM_8006detail11EmptyKernelIvEEvv,@"STO_CUDA_ENTRY STV_DEFAULT"
+_ZN3cub17CUB_300104_SM_8006detail11EmptyKernelIvEEvv:
+.text._ZN3cub17CUB_300104_SM_8006detail11EmptyKernelIvEEvv:
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/cub/util_device.cuh", line 83
+        /*0000*/                   MOV R1, c[0x0][0x28] ;
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/cub/util_device.cuh", line 84
+        /*0010*/                   EXIT ;
+.L_x_2:
+        /*0020*/                   BRA `(.L_x_2);
+        /*0030*/                   NOP;
+        /*0040*/                   NOP;
+        /*0050*/                   NOP;
+        /*0060*/                   NOP;
+        /*0070*/                   NOP;
+        /*0080*/                   NOP;
+        /*0090*/                   NOP;
+        /*00a0*/                   NOP;
+        /*00b0*/                   NOP;
+        /*00c0*/                   NOP;
+        /*00d0*/                   NOP;
+        /*00e0*/                   NOP;
+        /*00f0*/                   NOP;
+.L_x_61:
+
+
+//--------------------- .text._Z10init_queueiR9Worklist2 --------------------------
+	.section	.text._Z10init_queueiR9Worklist2,"ax",@progbits
+	.sectioninfo	@"SHI_REGISTERS=10"
+	.align	128
+        .global         _Z10init_queueiR9Worklist2
+        .type           _Z10init_queueiR9Worklist2,@function
+        .size           _Z10init_queueiR9Worklist2,(.L_x_62 - _Z10init_queueiR9Worklist2)
+        .other          _Z10init_queueiR9Worklist2,@"STO_CUDA_ENTRY STV_DEFAULT"
+_Z10init_queueiR9Worklist2:
+.text._Z10init_queueiR9Worklist2:
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 134
+        /*0000*/                   MOV R1, c[0x0][0x28] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 135
+        /*0010*/                   S2R R7, SR_CTAID.X ;
+        /*0020*/                   S2R R0, SR_TID.X ;
+        /*0030*/                   IMAD R7, R7, c[0x0][0x0], R0 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 136
+        /*0040*/                   ISETP.GE.AND P0, PT, R7, c[0x0][0x160], PT ;
+        /*0050*/               @P0 EXIT ;
+        /*0060*/                   MOV R2, c[0x0][0x168] ;
+        /*0070*/                   ULDC.64 UR4, c[0x0][0x118] ;
+        /*0080*/                   MOV R3, c[0x0][0x16c] ;
+        /*0090*/                   LDG.E.64 R2, [R2.64] ;
+        /*00a0*/                   IMAD.WIDE R4, R7, 0x4, R2 ;
+        /*00b0*/                   STG.E [R4.64], R7 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 137
+        /*00c0*/                   EXIT ;
+.L_x_3:
+        /*00d0*/                   BRA `(.L_x_3);
+        /*00e0*/                   NOP;
+        /*00f0*/                   NOP;
+        /*0100*/                   NOP;
+        /*0110*/                   NOP;
+        /*0120*/                   NOP;
+        /*0130*/                   NOP;
+        /*0140*/                   NOP;
+        /*0150*/                   NOP;
+        /*0160*/                   NOP;
+        /*0170*/                   NOP;
+.L_x_62:
+
+
+//--------------------- .text._Z6l1normiPfS_      --------------------------
+	.section	.text._Z6l1normiPfS_,"ax",@progbits
+	.sectioninfo	@"SHI_REGISTERS=14"
+	.align	128
+        .global         _Z6l1normiPfS_
+        .type           _Z6l1normiPfS_,@function
+        .size           _Z6l1normiPfS_,(.L_x_63 - _Z6l1normiPfS_)
+        .other          _Z6l1normiPfS_,@"STO_CUDA_ENTRY STV_DEFAULT"
+_Z6l1normiPfS_:
+.text._Z6l1normiPfS_:
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 125
+        /*0000*/                   MOV R1, c[0x0][0x28] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 126
+        /*0010*/                   S2R R2, SR_CTAID.X ;
+        /*0020*/                   ULDC.64 UR4, c[0x0][0x118] ;
+        /*0030*/                   S2R R11, SR_TID.X ;
+        /*0040*/                   IMAD R2, R2, c[0x0][0x0], R11 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 129
+        /*0050*/                   ISETP.GE.AND P0, PT, R2, c[0x0][0x160], PT ;
+        /*0060*/              @!P0 MOV R3, 0x4 ;
+        /*0070*/              @!P0 IMAD.WIDE R2, R2, R3, c[0x0][0x168] ;
+        /*0080*/              @!P0 LDG.E R2, [R2.64] ;
+        /*0090*/                   HFMA2.MMA R0, -RZ, RZ, 0, 0 ;
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/cub/block/specializations/block_reduce_warp_reductions.cuh", line 190
+        /*00a0*/                   ISETP.NE.AND P1, PT, R11, RZ, PT ;
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/cub/block/specializations/block_reduce_warp_reductions.cuh", line 187
+        /*00b0*/                   BSSY B0, `(.L_x_4) ;
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/cuda/__ptx/instructions/generated/get_sreg.h", line 106
+        /*00c0*/                   S2R R8, SR_LANEID ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 129
+        /*00d0*/              @!P0 FADD R0, RZ, |R2| ;
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/cub/warp/specializations/warp_reduce_shfl.cuh", line 241
+        /*00e0*/                   SHFL.DOWN P0, R5, R0, 0x1, 0x1f ;
+        /*00f0*/               @P0 FADD R5, R5, R0 ;
+        /*0100*/                   SHFL.DOWN P0, R4, R5, 0x2, 0x1f ;
+        /*0110*/               @P0 FADD R4, R5, R4 ;
+        /*0120*/                   SHFL.DOWN P0, R7, R4, 0x4, 0x1f ;
+        /*0130*/               @P0 FADD R7, R4, R7 ;
+        /*0140*/                   SHFL.DOWN P0, R6, R7, 0x8, 0x1f ;
+        /*0150*/               @P0 FADD R6, R7, R6 ;
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/cub/block/specializations/block_reduce_warp_reductions.cuh", line 182
+        /*0160*/                   ISETP.NE.AND P0, PT, R8, RZ, PT ;
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/cub/warp/specializations/warp_reduce_shfl.cuh", line 241
+        /*0170*/                   SHFL.DOWN P2, R9, R6, 0x10, 0x1f ;
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/cub/block/specializations/block_reduce_warp_reductions.cuh", line 123
+        /*0180*/              @!P0 SHF.R.S32.HI R0, RZ, 0x1f, R11 ;
+        /*0190*/              @!P0 LEA.HI R0, R0, R11, RZ, 0x5 ;
+        /*01a0*/              @!P0 SHF.R.S32.HI R0, RZ, 0x5, R0 ;
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/cub/warp/specializations/warp_reduce_shfl.cuh", line 241
+        /*01b0*/               @P2 FADD R9, R6, R9 ;
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/cub/detail/uninitialized_copy.cuh", line 60
+        /*01c0*/              @!P0 STS [R0.X4+0x8], R9 ;
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/cub/block/specializations/block_reduce_warp_reductions.cuh", line 187
+        /*01d0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/cub/block/specializations/block_reduce_warp_reductions.cuh", line 190
+        /*01e0*/               @P1 BRA `(.L_x_5) ;
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/cub/block/specializations/block_reduce_warp_reductions.cuh", line 143
+        /*01f0*/                   LDS R0, [0xc] ;
+        /*0200*/                   LDS.128 R4, [0x10] ;
+        /*0210*/                   LDS.64 R2, [0x20] ;
+	//## File "/usr/local/cuda-13.1/targets/x86_64-linux/include/cccl/cuda/std/__functional/operations.h", line 55
+        /*0220*/                   FADD R9, R9, R0 ;
+        /*0230*/                   FADD R4, R9, R4 ;
+        /*0240*/                   FADD R5, R4, R5 ;
+        /*0250*/                   FADD R6, R5, R6 ;
+        /*0260*/                   FADD R6, R6, R7 ;
+        /*0270*/                   FADD R2, R6, R2 ;
+        /*0280*/                   FADD R9, R2, R3 ;
+.L_x_5:
+        /*0290*/                   BSYNC B0 ;
+.L_x_4:
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 131
+        /*02a0*/               @P1 EXIT ;
+	//## File "/usr/local/cuda/include/sm_20_atomic_functions.hpp", line 84
+        /*02b0*/                   MOV R2, c[0x0][0x170] ;
+        /*02c0*/                   MOV R3, c[0x0][0x174] ;
+        /*02d0*/                   RED.E.ADD.F32.FTZ.RN.STRONG.GPU [R2.64], R9 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 132
+        /*02e0*/                   EXIT ;
+.L_x_6:
+        /*02f0*/                   BRA `(.L_x_6);
+        /*0300*/                   NOP;
+        /*0310*/                   NOP;
+        /*0320*/                   NOP;
+        /*0330*/                   NOP;
+        /*0340*/                   NOP;
+        /*0350*/                   NOP;
+        /*0360*/                   NOP;
+        /*0370*/                   NOP;
+.L_x_63:
+
+
+//--------------------- .text._Z6updateiPfS_S_ff9Worklist2 --------------------------
+	.section	.text._Z6updateiPfS_S_ff9Worklist2,"ax",@progbits
+	.sectioninfo	@"SHI_REGISTERS=18"
+	.align	128
+        .global         _Z6updateiPfS_S_ff9Worklist2
+        .type           _Z6updateiPfS_S_ff9Worklist2,@function
+        .size           _Z6updateiPfS_S_ff9Worklist2,(.L_x_64 - _Z6updateiPfS_S_ff9Worklist2)
+        .other          _Z6updateiPfS_S_ff9Worklist2,@"STO_CUDA_ENTRY STV_DEFAULT"
+_Z6updateiPfS_S_ff9Worklist2:
+.text._Z6updateiPfS_S_ff9Worklist2:
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 111
+        /*0000*/                   MOV R1, c[0x0][0x28] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 112
+        /*0010*/                   S2R R0, SR_CTAID.X ;
+        /*0020*/                   S2R R3, SR_TID.X ;
+        /*0030*/                   IMAD R0, R0, c[0x0][0x0], R3 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 114
+        /*0040*/                   ISETP.GE.AND P0, PT, R0, c[0x0][0x160], PT ;
+        /*0050*/               @P0 EXIT ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 115
+        /*0060*/                   HFMA2.MMA R15, -RZ, RZ, 0, 2.384185791015625e-07 ;
+        /*0070*/                   ULDC.64 UR4, c[0x0][0x118] ;
+        /*0080*/                   IMAD.WIDE R2, R0, R15, c[0x0][0x170] ;
+        /*0090*/                   LDG.E R6, [R2.64] ;
+        /*00a0*/                   IMAD.WIDE R4, R0, R15, c[0x0][0x178] ;
+        /*00b0*/                   FMUL R9, R6, 0.85000002384185791016 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 116
+        /*00c0*/                   IMAD.WIDE R6, R0, R15, c[0x0][0x168] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 115
+        /*00d0*/                   STG.E [R4.64], R9 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 116
+        /*00e0*/                   LDG.E R8, [R6.64] ;
+        /*00f0*/                   FADD R11, R9, R8 ;
+        /*0100*/                   STG.E [R6.64], R11 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 117
+        /*0110*/                   STG.E [R2.64], RZ ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 118
+        /*0120*/                   LDG.E R10, [R6.64] ;
+        /*0130*/                   LDG.E R8, [R4.64] ;
+        /*0140*/                   FMUL R13, R10, 0.0010000000474974513054 ;
+        /*0150*/                   FSETP.GT.AND P0, PT, |R8|, R13, PT ;
+        /*0160*/              @!P0 EXIT ;
+	//## File "/usr/local/cuda/include/device_atomic_functions.hpp", line 107
+        /*0170*/                   S2R R3, SR_LANEID ;
+        /*0180*/                   VOTEU.ANY UR6, UPT, PT ;
+        /*0190*/                   IMAD.MOV.U32 R2, RZ, RZ, c[0x0][0x1a0] ;
+        /*01a0*/                   FLO.U32 R8, UR6 ;
+        /*01b0*/                   POPC R7, UR6 ;
+        /*01c0*/                   ISETP.EQ.U32.AND P0, PT, R8, R3, PT ;
+        /*01d0*/                   MOV R3, c[0x0][0x1a4] ;
+        /*01e0*/               @P0 ATOMG.E.ADD.STRONG.GPU PT, R3, [R2.64], R7 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/include/worklistc.h", line 46
+        /*01f0*/                   MOV R5, c[0x0][0x19c] ;
+        /*0200*/                   IMAD.MOV.U32 R4, RZ, RZ, c[0x0][0x198] ;
+        /*0210*/                   LDG.E R5, [R4.64] ;
+	//## File "/usr/local/cuda/include/device_atomic_functions.hpp", line 107
+        /*0220*/                   S2R R9, SR_LTMASK ;
+        /*0230*/                   LOP3.LUT R9, R9, UR6, RZ, 0xc0, !PT ;
+        /*0240*/                   POPC R9, R9 ;
+        /*0250*/                   SHFL.IDX PT, R6, R3, R8, 0x1f ;
+        /*0260*/                   IADD3 R6, R6, R9, RZ ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/include/worklistc.h", line 46
+        /*0270*/                   ISETP.GE.AND P0, PT, R6, R5, PT ;
+        /*0280*/               @P0 EXIT ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/include/worklistc.h", line 48
+        /*0290*/                   IMAD.WIDE R2, R6, R15, c[0x0][0x188] ;
+        /*02a0*/                   STG.E [R2.64], R0 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 123
+        /*02b0*/                   EXIT ;
+.L_x_7:
+        /*02c0*/                   BRA `(.L_x_7);
+        /*02d0*/                   NOP;
+        /*02e0*/                   NOP;
+        /*02f0*/                   NOP;
+        /*0300*/                   NOP;
+        /*0310*/                   NOP;
+        /*0320*/                   NOP;
+        /*0330*/                   NOP;
+        /*0340*/                   NOP;
+        /*0350*/                   NOP;
+        /*0360*/                   NOP;
+        /*0370*/                   NOP;
+.L_x_64:
+
+
+//--------------------- .text._Z12update_firstiPfS_S_ff9Worklist2 --------------------------
+	.section	.text._Z12update_firstiPfS_S_ff9Worklist2,"ax",@progbits
+	.sectioninfo	@"SHI_REGISTERS=18"
+	.align	128
+        .global         _Z12update_firstiPfS_S_ff9Worklist2
+        .type           _Z12update_firstiPfS_S_ff9Worklist2,@function
+        .size           _Z12update_firstiPfS_S_ff9Worklist2,(.L_x_65 - _Z12update_firstiPfS_S_ff9Worklist2)
+        .other          _Z12update_firstiPfS_S_ff9Worklist2,@"STO_CUDA_ENTRY STV_DEFAULT"
+_Z12update_firstiPfS_S_ff9Worklist2:
+.text._Z12update_firstiPfS_S_ff9Worklist2:
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 96
+        /*0000*/                   MOV R1, c[0x0][0x28] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 97
+        /*0010*/                   S2R R0, SR_CTAID.X ;
+        /*0020*/                   S2R R3, SR_TID.X ;
+        /*0030*/                   IMAD R0, R0, c[0x0][0x0], R3 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 99
+        /*0040*/                   ISETP.GE.AND P0, PT, R0, c[0x0][0x160], PT ;
+        /*0050*/               @P0 EXIT ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 100
+        /*0060*/                   HFMA2.MMA R3, -RZ, RZ, 0, 2.384185791015625e-07 ;
+        /*0070*/                   ULDC.64 UR4, c[0x0][0x118] ;
+        /*0080*/                   IMAD.WIDE R4, R0, R3, c[0x0][0x170] ;
+        /*0090*/                   LDG.E R2, [R4.64] ;
+        /*00a0*/                   HFMA2.MMA R7, -RZ, RZ, 1.8369140625, -0.002735137939453125 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 102
+        /*00b0*/                   IMAD.WIDE R8, R0, R3, c[0x0][0x168] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 100
+        /*00c0*/                   FFMA R2, R2, R7, c[0x0][0x180] ;
+        /*00d0*/                   IMAD.WIDE R6, R0, R3, c[0x0][0x178] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 101
+        /*00e0*/                   FADD R11, R2, -c[0x0][0x184] ;
+        /*00f0*/                   STG.E [R6.64], R11 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 102
+        /*0100*/                   LDG.E R2, [R8.64] ;
+        /*0110*/                   FADD R13, R11, R2 ;
+        /*0120*/                   STG.E [R8.64], R13 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 103
+        /*0130*/                   STG.E [R4.64], RZ ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 104
+        /*0140*/                   LDG.E R10, [R8.64] ;
+        /*0150*/                   LDG.E R2, [R6.64] ;
+        /*0160*/                   FMUL R15, R10, 0.0010000000474974513054 ;
+        /*0170*/                   FSETP.GT.AND P0, PT, |R2|, R15, PT ;
+        /*0180*/              @!P0 EXIT ;
+	//## File "/usr/local/cuda/include/device_atomic_functions.hpp", line 107
+        /*0190*/                   S2R R5, SR_LANEID ;
+        /*01a0*/                   VOTEU.ANY UR6, UPT, PT ;
+        /*01b0*/                   IMAD.MOV.U32 R4, RZ, RZ, c[0x0][0x1a0] ;
+        /*01c0*/                   FLO.U32 R8, UR6 ;
+        /*01d0*/                   POPC R9, UR6 ;
+        /*01e0*/                   ISETP.EQ.U32.AND P0, PT, R8, R5, PT ;
+        /*01f0*/                   MOV R5, c[0x0][0x1a4] ;
+        /*0200*/               @P0 ATOMG.E.ADD.STRONG.GPU PT, R5, [R4.64], R9 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/include/worklistc.h", line 46
+        /*0210*/                   MOV R7, c[0x0][0x19c] ;
+        /*0220*/                   IMAD.MOV.U32 R6, RZ, RZ, c[0x0][0x198] ;
+        /*0230*/                   LDG.E R7, [R6.64] ;
+	//## File "/usr/local/cuda/include/device_atomic_functions.hpp", line 107
+        /*0240*/                   S2R R10, SR_LTMASK ;
+        /*0250*/                   LOP3.LUT R10, R10, UR6, RZ, 0xc0, !PT ;
+        /*0260*/                   POPC R11, R10 ;
+        /*0270*/                   SHFL.IDX PT, R2, R5, R8, 0x1f ;
+        /*0280*/                   IADD3 R2, R2, R11, RZ ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/include/worklistc.h", line 46
+        /*0290*/                   ISETP.GE.AND P0, PT, R2, R7, PT ;
+        /*02a0*/               @P0 EXIT ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/include/worklistc.h", line 48
+        /*02b0*/                   IMAD.WIDE R2, R2, R3, c[0x0][0x188] ;
+        /*02c0*/                   STG.E [R2.64], R0 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 109
+        /*02d0*/                   EXIT ;
+.L_x_8:
+        /*02e0*/                   BRA `(.L_x_8);
+        /*02f0*/                   NOP;
+        /*0300*/                   NOP;
+        /*0310*/                   NOP;
+        /*0320*/                   NOP;
+        /*0330*/                   NOP;
+        /*0340*/                   NOP;
+        /*0350*/                   NOP;
+        /*0360*/                   NOP;
+        /*0370*/                   NOP;
+.L_x_65:
+
+
+//--------------------- .text._Z9pull_stepiPiS_PfS0_ --------------------------
+	.section	.text._Z9pull_stepiPiS_PfS0_,"ax",@progbits
+	.sectioninfo	@"SHI_REGISTERS=32"
+	.align	128
+        .global         _Z9pull_stepiPiS_PfS0_
+        .type           _Z9pull_stepiPiS_PfS0_,@function
+        .size           _Z9pull_stepiPiS_PfS0_,(.L_x_66 - _Z9pull_stepiPiS_PfS0_)
+        .other          _Z9pull_stepiPiS_PfS0_,@"STO_CUDA_ENTRY STV_DEFAULT"
+_Z9pull_stepiPiS_PfS0_:
+.text._Z9pull_stepiPiS_PfS0_:
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 61
+        /*0000*/                   MOV R1, c[0x0][0x28] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 65
+        /*0010*/                   S2R R3, SR_CTAID.X ;
+        /*0020*/                   S2R R0, SR_TID.X ;
+        /*0030*/                   LEA R2, R3, R0, 0x8 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 67
+        /*0040*/                   SHF.R.S32.HI R3, RZ, 0x1f, R2 ;
+        /*0050*/                   LEA.HI R3, R3, R2, RZ, 0x5 ;
+        /*0060*/                   SHF.R.S32.HI R3, RZ, 0x5, R3 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 71
+        /*0070*/                   ISETP.GE.AND P0, PT, R3, c[0x0][0x160], PT ;
+        /*0080*/               @P0 EXIT ;
+        /*0090*/                   SHF.R.U32.HI R5, RZ, 0x2, R0 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 72
+        /*00a0*/                   ULDC.64 UR4, c[0x0][0x170] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 66
+        /*00b0*/                   LOP3.LUT R2, R0.reuse, 0x1f, RZ, 0xc0, !PT ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 72
+        /*00c0*/                   UIADD3 UR4, UP0, UR4, 0x100, URZ ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 68
+        /*00d0*/                   SHF.L.U32 R4, R0, 0x2, RZ ;
+        /*00e0*/                   ULDC.64 UR6, c[0x0][0x118] ;
+        /*00f0*/                   LOP3.LUT R5, R5, 0x3ffffff8, RZ, 0xc0, !PT ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 72
+        /*0100*/                   UIADD3.X UR5, URZ, UR5, URZ, UP0, !UPT ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 79
+        /*0110*/                   LOP3.LUT R6, RZ, R2, RZ, 0x33, !PT ;
+.L_x_23:
+        /*0120*/                   ISETP.GT.U32.AND P0, PT, R2, 0x1, PT ;
+        /*0130*/                   BSSY B0, `(.L_x_9) ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 72
+        /*0140*/               @P0 BRA `(.L_x_10) ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 73
+        /*0150*/                   HFMA2.MMA R9, -RZ, RZ, 0, 2.384185791015625e-07 ;
+        /*0160*/                   IADD3 R8, R2, R3, RZ ;
+        /*0170*/                   IMAD.WIDE R8, R8, R9, c[0x0][0x168] ;
+        /*0180*/                   LDG.E R8, [R8.64] ;
+        /*0190*/                   LOP3.LUT R10, R4, 0x7c, RZ, 0xc0, !PT ;
+        /*01a0*/                   IADD3 R7, R5, R10, RZ ;
+        /*01b0*/                   STS [R7+0x440], R8 ;
+.L_x_10:
+        /*01c0*/                   BSYNC B0 ;
+.L_x_9:
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 74
+        /*01d0*/                   LDS.64 R8, [R5+0x440] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 79
+        /*01e0*/                   BSSY B0, `(.L_x_11) ;
+        /*01f0*/                   MOV R11, RZ ;
+        /*0200*/                   IADD3 R10, R2, R8, RZ ;
+        /*0210*/                   ISETP.GE.AND P0, PT, R10, R9, PT ;
+        /*0220*/               @P0 BRA `(.L_x_12) ;
+        /*0230*/                   IADD3 R8, -R8, R9, R6 ;
+        /*0240*/                   BSSY B1, `(.L_x_13) ;
+        /*0250*/                   HFMA2.MMA R11, -RZ, RZ, 0, 0 ;
+        /*0260*/                   LEA.HI R7, R8.reuse, 0x1, RZ, 0x1b ;
+        /*0270*/                   ISETP.GE.U32.AND P0, PT, R8, 0x60, PT ;
+        /*0280*/                   LOP3.LUT P1, R7, R7, 0x3, RZ, 0xc0, !PT ;
+        /*0290*/                   MOV R8, R10 ;
+        /*02a0*/              @!P1 BRA `(.L_x_14) ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 80
+        /*02b0*/                   MOV R17, 0x4 ;
+        /*02c0*/                   IMAD.WIDE R12, R10, R17, c[0x0][0x170] ;
+        /*02d0*/                   LDG.E R14, [R12.64] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 79
+        /*02e0*/                   ISETP.NE.AND P1, PT, R7, 0x1, PT ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 81
+        /*02f0*/                   IMAD.WIDE R14, R14, R17, c[0x0][0x180] ;
+        /*0300*/                   LDG.E R14, [R14.64] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 79
+        /*0310*/                   IADD3 R8, R10, 0x20, RZ ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 81
+        /*0320*/                   FADD R11, RZ, R14 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 79
+        /*0330*/              @!P1 BRA `(.L_x_14) ;
+        /*0340*/                   ISETP.NE.AND P1, PT, R7, 0x2, PT ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 80
+        /*0350*/                   LDG.E R14, [R12.64+0x80] ;
+        /*0360*/               @P1 LDG.E R16, [R12.64+0x100] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 81
+        /*0370*/                   IMAD.WIDE R14, R14, R17, c[0x0][0x180] ;
+        /*0380*/                   LDG.E R14, [R14.64] ;
+        /*0390*/               @P1 IMAD.WIDE R16, R16, R17, c[0x0][0x180] ;
+        /*03a0*/               @P1 LDG.E R16, [R16.64] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 79
+        /*03b0*/                   IADD3 R8, R10.reuse, 0x40, RZ ;
+        /*03c0*/               @P1 IADD3 R8, R10, 0x60, RZ ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 81
+        /*03d0*/                   FADD R11, R11, R14 ;
+        /*03e0*/               @P1 FADD R11, R11, R16 ;
+.L_x_14:
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 79
+        /*03f0*/                   BSYNC B1 ;
+.L_x_13:
+        /*0400*/              @!P0 BRA `(.L_x_12) ;
+        /*0410*/                   IADD3 R7, -R8, R9, RZ ;
+        /*0420*/                   BSSY B1, `(.L_x_15) ;
+        /*0430*/                   MOV R14, UR4 ;
+        /*0440*/                   ISETP.GT.AND P1, PT, R7, 0x180, PT ;
+        /*0450*/                   MOV R15, UR5 ;
+        /*0460*/                   PLOP3.LUT P0, PT, PT, PT, PT, 0x80, 0x0 ;
+        /*0470*/                   IMAD.WIDE R14, R8, 0x4, R14 ;
+        /*0480*/              @!P1 BRA `(.L_x_16) ;
+        /*0490*/                   PLOP3.LUT P0, PT, PT, PT, PT, 0x8, 0x0 ;
+        /*04a0*/                   IADD3 R7, R9, -0x180, RZ ;
+.L_x_17:
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 80
+        /*04b0*/                   LDG.E R17, [R14.64+-0x100] ;
+        /*04c0*/                   LDG.E R19, [R14.64+-0x80] ;
+        /*04d0*/                   LDG.E R13, [R14.64] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 81
+        /*04e0*/                   HFMA2.MMA R22, -RZ, RZ, 0, 2.384185791015625e-07 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 80
+        /*04f0*/                   LDG.E R28, [R14.64+0x100] ;
+        /*0500*/                   LDG.E R24, [R14.64+0x180] ;
+        /*0510*/                   LDG.E R25, [R14.64+0x200] ;
+        /*0520*/                   LDG.E R26, [R14.64+0x280] ;
+        /*0530*/                   LDG.E R27, [R14.64+0x300] ;
+        /*0540*/                   LDG.E R20, [R14.64+0x380] ;
+        /*0550*/                   LDG.E R29, [R14.64+0x400] ;
+        /*0560*/                   LDG.E R23, [R14.64+0x580] ;
+        /*0570*/                   LDG.E R21, [R14.64+0x600] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 81
+        /*0580*/                   IMAD.WIDE R16, R17, R22, c[0x0][0x180] ;
+        /*0590*/                   IMAD.WIDE R18, R19, R22.reuse, c[0x0][0x180] ;
+        /*05a0*/                   LDG.E R10, [R16.64] ;
+        /*05b0*/                   IMAD.WIDE R12, R13, R22, c[0x0][0x180] ;
+        /*05c0*/                   LDG.E R18, [R18.64] ;
+        /*05d0*/                   LDG.E R12, [R12.64] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 80
+        /*05e0*/                   LDG.E R16, [R14.64+0x480] ;
+        /*05f0*/                   LDG.E R19, [R14.64+0x80] ;
+        /*0600*/                   LDG.E R17, [R14.64+0x500] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 81
+        /*0610*/                   FADD R11, R10, R11 ;
+        /*0620*/                   FADD R11, R11, R18 ;
+        /*0630*/                   FADD R10, R11, R12 ;
+        /*0640*/                   IMAD.WIDE R12, R28, R22, c[0x0][0x180] ;
+        /*0650*/                   IMAD.WIDE R18, R19, R22.reuse, c[0x0][0x180] ;
+        /*0660*/                   LDG.E R12, [R12.64] ;
+        /*0670*/                   LDG.E R11, [R18.64] ;
+        /*0680*/                   IMAD.WIDE R18, R24, R22, c[0x0][0x180] ;
+        /*0690*/                   IMAD.WIDE R24, R25, R22.reuse, c[0x0][0x180] ;
+        /*06a0*/                   LDG.E R13, [R18.64] ;
+        /*06b0*/                   LDG.E R24, [R24.64] ;
+        /*06c0*/                   IMAD.WIDE R18, R26, R22, c[0x0][0x180] ;
+        /*06d0*/                   IMAD.WIDE R26, R27, R22.reuse, c[0x0][0x180] ;
+        /*06e0*/                   LDG.E R25, [R18.64] ;
+        /*06f0*/                   IMAD.WIDE R28, R29, R22.reuse, c[0x0][0x180] ;
+        /*0700*/                   LDG.E R26, [R26.64] ;
+        /*0710*/                   LDG.E R28, [R28.64] ;
+        /*0720*/                   IMAD.WIDE R18, R20, R22, c[0x0][0x180] ;
+        /*0730*/                   LDG.E R27, [R18.64] ;
+        /*0740*/                   IMAD.WIDE R18, R16, R22, c[0x0][0x180] ;
+        /*0750*/                   LDG.E R29, [R18.64] ;
+        /*0760*/                   IMAD.WIDE R18, R23, R22.reuse, c[0x0][0x180] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 80
+        /*0770*/                   LDG.E R23, [R14.64+0x680] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 81
+        /*0780*/                   IMAD.WIDE R16, R17, R22, c[0x0][0x180] ;
+        /*0790*/                   IMAD.WIDE R20, R21, R22.reuse, c[0x0][0x180] ;
+        /*07a0*/                   LDG.E R16, [R16.64] ;
+        /*07b0*/                   LDG.E R20, [R20.64] ;
+        /*07c0*/                   LDG.E R17, [R18.64] ;
+        /*07d0*/                   IMAD.WIDE R22, R23, R22, c[0x0][0x180] ;
+        /*07e0*/                   LDG.E R22, [R22.64] ;
+        /*07f0*/                   FADD R11, R10, R11 ;
+        /*0800*/                   FADD R12, R11, R12 ;
+        /*0810*/                   FADD R13, R12, R13 ;
+        /*0820*/                   FADD R24, R13, R24 ;
+        /*0830*/                   FADD R25, R24, R25 ;
+        /*0840*/                   FADD R26, R25, R26 ;
+        /*0850*/                   FADD R27, R26, R27 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 79
+        /*0860*/                   IADD3 R8, R8, 0x200, RZ ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 81
+        /*0870*/                   FADD R28, R27, R28 ;
+        /*0880*/                   ISETP.GE.AND P1, PT, R8, R7, PT ;
+        /*0890*/                   FADD R29, R28, R29 ;
+        /*08a0*/                   FADD R16, R29, R16 ;
+        /*08b0*/                   FADD R17, R16, R17 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 79
+        /*08c0*/                   IADD3 R14, P2, R14, 0x800, RZ ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 81
+        /*08d0*/                   FADD R17, R17, R20 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 79
+        /*08e0*/                   IADD3.X R15, RZ, R15, RZ, P2, !PT ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 81
+        /*08f0*/                   FADD R11, R17, R22 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 79
+        /*0900*/              @!P1 BRA `(.L_x_17) ;
+.L_x_16:
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 65
+        /*0910*/                   BSYNC B1 ;
+.L_x_15:
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 79
+        /*0920*/                   IADD3 R7, -R8, R9, RZ ;
+        /*0930*/                   BSSY B1, `(.L_x_18) ;
+        /*0940*/                   ISETP.GT.AND P1, PT, R7, 0x80, PT ;
+        /*0950*/              @!P1 BRA `(.L_x_19) ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 80
+        /*0960*/                   LDG.E R26, [R14.64+-0x100] ;
+        /*0970*/                   LDG.E R12, [R14.64+-0x80] ;
+        /*0980*/                   LDG.E R16, [R14.64] ;
+        /*0990*/                   LDG.E R18, [R14.64+0x80] ;
+        /*09a0*/                   LDG.E R20, [R14.64+0x100] ;
+        /*09b0*/                   LDG.E R22, [R14.64+0x180] ;
+        /*09c0*/                   LDG.E R24, [R14.64+0x200] ;
+        /*09d0*/                   LDG.E R10, [R14.64+0x280] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 81
+        /*09e0*/                   MOV R7, 0x4 ;
+        /*09f0*/                   IMAD.WIDE R26, R26, R7, c[0x0][0x180] ;
+        /*0a00*/                   IMAD.WIDE R12, R12, R7.reuse, c[0x0][0x180] ;
+        /*0a10*/                   LDG.E R26, [R26.64] ;
+        /*0a20*/                   IMAD.WIDE R16, R16, R7.reuse, c[0x0][0x180] ;
+        /*0a30*/                   LDG.E R12, [R12.64] ;
+        /*0a40*/                   IMAD.WIDE R18, R18, R7.reuse, c[0x0][0x180] ;
+        /*0a50*/                   LDG.E R16, [R16.64] ;
+        /*0a60*/                   IMAD.WIDE R20, R20, R7, c[0x0][0x180] ;
+        /*0a70*/                   LDG.E R18, [R18.64] ;
+        /*0a80*/                   IMAD.WIDE R22, R22, R7.reuse, c[0x0][0x180] ;
+        /*0a90*/                   LDG.E R20, [R20.64] ;
+        /*0aa0*/                   IMAD.WIDE R24, R24, R7.reuse, c[0x0][0x180] ;
+        /*0ab0*/                   LDG.E R22, [R22.64] ;
+        /*0ac0*/                   IMAD.WIDE R28, R10, R7, c[0x0][0x180] ;
+        /*0ad0*/                   LDG.E R24, [R24.64] ;
+        /*0ae0*/                   LDG.E R28, [R28.64] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 79
+        /*0af0*/                   IADD3 R14, P1, R14, 0x400, RZ ;
+        /*0b00*/                   PLOP3.LUT P0, PT, PT, PT, PT, 0x8, 0x0 ;
+        /*0b10*/                   IADD3.X R15, RZ, R15, RZ, P1, !PT ;
+        /*0b20*/                   IADD3 R8, R8, 0x100, RZ ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 81
+        /*0b30*/                   FADD R11, R11, R26 ;
+        /*0b40*/                   FADD R11, R11, R12 ;
+        /*0b50*/                   FADD R11, R11, R16 ;
+        /*0b60*/                   FADD R11, R11, R18 ;
+        /*0b70*/                   FADD R11, R11, R20 ;
+        /*0b80*/                   FADD R11, R11, R22 ;
+        /*0b90*/                   FADD R11, R11, R24 ;
+        /*0ba0*/                   FADD R11, R11, R28 ;
+.L_x_19:
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 79
+        /*0bb0*/                   BSYNC B1 ;
+.L_x_18:
+        /*0bc0*/                   ISETP.LT.OR P0, PT, R8, R9, P0 ;
+        /*0bd0*/              @!P0 BRA `(.L_x_12) ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 80
+        /*0be0*/                   LDG.E R8, [R14.64+-0x100] ;
+        /*0bf0*/                   LDG.E R12, [R14.64+-0x80] ;
+        /*0c00*/                   LDG.E R16, [R14.64] ;
+        /*0c10*/                   LDG.E R18, [R14.64+0x80] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 81
+        /*0c20*/                   HFMA2.MMA R19, -RZ, RZ, 0, 2.384185791015625e-07 ;
+        /*0c30*/                   IMAD.WIDE R8, R8, R19, c[0x0][0x180] ;
+        /*0c40*/                   IMAD.WIDE R12, R12, R19.reuse, c[0x0][0x180] ;
+        /*0c50*/                   LDG.E R8, [R8.64] ;
+        /*0c60*/                   IMAD.WIDE R16, R16, R19.reuse, c[0x0][0x180] ;
+        /*0c70*/                   LDG.E R12, [R12.64] ;
+        /*0c80*/                   IMAD.WIDE R18, R18, R19, c[0x0][0x180] ;
+        /*0c90*/                   LDG.E R16, [R16.64] ;
+        /*0ca0*/                   LDG.E R18, [R18.64] ;
+        /*0cb0*/                   FADD R11, R11, R8 ;
+        /*0cc0*/                   FADD R11, R11, R12 ;
+        /*0cd0*/                   FADD R11, R11, R16 ;
+        /*0ce0*/                   FADD R11, R11, R18 ;
+.L_x_12:
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 79
+        /*0cf0*/                   BSYNC B0 ;
+.L_x_11:
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 85
+        /*0d00*/                   STS [R0.X4], R11 ;
+        /*0d10*/                   WARPSYNC 0xffffffff ;
+        /*0d20*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 90
+        /*0d30*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*0d40*/                   BSSY B0, `(.L_x_20) ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 86
+        /*0d50*/                   LDS R8, [R0.X4+0x40] ;
+        /*0d60*/                   FADD R7, R8, R11 ;
+        /*0d70*/                   STS [R0.X4], R7 ;
+        /*0d80*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 87
+        /*0d90*/                   LDS R8, [R0.X4+0x20] ;
+        /*0da0*/                   FADD R9, R7, R8 ;
+        /*0db0*/                   STS [R0.X4], R9 ;
+        /*0dc0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 88
+        /*0dd0*/                   LDS R8, [R0.X4+0x10] ;
+        /*0de0*/                   FADD R11, R9, R8 ;
+        /*0df0*/                   STS [R0.X4], R11 ;
+        /*0e00*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 89
+        /*0e10*/                   LDS R8, [R0.X4+0x8] ;
+        /*0e20*/                   FADD R7, R11, R8 ;
+        /*0e30*/                   STS [R0.X4], R7 ;
+        /*0e40*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 90
+        /*0e50*/                   LDS R8, [R0.X4+0x4] ;
+        /*0e60*/                   FADD R9, R7, R8 ;
+        /*0e70*/                   STS [R0.X4], R9 ;
+        /*0e80*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 91
+        /*0e90*/               @P0 BRA `(.L_x_21) ;
+        /*0ea0*/                   MOV R8, 0x4 ;
+        /*0eb0*/                   LDS R7, [R0.X4] ;
+        /*0ec0*/                   IMAD.WIDE R8, R3, R8, c[0x0][0x178] ;
+        /*0ed0*/                   LDG.E R10, [R8.64] ;
+        /*0ee0*/                   FADD R7, R7, R10 ;
+        /*0ef0*/                   STG.E [R8.64], R7 ;
+.L_x_21:
+        /*0f00*/                   BSYNC B0 ;
+.L_x_20:
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 71
+        /*0f10*/                   MOV R8, c[0x0][0xc] ;
+        /*0f20*/                   LEA R3, R8, R3, 0x3 ;
+        /*0f30*/                   ISETP.GE.AND P0, PT, R3, c[0x0][0x160], PT ;
+        /*0f40*/               @P0 CALL.REL.NOINC `(.L_x_22) ;
+        /*0f50*/                   BRA `(.L_x_23) ;
+.L_x_22:
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 93
+        /*0f60*/                   EXIT ;
+.L_x_24:
+        /*0f70*/                   BRA `(.L_x_24);
+        /*0f80*/                   NOP;
+        /*0f90*/                   NOP;
+        /*0fa0*/                   NOP;
+        /*0fb0*/                   NOP;
+        /*0fc0*/                   NOP;
+        /*0fd0*/                   NOP;
+        /*0fe0*/                   NOP;
+        /*0ff0*/                   NOP;
+.L_x_66:
+
+
+//--------------------- .text._Z7contribiPfPiS_   --------------------------
+	.section	.text._Z7contribiPfPiS_,"ax",@progbits
+	.sectioninfo	@"SHI_REGISTERS=15"
+	.align	128
+        .global         _Z7contribiPfPiS_
+        .type           _Z7contribiPfPiS_,@function
+        .size           _Z7contribiPfPiS_,(.L_x_58 - _Z7contribiPfPiS_)
+        .other          _Z7contribiPfPiS_,@"STO_CUDA_ENTRY STV_DEFAULT"
+_Z7contribiPfPiS_:
+.text._Z7contribiPfPiS_:
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 39
+        /*0000*/                   IMAD.MOV.U32 R1, RZ, RZ, c[0x0][0x28] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 40
+        /*0010*/                   S2R R0, SR_CTAID.X ;
+        /*0020*/                   S2R R3, SR_TID.X ;
+        /*0030*/                   IMAD R0, R0, c[0x0][0x0], R3 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 41
+        /*0040*/                   ISETP.GE.AND P0, PT, R0, c[0x0][0x160], PT ;
+        /*0050*/               @P0 EXIT ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 42
+        /*0060*/                   IMAD.MOV.U32 R3, RZ, RZ, 0x4 ;
+        /*0070*/                   ULDC.64 UR4, c[0x0][0x118] ;
+        /*0080*/                   IMAD.WIDE R4, R0, R3, c[0x0][0x170] ;
+        /*0090*/                   LDG.E R4, [R4.64] ;
+        /*00a0*/                   IMAD.WIDE R2, R0, R3, c[0x0][0x168] ;
+        /*00b0*/                   LDG.E R3, [R2.64] ;
+        /*00c0*/                   BSSY B0, `(.L_x_25) ;
+        /*00d0*/                   I2F R6, R4 ;
+        /*00e0*/                   MUFU.RCP R7, R6 ;
+        /*00f0*/                   FCHK P0, R3, R6 ;
+        /*0100*/                   FFMA R8, -R6, R7, 1 ;
+        /*0110*/                   FFMA R8, R7, R8, R7 ;
+        /*0120*/                   FFMA R7, R3, R8, RZ ;
+        /*0130*/                   FFMA R9, -R6, R7, R3 ;
+        /*0140*/                   FFMA R7, R8, R9, R7 ;
+        /*0150*/              @!P0 BRA `(.L_x_26) ;
+        /*0160*/                   MOV R2, 0x180 ;
+        /*0170*/                   CALL.REL.NOINC `($__internal_0_$__cuda_sm3x_div_rn_noftz_f32_slowpath) ;
+.L_x_26:
+        /*0180*/                   BSYNC B0 ;
+.L_x_25:
+        /*0190*/                   IMAD.MOV.U32 R3, RZ, RZ, 0x4 ;
+        /*01a0*/                   IMAD.WIDE R2, R0, R3, c[0x0][0x178] ;
+        /*01b0*/                   STG.E [R2.64], R7 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 44
+        /*01c0*/                   EXIT ;
+        .weak           $__internal_0_$__cuda_sm3x_div_rn_noftz_f32_slowpath
+        .type           $__internal_0_$__cuda_sm3x_div_rn_noftz_f32_slowpath,@function
+        .size           $__internal_0_$__cuda_sm3x_div_rn_noftz_f32_slowpath,(.L_x_58 - $__internal_0_$__cuda_sm3x_div_rn_noftz_f32_slowpath)
+$__internal_0_$__cuda_sm3x_div_rn_noftz_f32_slowpath:
+        /*01d0*/                   SHF.R.U32.HI R5, RZ, 0x17, R6.reuse ;
+        /*01e0*/                   BSSY B1, `(.L_x_27) ;
+        /*01f0*/                   SHF.R.U32.HI R4, RZ, 0x17, R3.reuse ;
+        /*0200*/                   IMAD.MOV.U32 R7, RZ, RZ, R3 ;
+        /*0210*/                   LOP3.LUT R5, R5, 0xff, RZ, 0xc0, !PT ;
+        /*0220*/                   IMAD.MOV.U32 R8, RZ, RZ, R6 ;
+        /*0230*/                   LOP3.LUT R4, R4, 0xff, RZ, 0xc0, !PT ;
+        /*0240*/                   IADD3 R11, R5, -0x1, RZ ;
+        /*0250*/                   IADD3 R10, R4, -0x1, RZ ;
+        /*0260*/                   ISETP.GT.U32.AND P0, PT, R11, 0xfd, PT ;
+        /*0270*/                   ISETP.GT.U32.OR P0, PT, R10, 0xfd, P0 ;
+        /*0280*/              @!P0 IMAD.MOV.U32 R9, RZ, RZ, RZ ;
+        /*0290*/              @!P0 BRA `(.L_x_28) ;
+        /*02a0*/                   FSETP.GTU.FTZ.AND P0, PT, |R3|, +INF , PT ;
+        /*02b0*/                   FSETP.GTU.FTZ.AND P1, PT, |R6|, +INF , PT ;
+        /*02c0*/                   PLOP3.LUT P0, PT, P0, P1, PT, 0xa8, 0x0 ;
+        /*02d0*/               @P0 BRA `(.L_x_29) ;
+        /*02e0*/                   LOP3.LUT P0, RZ, R8, 0x7fffffff, R7, 0xc8, !PT ;
+        /*02f0*/              @!P0 BRA `(.L_x_30) ;
+        /*0300*/                   FSETP.NEU.FTZ.AND P2, PT, |R3|.reuse, +INF , PT ;
+        /*0310*/                   FSETP.NEU.FTZ.AND P1, PT, |R6|, +INF , PT ;
+        /*0320*/                   FSETP.NEU.FTZ.AND P0, PT, |R3|, +INF , PT ;
+        /*0330*/              @!P1 BRA !P2, `(.L_x_30) ;
+        /*0340*/                   LOP3.LUT P2, RZ, R7, 0x7fffffff, RZ, 0xc0, !PT ;
+        /*0350*/                   PLOP3.LUT P1, PT, P1, P2, PT, 0x2a, 0x0 ;
+        /*0360*/               @P1 BRA `(.L_x_31) ;
+        /*0370*/                   LOP3.LUT P1, RZ, R8, 0x7fffffff, RZ, 0xc0, !PT ;
+        /*0380*/                   PLOP3.LUT P0, PT, P0, P1, PT, 0x2a, 0x0 ;
+        /*0390*/               @P0 BRA `(.L_x_32) ;
+        /*03a0*/                   ISETP.GE.AND P0, PT, R10, RZ, PT ;
+        /*03b0*/                   ISETP.GE.AND P1, PT, R11, RZ, PT ;
+        /*03c0*/               @P0 IMAD.MOV.U32 R9, RZ, RZ, RZ ;
+        /*03d0*/              @!P0 IMAD.MOV.U32 R9, RZ, RZ, -0x40 ;
+        /*03e0*/              @!P0 FFMA R7, R3, 1.84467440737095516160e+19, RZ ;
+        /*03f0*/              @!P1 FFMA R8, R6, 1.84467440737095516160e+19, RZ ;
+        /*0400*/              @!P1 IADD3 R9, R9, 0x40, RZ ;
+.L_x_28:
+        /*0410*/                   LEA R3, R5, 0xc0800000, 0x17 ;
+        /*0420*/                   BSSY B2, `(.L_x_33) ;
+        /*0430*/                   IADD3 R4, R4, -0x7f, RZ ;
+        /*0440*/                   IMAD.IADD R8, R8, 0x1, -R3 ;
+        /*0450*/                   IMAD R7, R4, -0x800000, R7 ;
+        /*0460*/                   MUFU.RCP R3, R8 ;
+        /*0470*/                   FADD.FTZ R6, -R8, -RZ ;
+        /*0480*/                   FFMA R10, R3, R6, 1 ;
+        /*0490*/                   FFMA R12, R3, R10, R3 ;
+        /*04a0*/                   FFMA R3, R7, R12, RZ ;
+        /*04b0*/                   FFMA R10, R6, R3, R7 ;
+        /*04c0*/                   FFMA R11, R12, R10, R3 ;
+        /*04d0*/                   FFMA R7, R6, R11, R7 ;
+        /*04e0*/                   IADD3 R6, R4, 0x7f, -R5 ;
+        /*04f0*/                   FFMA R3, R12, R7, R11 ;
+        /*0500*/                   IMAD.IADD R6, R6, 0x1, R9 ;
+        /*0510*/                   SHF.R.U32.HI R4, RZ, 0x17, R3 ;
+        /*0520*/                   LOP3.LUT R4, R4, 0xff, RZ, 0xc0, !PT ;
+        /*0530*/                   IMAD.IADD R8, R4, 0x1, R6 ;
+        /*0540*/                   IADD3 R4, R8, -0x1, RZ ;
+        /*0550*/                   ISETP.GE.U32.AND P0, PT, R4, 0xfe, PT ;
+        /*0560*/              @!P0 BRA `(.L_x_34) ;
+        /*0570*/                   ISETP.GT.AND P0, PT, R8, 0xfe, PT ;
+        /*0580*/               @P0 BRA `(.L_x_35) ;
+        /*0590*/                   ISETP.GE.AND P0, PT, R8, 0x1, PT ;
+        /*05a0*/               @P0 BRA `(.L_x_36) ;
+        /*05b0*/                   ISETP.GE.AND P0, PT, R8, -0x18, PT ;
+        /*05c0*/                   LOP3.LUT R3, R3, 0x80000000, RZ, 0xc0, !PT ;
+        /*05d0*/              @!P0 BRA `(.L_x_36) ;
+        /*05e0*/                   FFMA.RZ R4, R12, R7.reuse, R11.reuse ;
+        /*05f0*/                   ISETP.NE.AND P2, PT, R8, RZ, PT ;
+        /*0600*/                   FFMA.RM R5, R12, R7.reuse, R11.reuse ;
+        /*0610*/                   ISETP.NE.AND P1, PT, R8, RZ, PT ;
+        /*0620*/                   LOP3.LUT R6, R4, 0x7fffff, RZ, 0xc0, !PT ;
+        /*0630*/                   FFMA.RP R4, R12, R7, R11 ;
+        /*0640*/                   IADD3 R7, R8, 0x20, RZ ;
+        /*0650*/                   IMAD.MOV R8, RZ, RZ, -R8 ;
+        /*0660*/                   LOP3.LUT R6, R6, 0x800000, RZ, 0xfc, !PT ;
+        /*0670*/                   FSETP.NEU.FTZ.AND P0, PT, R4, R5, PT ;
+        /*0680*/                   SHF.L.U32 R7, R6, R7, RZ ;
+        /*0690*/                   SEL R5, R8, RZ, P2 ;
+        /*06a0*/                   ISETP.NE.AND P1, PT, R7, RZ, P1 ;
+        /*06b0*/                   SHF.R.U32.HI R5, RZ, R5, R6 ;
+        /*06c0*/                   PLOP3.LUT P0, PT, P0, P1, PT, 0xa8, 0x0 ;
+        /*06d0*/                   SHF.R.U32.HI R7, RZ, 0x1, R5 ;
+        /*06e0*/                   SEL R4, RZ, 0x1, !P0 ;
+        /*06f0*/                   LOP3.LUT R4, R4, 0x1, R7, 0xf8, !PT ;
+        /*0700*/                   LOP3.LUT R4, R4, R5, RZ, 0xc0, !PT ;
+        /*0710*/                   IMAD.IADD R4, R7, 0x1, R4 ;
+        /*0720*/                   LOP3.LUT R3, R4, R3, RZ, 0xfc, !PT ;
+        /*0730*/                   BRA `(.L_x_36) ;
+.L_x_35:
+        /*0740*/                   LOP3.LUT R3, R3, 0x80000000, RZ, 0xc0, !PT ;
+        /*0750*/                   LOP3.LUT R3, R3, 0x7f800000, RZ, 0xfc, !PT ;
+        /*0760*/                   BRA `(.L_x_36) ;
+.L_x_34:
+        /*0770*/                   IMAD R3, R6, 0x800000, R3 ;
+.L_x_36:
+        /*0780*/                   BSYNC B2 ;
+.L_x_33:
+        /*0790*/                   BRA `(.L_x_37) ;
+.L_x_32:
+        /*07a0*/                   LOP3.LUT R3, R8, 0x80000000, R7, 0x48, !PT ;
+        /*07b0*/                   LOP3.LUT R3, R3, 0x7f800000, RZ, 0xfc, !PT ;
+        /*07c0*/                   BRA `(.L_x_37) ;
+.L_x_31:
+        /*07d0*/                   LOP3.LUT R3, R8, 0x80000000, R7, 0x48, !PT ;
+        /*07e0*/                   BRA `(.L_x_37) ;
+.L_x_30:
+        /*07f0*/                   MUFU.RSQ R3, -QNAN  ;
+        /*0800*/                   BRA `(.L_x_37) ;
+.L_x_29:
+        /*0810*/                   FADD.FTZ R3, R3, R6 ;
+.L_x_37:
+        /*0820*/                   BSYNC B1 ;
+.L_x_27:
+        /*0830*/                   IMAD.MOV.U32 R7, RZ, RZ, R3 ;
+        /*0840*/                   IMAD.MOV.U32 R3, RZ, RZ, 0x0 ;
+        /*0850*/                   RET.REL.NODEC R2 `(_Z7contribiPfPiS_) ;
+.L_x_38:
+        /*0860*/                   BRA `(.L_x_38);
+        /*0870*/                   NOP;
+        /*0880*/                   NOP;
+        /*0890*/                   NOP;
+        /*08a0*/                   NOP;
+        /*08b0*/                   NOP;
+        /*08c0*/                   NOP;
+        /*08d0*/                   NOP;
+        /*08e0*/                   NOP;
+        /*08f0*/                   NOP;
+.L_x_58:
+
+
+//--------------------- .text._Z9push_stepiPiS_PfS0_9Worklist2 --------------------------
+	.section	.text._Z9push_stepiPiS_PfS0_9Worklist2,"ax",@progbits
+	.sectioninfo	@"SHI_REGISTERS=19"
+	.align	128
+        .global         _Z9push_stepiPiS_PfS0_9Worklist2
+        .type           _Z9push_stepiPiS_PfS0_9Worklist2,@function
+        .size           _Z9push_stepiPiS_PfS0_9Worklist2,(.L_x_59 - _Z9push_stepiPiS_PfS0_9Worklist2)
+        .other          _Z9push_stepiPiS_PfS0_9Worklist2,@"STO_CUDA_ENTRY STV_DEFAULT"
+_Z9push_stepiPiS_PfS0_9Worklist2:
+.text._Z9push_stepiPiS_PfS0_9Worklist2:
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 24
+        /*0000*/                   IMAD.MOV.U32 R1, RZ, RZ, c[0x0][0x28] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/include/worklistc.h", line 116
+        /*0010*/                   IMAD.MOV.U32 R3, RZ, RZ, c[0x0][0x1a4] ;
+        /*0020*/                   ULDC.64 UR4, c[0x0][0x118] ;
+        /*0030*/                   IMAD.MOV.U32 R2, RZ, RZ, c[0x0][0x1a0] ;
+        /*0040*/                   LDG.E R3, [R2.64] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 25
+        /*0050*/                   S2R R6, SR_CTAID.X ;
+        /*0060*/                   S2R R5, SR_TID.X ;
+        /*0070*/                   IMAD R6, R6, c[0x0][0x0], R5 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/include/worklistc.h", line 116
+        /*0080*/                   ISETP.GT.AND P0, PT, R3, R6, PT ;
+        /*0090*/              @!P0 EXIT ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/include/worklistc.h", line 118
+        /*00a0*/                   IMAD.MOV.U32 R11, RZ, RZ, 0x4 ;
+        /*00b0*/                   IMAD.WIDE R6, R6, R11, c[0x0][0x188] ;
+        /*00c0*/                   LDG.E R6, [R6.64] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 28
+        /*00d0*/                   IMAD.WIDE R8, R6, R11, c[0x0][0x168] ;
+        /*00e0*/                   LDG.E R3, [R8.64] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 29
+        /*00f0*/                   LDG.E R0, [R8.64+0x4] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 31
+        /*0100*/                   IMAD.WIDE R10, R6, R11, c[0x0][0x178] ;
+        /*0110*/                   LDG.E R10, [R10.64] ;
+        /*0120*/                   BSSY B0, `(.L_x_39) ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 30
+        /*0130*/                   IMAD.IADD R4, R0, 0x1, -R3 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 31
+        /*0140*/                   I2F R5, R4 ;
+        /*0150*/                   MUFU.RCP R2, R5 ;
+        /*0160*/                   FCHK P0, R10, R5 ;
+        /*0170*/                   FFMA R13, -R5, R2, 1 ;
+        /*0180*/                   FFMA R13, R2, R13, R2 ;
+        /*0190*/                   FFMA R2, R10, R13, RZ ;
+        /*01a0*/                   FFMA R6, -R5, R2, R10 ;
+        /*01b0*/                   FFMA R2, R13, R6, R2 ;
+        /*01c0*/              @!P0 BRA `(.L_x_40) ;
+        /*01d0*/                   MOV R2, 0x1f0 ;
+        /*01e0*/                   CALL.REL.NOINC `($__internal_1_$__cuda_sm3x_div_rn_noftz_f32_slowpath) ;
+        /*01f0*/                   IMAD.MOV.U32 R2, RZ, RZ, R5 ;
+.L_x_40:
+        /*0200*/                   BSYNC B0 ;
+.L_x_39:
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 32
+        /*0210*/                   ISETP.GT.AND P0, PT, R0, R3, PT ;
+        /*0220*/              @!P0 EXIT ;
+        /*0230*/                   LOP3.LUT P1, R6, R4, 0x3, RZ, 0xc0, !PT ;
+        /*0240*/                   BSSY B0, `(.L_x_41) ;
+        /*0250*/                   LOP3.LUT R5, RZ, R3, RZ, 0x33, !PT ;
+        /*0260*/                   IMAD.IADD R5, R0, 0x1, R5 ;
+        /*0270*/                   ISETP.GE.U32.AND P0, PT, R5, 0x3, PT ;
+        /*0280*/              @!P1 BRA `(.L_x_42) ;
+        /*0290*/                   IMAD.MOV.U32 R9, RZ, RZ, 0x4 ;
+        /*02a0*/                   IMAD.MOV.U32 R8, RZ, RZ, R6 ;
+        /*02b0*/                   IMAD.WIDE R4, R3, R9, c[0x0][0x170] ;
+        /*02c0*/                   IMAD.MOV.U32 R6, RZ, RZ, R4 ;
+        /*02d0*/                   IMAD.MOV.U32 R7, RZ, RZ, R5 ;
+.L_x_43:
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 33
+        /*02e0*/                   LDG.E R4, [R6.64] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 32
+        /*02f0*/                   IADD3 R8, R8, -0x1, RZ ;
+        /*0300*/                   YIELD ;
+        /*0310*/                   ISETP.NE.AND P1, PT, R8, RZ, PT ;
+        /*0320*/                   IADD3 R6, P2, R6, 0x4, RZ ;
+        /*0330*/                   IADD3 R3, R3, 0x1, RZ ;
+        /*0340*/                   IMAD.X R7, RZ, RZ, R7, P2 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 34
+        /*0350*/                   IMAD.WIDE R4, R4, R9, c[0x0][0x180] ;
+	//## File "/usr/local/cuda/include/sm_20_atomic_functions.hpp", line 84
+        /*0360*/                   RED.E.ADD.F32.FTZ.RN.STRONG.GPU [R4.64], R2 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 32
+        /*0370*/               @P1 BRA `(.L_x_43) ;
+.L_x_42:
+        /*0380*/                   BSYNC B0 ;
+.L_x_41:
+        /*0390*/              @!P0 EXIT ;
+        /*03a0*/                   IMAD.MOV.U32 R15, RZ, RZ, 0x4 ;
+        /*03b0*/                   IMAD.WIDE R4, R3, R15, c[0x0][0x170] ;
+        /*03c0*/                   IADD3 R4, P0, R4, 0x8, RZ ;
+        /*03d0*/                   IMAD.X R5, RZ, RZ, R5, P0 ;
+.L_x_44:
+        /*03e0*/                   IMAD.MOV.U32 R12, RZ, RZ, R4 ;
+        /*03f0*/                   IMAD.MOV.U32 R13, RZ, RZ, R5 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 33
+        /*0400*/                   LDG.E R4, [R12.64+-0x8] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 32
+        /*0410*/                   YIELD ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 34
+        /*0420*/                   IMAD.WIDE R4, R4, R15, c[0x0][0x180] ;
+	//## File "/usr/local/cuda/include/sm_20_atomic_functions.hpp", line 84
+        /*0430*/                   RED.E.ADD.F32.FTZ.RN.STRONG.GPU [R4.64], R2 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 33
+        /*0440*/                   LDG.E R6, [R12.64+-0x4] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 34
+        /*0450*/                   IMAD.WIDE R6, R6, R15, c[0x0][0x180] ;
+	//## File "/usr/local/cuda/include/sm_20_atomic_functions.hpp", line 84
+        /*0460*/                   RED.E.ADD.F32.FTZ.RN.STRONG.GPU [R6.64], R2 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 33
+        /*0470*/                   LDG.E R8, [R12.64] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 32
+        /*0480*/                   IADD3 R3, R3, 0x4, RZ ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 34
+        /*0490*/                   IMAD.WIDE R8, R8, R15, c[0x0][0x180] ;
+	//## File "/usr/local/cuda/include/sm_20_atomic_functions.hpp", line 84
+        /*04a0*/                   RED.E.ADD.F32.FTZ.RN.STRONG.GPU [R8.64], R2 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 33
+        /*04b0*/                   LDG.E R10, [R12.64+0x4] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 32
+        /*04c0*/                   ISETP.GE.AND P0, PT, R3, R0, PT ;
+        /*04d0*/                   IADD3 R4, P1, R12, 0x10, RZ ;
+        /*04e0*/                   IMAD.X R5, RZ, RZ, R13, P1 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 34
+        /*04f0*/                   IMAD.WIDE R10, R10, R15, c[0x0][0x180] ;
+	//## File "/usr/local/cuda/include/sm_20_atomic_functions.hpp", line 84
+        /*0500*/                   RED.E.ADD.F32.FTZ.RN.STRONG.GPU [R10.64], R2 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 32
+        /*0510*/              @!P0 BRA `(.L_x_44) ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 37
+        /*0520*/                   EXIT ;
+        .weak           $__internal_1_$__cuda_sm3x_div_rn_noftz_f32_slowpath
+        .type           $__internal_1_$__cuda_sm3x_div_rn_noftz_f32_slowpath,@function
+        .size           $__internal_1_$__cuda_sm3x_div_rn_noftz_f32_slowpath,(.L_x_59 - $__internal_1_$__cuda_sm3x_div_rn_noftz_f32_slowpath)
+$__internal_1_$__cuda_sm3x_div_rn_noftz_f32_slowpath:
+        /*0530*/                   SHF.R.U32.HI R7, RZ, 0x17, R5.reuse ;
+        /*0540*/                   BSSY B1, `(.L_x_45) ;
+        /*0550*/                   SHF.R.U32.HI R6, RZ, 0x17, R10.reuse ;
+        /*0560*/                   IMAD.MOV.U32 R9, RZ, RZ, R10 ;
+        /*0570*/                   LOP3.LUT R8, R7, 0xff, RZ, 0xc0, !PT ;
+        /*0580*/                   IMAD.MOV.U32 R12, RZ, RZ, R5 ;
+        /*0590*/                   LOP3.LUT R7, R6, 0xff, RZ, 0xc0, !PT ;
+        /*05a0*/                   IADD3 R13, R8, -0x1, RZ ;
+        /*05b0*/                   IADD3 R11, R7, -0x1, RZ ;
+        /*05c0*/                   ISETP.GT.U32.AND P0, PT, R13, 0xfd, PT ;
+        /*05d0*/                   ISETP.GT.U32.OR P0, PT, R11, 0xfd, P0 ;
+        /*05e0*/              @!P0 IMAD.MOV.U32 R6, RZ, RZ, RZ ;
+        /*05f0*/              @!P0 BRA `(.L_x_46) ;
+        /*0600*/                   FSETP.GTU.FTZ.AND P0, PT, |R10|, +INF , PT ;
+        /*0610*/                   FSETP.GTU.FTZ.AND P1, PT, |R5|, +INF , PT ;
+        /*0620*/                   PLOP3.LUT P0, PT, P0, P1, PT, 0xa8, 0x0 ;
+        /*0630*/               @P0 BRA `(.L_x_47) ;
+        /*0640*/                   LOP3.LUT P0, RZ, R12, 0x7fffffff, R9, 0xc8, !PT ;
+        /*0650*/              @!P0 BRA `(.L_x_48) ;
+        /*0660*/                   FSETP.NEU.FTZ.AND P2, PT, |R10|.reuse, +INF , PT ;
+        /*0670*/                   FSETP.NEU.FTZ.AND P1, PT, |R5|, +INF , PT ;
+        /*0680*/                   FSETP.NEU.FTZ.AND P0, PT, |R10|, +INF , PT ;
+        /*0690*/              @!P1 BRA !P2, `(.L_x_48) ;
+        /*06a0*/                   LOP3.LUT P2, RZ, R9, 0x7fffffff, RZ, 0xc0, !PT ;
+        /*06b0*/                   PLOP3.LUT P1, PT, P1, P2, PT, 0x2a, 0x0 ;
+        /*06c0*/               @P1 BRA `(.L_x_49) ;
+        /*06d0*/                   LOP3.LUT P1, RZ, R12, 0x7fffffff, RZ, 0xc0, !PT ;
+        /*06e0*/                   PLOP3.LUT P0, PT, P0, P1, PT, 0x2a, 0x0 ;
+        /*06f0*/               @P0 BRA `(.L_x_50) ;
+        /*0700*/                   ISETP.GE.AND P0, PT, R11, RZ, PT ;
+        /*0710*/                   ISETP.GE.AND P1, PT, R13, RZ, PT ;
+        /*0720*/               @P0 IMAD.MOV.U32 R6, RZ, RZ, RZ ;
+        /*0730*/              @!P0 IMAD.MOV.U32 R6, RZ, RZ, -0x40 ;
+        /*0740*/              @!P0 FFMA R9, R10, 1.84467440737095516160e+19, RZ ;
+        /*0750*/              @!P1 FFMA R12, R5, 1.84467440737095516160e+19, RZ ;
+        /*0760*/              @!P1 IADD3 R6, R6, 0x40, RZ ;
+.L_x_46:
+        /*0770*/                   LEA R5, R8, 0xc0800000, 0x17 ;
+        /*0780*/                   BSSY B2, `(.L_x_51) ;
+        /*0790*/                   IADD3 R7, R7, -0x7f, RZ ;
+        /*07a0*/                   IMAD.IADD R12, R12, 0x1, -R5 ;
+        /*07b0*/                   IMAD R9, R7, -0x800000, R9 ;
+        /*07c0*/                   MUFU.RCP R5, R12 ;
+        /*07d0*/                   FADD.FTZ R10, -R12, -RZ ;
+        /*07e0*/                   FFMA R14, R5, R10, 1 ;
+        /*07f0*/                   FFMA R16, R5, R14, R5 ;
+        /*0800*/                   FFMA R5, R9, R16, RZ ;
+        /*0810*/                   FFMA R14, R10, R5, R9 ;
+        /*0820*/                   FFMA R11, R16, R14, R5 ;
+        /*0830*/                   FFMA R10, R10, R11, R9 ;
+        /*0840*/                   IADD3 R9, R7, 0x7f, -R8 ;
+        /*0850*/                   FFMA R5, R16, R10, R11 ;
+        /*0860*/                   IMAD.IADD R6, R9, 0x1, R6 ;
+        /*0870*/                   SHF.R.U32.HI R7, RZ, 0x17, R5 ;
+        /*0880*/                   LOP3.LUT R7, R7, 0xff, RZ, 0xc0, !PT ;
+        /*0890*/                   IMAD.IADD R12, R7, 0x1, R6 ;
+        /*08a0*/                   IADD3 R7, R12, -0x1, RZ ;
+        /*08b0*/                   ISETP.GE.U32.AND P0, PT, R7, 0xfe, PT ;
+        /*08c0*/              @!P0 BRA `(.L_x_52) ;
+        /*08d0*/                   ISETP.GT.AND P0, PT, R12, 0xfe, PT ;
+        /*08e0*/               @P0 BRA `(.L_x_53) ;
+        /*08f0*/                   ISETP.GE.AND P0, PT, R12, 0x1, PT ;
+        /*0900*/               @P0 BRA `(.L_x_54) ;
+        /*0910*/                   ISETP.GE.AND P0, PT, R12, -0x18, PT ;
+        /*0920*/                   LOP3.LUT R5, R5, 0x80000000, RZ, 0xc0, !PT ;
+        /*0930*/              @!P0 BRA `(.L_x_54) ;
+        /*0940*/                   FFMA.RZ R6, R16, R10.reuse, R11.reuse ;
+        /*0950*/                   IADD3 R9, R12, 0x20, RZ ;
+        /*0960*/                   FFMA.RM R7, R16, R10.reuse, R11.reuse ;
+        /*0970*/                   ISETP.NE.AND P2, PT, R12, RZ, PT ;
+        /*0980*/                   LOP3.LUT R8, R6, 0x7fffff, RZ, 0xc0, !PT ;
+        /*0990*/                   FFMA.RP R6, R16, R10, R11 ;
+        /*09a0*/                   ISETP.NE.AND P1, PT, R12, RZ, PT ;
+        /*09b0*/                   IMAD.MOV R10, RZ, RZ, -R12 ;
+        /*09c0*/                   LOP3.LUT R8, R8, 0x800000, RZ, 0xfc, !PT ;
+        /*09d0*/                   FSETP.NEU.FTZ.AND P0, PT, R6, R7, PT ;
+        /*09e0*/                   SHF.L.U32 R9, R8, R9, RZ ;
+        /*09f0*/                   SEL R7, R10, RZ, P2 ;
+        /*0a00*/                   ISETP.NE.AND P1, PT, R9, RZ, P1 ;
+        /*0a10*/                   SHF.R.U32.HI R7, RZ, R7, R8 ;
+        /*0a20*/                   PLOP3.LUT P0, PT, P0, P1, PT, 0xa8, 0x0 ;
+        /*0a30*/                   SHF.R.U32.HI R9, RZ, 0x1, R7 ;
+        /*0a40*/                   SEL R6, RZ, 0x1, !P0 ;
+        /*0a50*/                   LOP3.LUT R6, R6, 0x1, R9, 0xf8, !PT ;
+        /*0a60*/                   LOP3.LUT R6, R6, R7, RZ, 0xc0, !PT ;
+        /*0a70*/                   IMAD.IADD R6, R9, 0x1, R6 ;
+        /*0a80*/                   LOP3.LUT R5, R6, R5, RZ, 0xfc, !PT ;
+        /*0a90*/                   BRA `(.L_x_54) ;
+.L_x_53:
+        /*0aa0*/                   LOP3.LUT R5, R5, 0x80000000, RZ, 0xc0, !PT ;
+        /*0ab0*/                   LOP3.LUT R5, R5, 0x7f800000, RZ, 0xfc, !PT ;
+        /*0ac0*/                   BRA `(.L_x_54) ;
+.L_x_52:
+        /*0ad0*/                   IMAD R5, R6, 0x800000, R5 ;
+.L_x_54:
+        /*0ae0*/                   BSYNC B2 ;
+.L_x_51:
+        /*0af0*/                   BRA `(.L_x_55) ;
+.L_x_50:
+        /*0b00*/                   LOP3.LUT R5, R12, 0x80000000, R9, 0x48, !PT ;
+        /*0b10*/                   LOP3.LUT R5, R5, 0x7f800000, RZ, 0xfc, !PT ;
+        /*0b20*/                   BRA `(.L_x_55) ;
+.L_x_49:
+        /*0b30*/                   LOP3.LUT R5, R12, 0x80000000, R9, 0x48, !PT ;
+        /*0b40*/                   BRA `(.L_x_55) ;
+.L_x_48:
+        /*0b50*/                   MUFU.RSQ R5, -QNAN  ;
+        /*0b60*/                   BRA `(.L_x_55) ;
+.L_x_47:
+        /*0b70*/                   FADD.FTZ R5, R10, R5 ;
+.L_x_55:
+        /*0b80*/                   BSYNC B1 ;
+.L_x_45:
+        /*0b90*/                   IMAD.MOV.U32 R6, RZ, RZ, R2 ;
+        /*0ba0*/                   IMAD.MOV.U32 R7, RZ, RZ, 0x0 ;
+        /*0bb0*/                   RET.REL.NODEC R6 `(_Z9push_stepiPiS_PfS0_9Worklist2) ;
+.L_x_56:
+        /*0bc0*/                   BRA `(.L_x_56);
+        /*0bd0*/                   NOP;
+        /*0be0*/                   NOP;
+        /*0bf0*/                   NOP;
+        /*0c00*/                   NOP;
+        /*0c10*/                   NOP;
+        /*0c20*/                   NOP;
+        /*0c30*/                   NOP;
+        /*0c40*/                   NOP;
+        /*0c50*/                   NOP;
+        /*0c60*/                   NOP;
+        /*0c70*/                   NOP;
+.L_x_59:
+
+
+//--------------------- .text._Z10initializeiPfS_S_f --------------------------
+	.section	.text._Z10initializeiPfS_S_f,"ax",@progbits
+	.sectioninfo	@"SHI_REGISTERS=12"
+	.align	128
+        .global         _Z10initializeiPfS_S_f
+        .type           _Z10initializeiPfS_S_f,@function
+        .size           _Z10initializeiPfS_S_f,(.L_x_69 - _Z10initializeiPfS_S_f)
+        .other          _Z10initializeiPfS_S_f,@"STO_CUDA_ENTRY STV_DEFAULT"
+_Z10initializeiPfS_S_f:
+.text._Z10initializeiPfS_S_f:
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 15
+        /*0000*/                   MOV R1, c[0x0][0x28] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 16
+        /*0010*/                   S2R R2, SR_CTAID.X ;
+        /*0020*/                   S2R R3, SR_TID.X ;
+        /*0030*/                   IMAD R2, R2, c[0x0][0x0], R3 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 17
+        /*0040*/                   ISETP.GE.AND P0, PT, R2, c[0x0][0x160], PT ;
+        /*0050*/               @P0 EXIT ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 18
+        /*0060*/                   HFMA2.MMA R3, -RZ, RZ, 0, 2.384185791015625e-07 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 20
+        /*0070*/                   MOV R5, c[0x0][0x180] ;
+        /*0080*/                   ULDC.64 UR4, c[0x0][0x118] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 18
+        /*0090*/                   IMAD.WIDE R6, R2, R3, c[0x0][0x168] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 19
+        /*00a0*/                   IMAD.WIDE R8, R2.reuse, R3.reuse, c[0x0][0x178] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 18
+        /*00b0*/                   STG.E [R6.64], RZ ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 20
+        /*00c0*/                   IMAD.WIDE R2, R2, R3, c[0x0][0x170] ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 19
+        /*00d0*/                   STG.E [R8.64], RZ ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 20
+        /*00e0*/                   STG.E [R2.64], R5 ;
+	//## File "/home/yangchen/accel-sim-framework/gpu-app-collection/gardenia/src/pr/delta.cu", line 22
+        /*00f0*/                   EXIT ;
+.L_x_57:
+        /*0100*/                   BRA `(.L_x_57);
+        /*0110*/                   NOP;
+        /*0120*/                   NOP;
+        /*0130*/                   NOP;
+        /*0140*/                   NOP;
+        /*0150*/                   NOP;
+        /*0160*/                   NOP;
+        /*0170*/                   NOP;
+        /*0180*/                   NOP;
+        /*0190*/                   NOP;
+        /*01a0*/                   NOP;
+        /*01b0*/                   NOP;
+        /*01c0*/                   NOP;
+        /*01d0*/                   NOP;
+        /*01e0*/                   NOP;
+        /*01f0*/                   NOP;
+.L_x_69:
