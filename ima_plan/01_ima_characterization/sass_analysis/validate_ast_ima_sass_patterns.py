@@ -51,6 +51,8 @@ from typing import Iterable
 
 IMA_DETAIL_RE = re.compile(r"^\s*\[(?:L|Line\s+)(\d+)(?:-(\d+))?\]\s+(T[124])\b")
 IMA_FILE_RE = re.compile(r"^\s*([A-Za-z0-9_.-]+\.cu)\s*$")
+META_RANGE_RE = re.compile(r"\b(anchor|sink)=L(\d+)(?:-(\d+))?\b")
+META_MODE_RE = re.compile(r"\bmode=([A-Za-z_]+)\b")
 
 LINEINFO_NV_RE = re.compile(r'^\s*//## File "([^"]+)", line (\d+)')
 DOTFILE_RE = re.compile(r'^\s*\.file\s+(\d+)\s+"([^"]+)"')
@@ -74,6 +76,21 @@ BLOCK_TERMINATOR_PREFIXES = (
 LOAD_OP_PREFIXES = (
     "LDG",
     "LDGSTS",
+)
+
+CONTROL_OP_PREFIXES = (
+    "BRA",
+    "BRX",
+    "JMP",
+    "JMX",
+    "SSY",
+    "SYNC",
+    "BSYNC",
+    "BSSY",
+    "PBK",
+    "PCNT",
+    "EXIT",
+    "RET",
 )
 
 MOVE_OP_PREFIXES = (
@@ -133,6 +150,11 @@ class IMARecord:
     line_end: int
     ordinal: int
     raw_text: str = ""
+    anchor_line_start: int | None = None
+    anchor_line_end: int | None = None
+    sink_line_start: int | None = None
+    sink_line_end: int | None = None
+    sink_mode: str | None = None
 
 
 @dataclass(frozen=True)
@@ -206,7 +228,13 @@ def parse_args() -> argparse.Namespace:
         "--max-backtrack",
         type=int,
         default=64,
-        help="Max backward writer search distance within one basic block.",
+        help="Max backward writer search distance within the local instruction region.",
+    )
+    parser.add_argument(
+        "--max-block-span",
+        type=int,
+        default=4,
+        help="Allow backward writer lookup across up to N earlier basic blocks.",
     )
     parser.add_argument(
         "--max-forward",
@@ -246,11 +274,14 @@ def file_aliases(path_text: str) -> set[str]:
     if not parts:
         return aliases
 
-    for k in range(1, min(4, len(parts)) + 1):
+    for k in range(1, len(parts) + 1):
         tail = parts[-k:]
         aliases.add("/".join(tail).lower())
         aliases.add("_".join(tail).lower())
     aliases.add(parts[-1].lower())
+    stem = Path(parts[-1]).stem.lower()
+    if stem:
+        aliases.add(stem)
     return aliases
 
 
@@ -258,6 +289,20 @@ def ratio_str(hit: int, total: int) -> str:
     if total == 0:
         return "0.00%"
     return f"{hit * 100.0 / total:.2f}%"
+
+
+def extract_record_metadata(raw_text: str) -> dict[str, int | str]:
+    metadata: dict[str, int | str] = {}
+    for label, start_text, end_text in META_RANGE_RE.findall(raw_text or ""):
+        start = int(start_text)
+        end = int(end_text or start_text)
+        metadata[f"{label}_line_start"] = start
+        metadata[f"{label}_line_end"] = end
+
+    mode_match = META_MODE_RE.search(raw_text or "")
+    if mode_match:
+        metadata["sink_mode"] = mode_match.group(1).lower()
+    return metadata
 
 
 def parse_ima_records(report_path: Path) -> list[IMARecord]:
@@ -293,6 +338,11 @@ def try_parse_ima_records_as_table(text: str, suffix: str) -> list[IMARecord]:
     pattern_key = next((lowered[k] for k in ("pattern", "type") if k in lowered), None)
     line_key = next((lowered[k] for k in ("line", "line_start") if k in lowered), None)
     line_end_key = next((lowered[k] for k in ("line_end",) if k in lowered), None)
+    anchor_line_key = next((lowered[k] for k in ("anchor_line", "anchor_line_start") if k in lowered), None)
+    anchor_line_end_key = next((lowered[k] for k in ("anchor_line_end",) if k in lowered), None)
+    sink_line_key = next((lowered[k] for k in ("sink_line", "sink_line_start") if k in lowered), None)
+    sink_line_end_key = next((lowered[k] for k in ("sink_line_end",) if k in lowered), None)
+    sink_mode_key = next((lowered[k] for k in ("sink_mode", "mode") if k in lowered), None)
 
     if not file_key or not pattern_key or not line_key:
         return []
@@ -319,6 +369,14 @@ def try_parse_ima_records_as_table(text: str, suffix: str) -> list[IMARecord]:
         except Exception:
             line_end = line_start
 
+        def parse_optional_int(key_name: str | None) -> int | None:
+            if not key_name or not row.get(key_name):
+                return None
+            try:
+                return int((row.get(key_name) or "").strip())
+            except Exception:
+                return None
+
         ordinal_by_file[file_name] += 1
         out.append(
             IMARecord(
@@ -328,6 +386,11 @@ def try_parse_ima_records_as_table(text: str, suffix: str) -> list[IMARecord]:
                 line_end=line_end,
                 ordinal=ordinal_by_file[file_name],
                 raw_text=str(row),
+                anchor_line_start=parse_optional_int(anchor_line_key),
+                anchor_line_end=parse_optional_int(anchor_line_end_key) or parse_optional_int(anchor_line_key),
+                sink_line_start=parse_optional_int(sink_line_key),
+                sink_line_end=parse_optional_int(sink_line_end_key) or parse_optional_int(sink_line_key),
+                sink_mode=((row.get(sink_mode_key) or "").strip().lower() if sink_mode_key and row.get(sink_mode_key) else None),
             )
         )
     return out
@@ -353,6 +416,7 @@ def parse_ima_records_plaintext(text: str) -> list[IMARecord]:
             line_start = int(m_detail.group(1))
             line_end = int(m_detail.group(2) or line_start)
             pattern = m_detail.group(3)
+            metadata = extract_record_metadata(stripped)
             ordinal_by_file[current_file] += 1
             records.append(
                 IMARecord(
@@ -362,6 +426,11 @@ def parse_ima_records_plaintext(text: str) -> list[IMARecord]:
                     line_end=line_end,
                     ordinal=ordinal_by_file[current_file],
                     raw_text=stripped,
+                    anchor_line_start=metadata.get("anchor_line_start"),
+                    anchor_line_end=metadata.get("anchor_line_end"),
+                    sink_line_start=metadata.get("sink_line_start"),
+                    sink_line_end=metadata.get("sink_line_end"),
+                    sink_mode=metadata.get("sink_mode"),
                 )
             )
 
@@ -548,20 +617,36 @@ def parse_source_regs_for_addr_trace(inst: Instruction) -> list[str]:
 
 
 class BlockDataFlow:
-    def __init__(self, unit: SassUnit, max_backtrack: int):
+    def __init__(self, unit: SassUnit, max_backtrack: int, max_block_span: int):
         self.unit = unit
         self.max_backtrack = max_backtrack
+        self.max_block_span = max(0, max_block_span)
         self.trace_cache: dict[tuple[int, str, int], TraceInfo] = {}
         self.ldg_depth_cache: dict[int, int] = {}
 
-    def find_prev_writer_same_block(self, start_idx: int, reg: str, block_id: int) -> int | None:
+    def effective_block_distance(self, from_block: int, to_block: int) -> int:
+        if to_block >= from_block:
+            return 0
+        distance = 0
+        for block_id in range(to_block + 1, from_block + 1):
+            block_instrs = self.unit.blocks.get(block_id, [])
+            if not block_instrs:
+                continue
+            if any(
+                not self.unit.instructions[idx].opcode.startswith(CONTROL_OP_PREFIXES)
+                for idx in block_instrs
+            ):
+                distance += 1
+        return distance
+
+    def find_prev_writer_local_region(self, start_idx: int, reg: str, block_id: int) -> int | None:
         scanned = 0
         for i in range(start_idx - 1, -1, -1):
             if scanned >= self.max_backtrack:
                 break
             scanned += 1
             inst = self.unit.instructions[i]
-            if inst.block_id != block_id:
+            if self.effective_block_distance(block_id, inst.block_id) > self.max_block_span:
                 break
             if parse_dest_reg(inst.opcode, inst.operands) == reg:
                 return i
@@ -588,7 +673,7 @@ class BlockDataFlow:
         seen = set(seen)
         seen.add(key)
 
-        writer_idx = self.find_prev_writer_same_block(start_idx, reg, block_id)
+        writer_idx = self.find_prev_writer_local_region(start_idx, reg, block_id)
         if writer_idx is None:
             result = TraceInfo(frozenset(), 0, False)
             self.trace_cache[key] = result
@@ -659,6 +744,17 @@ class BlockDataFlow:
         self.ldg_depth_cache[ldg_idx] = depth
         return depth
 
+    def ldg_chain_depth_with_relaxed_span(self, ldg_idx: int, extra_block_span: int) -> int:
+        base_depth = self.ldg_chain_depth(ldg_idx)
+        if base_depth >= 2 or extra_block_span <= 0:
+            return base_depth
+        relaxed = BlockDataFlow(
+            self.unit,
+            max_backtrack=max(self.max_backtrack, 128),
+            max_block_span=max(self.max_block_span, extra_block_span),
+        )
+        return relaxed.ldg_chain_depth(ldg_idx)
+
     def upstream_loads(self, ldg_idx: int) -> set[int]:
         inst = self.unit.instructions[ldg_idx]
         if not is_load(inst.opcode):
@@ -683,29 +779,63 @@ def line_distance(record: IMARecord, line_no: int | None) -> int:
     return 0
 
 
+def preferred_anchor_ranges(record: IMARecord) -> list[tuple[int, int, int]]:
+    ranges: list[tuple[int, int, int]] = []
+    seen: set[tuple[int, int]] = set()
+
+    def add_range(start: int | None, end: int | None, priority: int) -> None:
+        if start is None or end is None:
+            return
+        key = (start, end)
+        if key in seen:
+            return
+        seen.add(key)
+        ranges.append((start, end, priority))
+
+    add_range(record.anchor_line_start, record.anchor_line_end, 0)
+    add_range(record.sink_line_start, record.sink_line_end, 1)
+    add_range(record.line_start, record.line_end, 2)
+    return ranges
+
+
 def candidate_anchor_idxs(record: IMARecord, unit: SassUnit, line_window: int) -> tuple[list[int], int | None]:
     aliases = file_aliases(record.file_name)
-    lo = max(1, record.line_start - max(0, line_window))
-    hi = record.line_end + max(0, line_window)
-    hit_scores: dict[int, int] = {}
-    for alias in aliases:
-        for line_no in range(lo, hi + 1):
-            delta = line_distance(record, line_no)
-            for idx in unit.line_index.get((alias, line_no), []):
-                prev = hit_scores.get(idx)
-                if prev is None or delta < prev:
-                    hit_scores[idx] = delta
+    hit_scores: dict[int, tuple[int, int, int]] = {}
+    window_specs = [
+        (max(0, line_window), 0),
+        (max(max(0, line_window) * 4, 24), 1),
+    ]
+    for expanded_window, window_stage in window_specs:
+        for range_start, range_end, priority in preferred_anchor_ranges(record):
+            lo = max(1, range_start - expanded_window)
+            hi = range_end + expanded_window
+            for alias in aliases:
+                for line_no in range(lo, hi + 1):
+                    delta = 0
+                    if line_no < range_start:
+                        delta = range_start - line_no
+                    elif line_no > range_end:
+                        delta = line_no - range_end
+                    for idx in unit.line_index.get((alias, line_no), []):
+                        candidate = (priority, window_stage, delta, line_distance(record, line_no))
+                        prev = hit_scores.get(idx)
+                        if prev is None or candidate < prev:
+                            hit_scores[idx] = candidate
+        if hit_scores:
+            break
     if not hit_scores:
         return [], None
     anchor_idxs = sorted(
         hit_scores,
         key=lambda idx: (
-            hit_scores[idx],
-            line_distance(record, unit.instructions[idx].source_line),
+            hit_scores[idx][0],
+            hit_scores[idx][1],
+            hit_scores[idx][2],
+            hit_scores[idx][3],
             idx,
         ),
     )
-    best_delta = min(hit_scores.values())
+    best_delta = min(score[2] for score in hit_scores.values())
     return anchor_idxs, best_delta
 
 
@@ -746,12 +876,17 @@ def evaluate_record_in_unit(
     anchor_idxs: list[int],
     best_delta: int | None,
     max_backtrack: int,
+    max_block_span: int,
     max_forward: int,
 ) -> EvalResult:
     if not anchor_idxs:
         return EvalResult(False, "NO_LINE_ANCHOR", None, None, best_delta)
 
-    analyzer = BlockDataFlow(unit, max_backtrack=max_backtrack)
+    analyzer = BlockDataFlow(
+        unit,
+        max_backtrack=max_backtrack,
+        max_block_span=max_block_span,
+    )
     sinks = candidate_sink_ldgs(record, unit, anchor_idxs, max_forward=max_forward)
     if not sinks:
         return EvalResult(False, "NO_LDG_IN_CANDIDATE_BLOCKS", str(unit.path), None, best_delta)
@@ -759,9 +894,14 @@ def evaluate_record_in_unit(
     if record.pattern == "T1":
         for sink_idx in sinks:
             depth = analyzer.ldg_chain_depth(sink_idx)
+            if depth < 2:
+                depth = analyzer.ldg_chain_depth_with_relaxed_span(sink_idx, extra_block_span=8)
             if depth >= 2:
                 sink = unit.instructions[sink_idx]
                 upstream = sorted(analyzer.upstream_loads(sink_idx))
+                if not upstream and depth >= 2:
+                    relaxed = BlockDataFlow(unit, max_backtrack=max(max_backtrack, 128), max_block_span=max(max_block_span, 8))
+                    upstream = sorted(relaxed.upstream_loads(sink_idx))
                 root = unit.instructions[upstream[0]] if upstream else None
                 return EvalResult(
                     True,
@@ -779,9 +919,14 @@ def evaluate_record_in_unit(
     if record.pattern == "T2":
         for sink_idx in sinks:
             depth = analyzer.ldg_chain_depth(sink_idx)
+            if depth < 3:
+                depth = analyzer.ldg_chain_depth_with_relaxed_span(sink_idx, extra_block_span=8)
             if depth >= 3:
                 sink = unit.instructions[sink_idx]
                 upstream = sorted(analyzer.upstream_loads(sink_idx))
+                if not upstream and depth >= 3:
+                    relaxed = BlockDataFlow(unit, max_backtrack=max(max_backtrack, 128), max_block_span=max(max_block_span, 8))
+                    upstream = sorted(relaxed.upstream_loads(sink_idx))
                 root = unit.instructions[upstream[0]] if upstream else None
                 return EvalResult(
                     True,
@@ -829,6 +974,7 @@ def evaluate_record(
     units: list[SassUnit],
     line_window: int,
     max_backtrack: int,
+    max_block_span: int,
     max_forward: int,
 ) -> EvalResult:
     best_match: EvalResult | None = None
@@ -844,6 +990,7 @@ def evaluate_record(
             anchor_idxs=anchor_idxs,
             best_delta=best_delta,
             max_backtrack=max_backtrack,
+            max_block_span=max_block_span,
             max_forward=max_forward,
         )
         if result.matched:
@@ -958,6 +1105,7 @@ def main() -> int:
             units=units,
             line_window=args.line_window,
             max_backtrack=args.max_backtrack,
+            max_block_span=args.max_block_span,
             max_forward=args.max_forward,
         )
         for record in records

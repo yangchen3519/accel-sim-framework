@@ -1,415 +1,415 @@
 ==================================================
-文件级别统计分析：
+Per-file validation summary
 --------------------------------------------------
-文件名: bc_hybrid_base.cu
-  T1: 符合预期 8 / 记录总数 8 (100.00%)
-  T2: 符合预期 0 / 记录总数 12 (0.00%)
-  T4: 符合预期 5 / 记录总数 5 (100.00%)
-  [当前文件总符合率]: 13 / 25 (52.00%)
-
-文件名: bc_hybrid_lb.cu
-  T1: 符合预期 15 / 记录总数 19 (78.95%)
-  T2: 符合预期 0 / 记录总数 19 (0.00%)
-  T4: 符合预期 5 / 记录总数 9 (55.56%)
-  [当前文件总符合率]: 20 / 47 (42.55%)
-
-文件名: bc_hybrid_tile.cu
-  T1: 符合预期 36 / 记录总数 53 (67.92%)
-  T2: 符合预期 0 / 记录总数 43 (0.00%)
-  T4: 符合预期 7 / 记录总数 26 (26.92%)
-  [当前文件总符合率]: 43 / 122 (35.25%)
-
-文件名: bc_linear_base.cu
-  T1: 符合预期 5 / 记录总数 5 (100.00%)
-  T2: 符合预期 0 / 记录总数 7 (0.00%)
-  T4: 符合预期 2 / 记录总数 3 (66.67%)
-  [当前文件总符合率]: 7 / 15 (46.67%)
-
-文件名: bc_linear_lb.cu
-  T1: 符合预期 18 / 记录总数 25 (72.00%)
-  T2: 符合预期 0 / 记录总数 12 (0.00%)
-  T4: 符合预期 3 / 记录总数 9 (33.33%)
-  [当前文件总符合率]: 21 / 46 (45.65%)
-
-文件名: bc_linear_pb.cu
-  T1: 符合预期 10 / 记录总数 17 (58.82%)
-  T2: 符合预期 0 / 记录总数 22 (0.00%)
-  T4: 符合预期 2 / 记录总数 10 (20.00%)
-  [当前文件总符合率]: 12 / 49 (24.49%)
-
-文件名: bc_topo_base.cu
-  T1: 符合预期 6 / 记录总数 6 (100.00%)
-  T2: 符合预期 0 / 记录总数 7 (0.00%)
-  T4: 符合预期 1 / 记录总数 3 (33.33%)
-  [当前文件总符合率]: 7 / 16 (43.75%)
-
-文件名: bc_topo_lb.cu
-  T1: 符合预期 18 / 记录总数 24 (75.00%)
-  T2: 符合预期 0 / 记录总数 14 (0.00%)
-  T4: 符合预期 1 / 记录总数 9 (11.11%)
-  [当前文件总符合率]: 19 / 47 (40.43%)
-
-文件名: bc_topo_pb.cu
-  T1: 符合预期 18 / 记录总数 24 (75.00%)
-  T2: 符合预期 0 / 记录总数 12 (0.00%)
-  T4: 符合预期 1 / 记录总数 9 (11.11%)
-  [当前文件总符合率]: 19 / 45 (42.22%)
-
-文件名: bfs_atomic_free.cu
-  T1: 符合预期 1 / 记录总数 1 (100.00%)
-  T2: 符合预期 0 / 记录总数 2 (0.00%)
-  T4: 符合预期 0 / 记录总数 0 (0.00%)
-  [当前文件总符合率]: 1 / 3 (33.33%)
-
-文件名: bfs_bottom_up.cu
-  T1: 符合预期 1 / 记录总数 1 (100.00%)
-  T2: 符合预期 0 / 记录总数 0 (0.00%)
-  T4: 符合预期 0 / 记录总数 0 (0.00%)
-  [当前文件总符合率]: 1 / 1 (100.00%)
-
-文件名: bfs_fusion.cu
-  T1: 符合预期 0 / 记录总数 2 (0.00%)
-  T2: 符合预期 0 / 记录总数 0 (0.00%)
-  T4: 符合预期 0 / 记录总数 0 (0.00%)
-  [当前文件总符合率]: 0 / 2 (0.00%)
-
-文件名: bfs_hybrid_base.cu
-  T1: 符合预期 2 / 记录总数 2 (100.00%)
-  T2: 符合预期 0 / 记录总数 1 (0.00%)
-  T4: 符合预期 0 / 记录总数 0 (0.00%)
-  [当前文件总符合率]: 2 / 3 (66.67%)
-
-文件名: bfs_hybrid_lb.cu
-  T1: 符合预期 6 / 记录总数 8 (75.00%)
-  T2: 符合预期 0 / 记录总数 5 (0.00%)
-  T4: 符合预期 0 / 记录总数 1 (0.00%)
-  [当前文件总符合率]: 6 / 14 (42.86%)
-
-文件名: bfs_hybrid_tile.cu
-  T1: 符合预期 6 / 记录总数 7 (85.71%)
-  T2: 符合预期 0 / 记录总数 4 (0.00%)
-  T4: 符合预期 0 / 记录总数 0 (0.00%)
-  [当前文件总符合率]: 6 / 11 (54.55%)
-
-文件名: bfs_hybrid_vector.cu
-  T1: 符合预期 3 / 记录总数 3 (100.00%)
-  T2: 符合预期 0 / 记录总数 3 (0.00%)
-  T4: 符合预期 0 / 记录总数 0 (0.00%)
-  [当前文件总符合率]: 3 / 6 (50.00%)
-
-文件名: bfs_linear_base.cu
-  T1: 符合预期 1 / 记录总数 1 (100.00%)
-  T2: 符合预期 0 / 记录总数 2 (0.00%)
-  T4: 符合预期 1 / 记录总数 1 (100.00%)
-  [当前文件总符合率]: 2 / 4 (50.00%)
-
-文件名: bfs_linear_lb.cu
-  T1: 符合预期 2 / 记录总数 3 (66.67%)
-  T2: 符合预期 0 / 记录总数 0 (0.00%)
-  T4: 符合预期 0 / 记录总数 0 (0.00%)
-  [当前文件总符合率]: 2 / 3 (66.67%)
-
-文件名: bfs_linear_pb.cu
-  T1: 符合预期 2 / 记录总数 5 (40.00%)
-  T2: 符合预期 0 / 记录总数 4 (0.00%)
-  T4: 符合预期 0 / 记录总数 0 (0.00%)
-  [当前文件总符合率]: 2 / 9 (22.22%)
-
-文件名: bfs_linear_vector.cu
-  T1: 符合预期 2 / 记录总数 2 (100.00%)
-  T2: 符合预期 0 / 记录总数 0 (0.00%)
-  T4: 符合预期 0 / 记录总数 0 (0.00%)
-  [当前文件总符合率]: 2 / 2 (100.00%)
-
-文件名: bfs_topo_base.cu
-  T1: 符合预期 1 / 记录总数 1 (100.00%)
-  T2: 符合预期 0 / 记录总数 2 (0.00%)
-  T4: 符合预期 0 / 记录总数 0 (0.00%)
-  [当前文件总符合率]: 1 / 3 (33.33%)
-
-文件名: bfs_topo_lb.cu
-  T1: 符合预期 1 / 记录总数 2 (50.00%)
-  T2: 符合预期 0 / 记录总数 3 (0.00%)
-  T4: 符合预期 0 / 记录总数 0 (0.00%)
-  [当前文件总符合率]: 1 / 5 (20.00%)
-
-文件名: bfs_topo_pb.cu
-  T1: 符合预期 0 / 记录总数 3 (0.00%)
-  T2: 符合预期 0 / 记录总数 4 (0.00%)
-  T4: 符合预期 0 / 记录总数 0 (0.00%)
-  [当前文件总符合率]: 0 / 7 (0.00%)
-
-文件名: bfs_topo_vector.cu
-  T1: 符合预期 2 / 记录总数 2 (100.00%)
-  T2: 符合预期 0 / 记录总数 0 (0.00%)
-  T4: 符合预期 0 / 记录总数 0 (0.00%)
-  [当前文件总符合率]: 2 / 2 (100.00%)
-
-文件名: cc_afforest.cu
-  T1: 符合预期 6 / 记录总数 6 (100.00%)
-  T2: 符合预期 0 / 记录总数 1 (0.00%)
-  T4: 符合预期 0 / 记录总数 2 (0.00%)
-  [当前文件总符合率]: 6 / 9 (66.67%)
-
-文件名: cc_base.cu
-  T1: 符合预期 3 / 记录总数 3 (100.00%)
-  T2: 符合预期 0 / 记录总数 0 (0.00%)
-  T4: 符合预期 0 / 记录总数 0 (0.00%)
-  [当前文件总符合率]: 3 / 3 (100.00%)
-
-文件名: cc_fusion.cu
-  T1: 符合预期 3 / 记录总数 3 (100.00%)
-  T2: 符合预期 0 / 记录总数 0 (0.00%)
-  T4: 符合预期 0 / 记录总数 0 (0.00%)
-  [当前文件总符合率]: 3 / 3 (100.00%)
-
-文件名: cc_partition.cu
-  T1: 符合预期 6 / 记录总数 9 (66.67%)
-  T2: 符合预期 0 / 记录总数 9 (0.00%)
-  T4: 符合预期 0 / 记录总数 1 (0.00%)
-  [当前文件总符合率]: 6 / 19 (31.58%)
-
-文件名: cc_warp.cu
-  T1: 符合预期 2 / 记录总数 2 (100.00%)
-  T2: 符合预期 0 / 记录总数 0 (0.00%)
-  T4: 符合预期 0 / 记录总数 0 (0.00%)
-  [当前文件总符合率]: 2 / 2 (100.00%)
-
-文件名: mst_main.cu
-  T1: 符合预期 0 / 记录总数 7 (0.00%)
-  T2: 符合预期 0 / 记录总数 2 (0.00%)
-  T4: 符合预期 0 / 记录总数 0 (0.00%)
-  [当前文件总符合率]: 0 / 9 (0.00%)
-
-文件名: pr_base.cu
-  T1: 符合预期 1 / 记录总数 1 (100.00%)
-  T2: 符合预期 0 / 记录总数 1 (0.00%)
-  T4: 符合预期 0 / 记录总数 0 (0.00%)
-  [当前文件总符合率]: 1 / 2 (50.00%)
-
-文件名: pr_delta.cu
-  T1: 符合预期 2 / 记录总数 3 (66.67%)
-  T2: 符合预期 0 / 记录总数 2 (0.00%)
-  T4: 符合预期 0 / 记录总数 0 (0.00%)
-  [当前文件总符合率]: 2 / 5 (40.00%)
-
-文件名: pr_fusion.cu
-  T1: 符合预期 1 / 记录总数 1 (100.00%)
-  T2: 符合预期 0 / 记录总数 1 (0.00%)
-  T4: 符合预期 0 / 记录总数 0 (0.00%)
-  [当前文件总符合率]: 1 / 2 (50.00%)
-
-文件名: pr_lb.cu
-  T1: 符合预期 2 / 记录总数 4 (50.00%)
-  T2: 符合预期 0 / 记录总数 0 (0.00%)
-  T4: 符合预期 0 / 记录总数 1 (0.00%)
-  [当前文件总符合率]: 2 / 5 (40.00%)
-
-文件名: pr_partition.cu
-  T1: 符合预期 4 / 记录总数 6 (66.67%)
-  T2: 符合预期 0 / 记录总数 1 (0.00%)
-  T4: 符合预期 1 / 记录总数 2 (50.00%)
-  [当前文件总符合率]: 5 / 9 (55.56%)
-
-文件名: pr_push.cu
-  T1: 符合预期 0 / 记录总数 5 (0.00%)
-  T2: 符合预期 0 / 记录总数 4 (0.00%)
-  T4: 符合预期 0 / 记录总数 1 (0.00%)
-  [当前文件总符合率]: 0 / 10 (0.00%)
-
-文件名: pr_push_pb.cu
-  T1: 符合预期 4 / 记录总数 6 (66.67%)
-  T2: 符合预期 0 / 记录总数 0 (0.00%)
-  T4: 符合预期 0 / 记录总数 1 (0.00%)
-  [当前文件总符合率]: 4 / 7 (57.14%)
-
-文件名: pr_push_tile.cu
-  T1: 符合预期 3 / 记录总数 8 (37.50%)
-  T2: 符合预期 0 / 记录总数 5 (0.00%)
-  T4: 符合预期 0 / 记录总数 1 (0.00%)
-  [当前文件总符合率]: 3 / 14 (21.43%)
-
-文件名: pr_tiling.cu
-  T1: 符合预期 0 / 记录总数 2 (0.00%)
-  T2: 符合预期 0 / 记录总数 0 (0.00%)
-  T4: 符合预期 0 / 记录总数 1 (0.00%)
-  [当前文件总符合率]: 0 / 3 (0.00%)
-
-文件名: pr_warp.cu
-  T1: 符合预期 1 / 记录总数 1 (100.00%)
-  T2: 符合预期 0 / 记录总数 0 (0.00%)
-  T4: 符合预期 0 / 记录总数 0 (0.00%)
-  [当前文件总符合率]: 1 / 1 (100.00%)
-
-文件名: scc_base.cu
-  T1: 符合预期 3 / 记录总数 3 (100.00%)
-  T2: 符合预期 0 / 记录总数 10 (0.00%)
-  T4: 符合预期 0 / 记录总数 4 (0.00%)
-  [当前文件总符合率]: 3 / 17 (17.65%)
-
-文件名: scc_bitset.cu
-  T1: 符合预期 8 / 记录总数 12 (66.67%)
-  T2: 符合预期 0 / 记录总数 36 (0.00%)
-  T4: 符合预期 0 / 记录总数 12 (0.00%)
-  [当前文件总符合率]: 8 / 60 (13.33%)
-
-文件名: scc_wcc.cu
-  T1: 符合预期 2 / 记录总数 3 (66.67%)
-  T2: 符合预期 0 / 记录总数 4 (0.00%)
-  T4: 符合预期 0 / 记录总数 1 (0.00%)
-  [当前文件总符合率]: 2 / 8 (25.00%)
-
-文件名: sgd_base.cu
-  T1: 符合预期 0 / 记录总数 2 (0.00%)
-  T2: 符合预期 0 / 记录总数 0 (0.00%)
-  T4: 符合预期 0 / 记录总数 1 (0.00%)
-  [当前文件总符合率]: 0 / 3 (0.00%)
-
-文件名: sgd_vector.cu
-  T1: 符合预期 0 / 记录总数 2 (0.00%)
-  T2: 符合预期 0 / 记录总数 0 (0.00%)
-  T4: 符合预期 0 / 记录总数 1 (0.00%)
-  [当前文件总符合率]: 0 / 3 (0.00%)
-
-文件名: spmv_base.cu
-  T1: 符合预期 1 / 记录总数 1 (100.00%)
-  T2: 符合预期 0 / 记录总数 1 (0.00%)
-  T4: 符合预期 0 / 记录总数 0 (0.00%)
-  [当前文件总符合率]: 1 / 2 (50.00%)
-
-文件名: spmv_partition.cu
-  T1: 符合预期 0 / 记录总数 3 (0.00%)
-  T2: 符合预期 0 / 记录总数 0 (0.00%)
-  T4: 符合预期 0 / 记录总数 4 (0.00%)
-  [当前文件总符合率]: 0 / 7 (0.00%)
-
-文件名: spmv_push.cu
-  T1: 符合预期 0 / 记录总数 7 (0.00%)
-  T2: 符合预期 0 / 记录总数 4 (0.00%)
-  T4: 符合预期 0 / 记录总数 5 (0.00%)
-  [当前文件总符合率]: 0 / 16 (0.00%)
-
-文件名: spmv_push_tile.cu
-  T1: 符合预期 4 / 记录总数 10 (40.00%)
-  T2: 符合预期 0 / 记录总数 5 (0.00%)
-  T4: 符合预期 0 / 记录总数 5 (0.00%)
-  [当前文件总符合率]: 4 / 20 (20.00%)
-
-文件名: spmv_tex.cu
-  T1: 符合预期 0 / 记录总数 2 (0.00%)
-  T2: 符合预期 0 / 记录总数 0 (0.00%)
-  T4: 符合预期 0 / 记录总数 1 (0.00%)
-  [当前文件总符合率]: 0 / 3 (0.00%)
-
-文件名: spmv_tiling.cu
-  T1: 符合预期 2 / 记录总数 2 (100.00%)
-  T2: 符合预期 0 / 记录总数 0 (0.00%)
-  T4: 符合预期 0 / 记录总数 1 (0.00%)
-  [当前文件总符合率]: 2 / 3 (66.67%)
-
-文件名: sssp_dstep.cu
-  T1: 符合预期 2 / 记录总数 3 (66.67%)
-  T2: 符合预期 0 / 记录总数 2 (0.00%)
-  T4: 符合预期 1 / 记录总数 1 (100.00%)
-  [当前文件总符合率]: 3 / 6 (50.00%)
-
-文件名: sssp_linear_base.cu
-  T1: 符合预期 2 / 记录总数 2 (100.00%)
-  T2: 符合预期 0 / 记录总数 2 (0.00%)
-  T4: 符合预期 1 / 记录总数 1 (100.00%)
-  [当前文件总符合率]: 3 / 5 (60.00%)
-
-文件名: sssp_linear_lb.cu
-  T1: 符合预期 2 / 记录总数 3 (66.67%)
-  T2: 符合预期 0 / 记录总数 0 (0.00%)
-  T4: 符合预期 0 / 记录总数 1 (0.00%)
-  [当前文件总符合率]: 2 / 4 (50.00%)
-
-文件名: sssp_topo_base.cu
-  T1: 符合预期 2 / 记录总数 2 (100.00%)
-  T2: 符合预期 0 / 记录总数 3 (0.00%)
-  T4: 符合预期 0 / 记录总数 1 (0.00%)
-  [当前文件总符合率]: 2 / 6 (33.33%)
-
-文件名: sssp_topo_lb.cu
-  T1: 符合预期 3 / 记录总数 4 (75.00%)
-  T2: 符合预期 0 / 记录总数 0 (0.00%)
-  T4: 符合预期 0 / 记录总数 0 (0.00%)
-  [当前文件总符合率]: 3 / 4 (75.00%)
-
-文件名: symgs_base.cu
-  T1: 符合预期 3 / 记录总数 3 (100.00%)
-  T2: 符合预期 0 / 记录总数 4 (0.00%)
-  T4: 符合预期 2 / 记录总数 2 (100.00%)
-  [当前文件总符合率]: 5 / 9 (55.56%)
-
-文件名: symgs_tex.cu
-  T1: 符合预期 0 / 记录总数 2 (0.00%)
-  T2: 符合预期 0 / 记录总数 4 (0.00%)
-  T4: 符合预期 0 / 记录总数 2 (0.00%)
-  [当前文件总符合率]: 0 / 8 (0.00%)
-
-文件名: symgs_vector.cu
-  T1: 符合预期 4 / 记录总数 4 (100.00%)
-  T2: 符合预期 0 / 记录总数 2 (0.00%)
-  T4: 符合预期 0 / 记录总数 3 (0.00%)
-  [当前文件总符合率]: 4 / 9 (44.44%)
-
-文件名: symgs_warp.cu
-  T1: 符合预期 3 / 记录总数 3 (100.00%)
-  T2: 符合预期 0 / 记录总数 0 (0.00%)
-  T4: 符合预期 0 / 记录总数 1 (0.00%)
-  [当前文件总符合率]: 3 / 4 (75.00%)
-
-文件名: tc_bin.cu
-  T1: 符合预期 0 / 记录总数 1 (0.00%)
-  T2: 符合预期 0 / 记录总数 3 (0.00%)
-  T4: 符合预期 0 / 记录总数 1 (0.00%)
-  [当前文件总符合率]: 0 / 5 (0.00%)
-
-文件名: vc_linear_base.cu
-  T1: 符合预期 2 / 记录总数 2 (100.00%)
-  T2: 符合预期 0 / 记录总数 3 (0.00%)
-  T4: 符合预期 0 / 记录总数 0 (0.00%)
-  [当前文件总符合率]: 2 / 5 (40.00%)
-
-文件名: vc_linear_bitset.cu
-  T1: 符合预期 2 / 记录总数 2 (100.00%)
-  T2: 符合预期 0 / 记录总数 2 (0.00%)
-  T4: 符合预期 0 / 记录总数 0 (0.00%)
-  [当前文件总符合率]: 2 / 4 (50.00%)
-
-文件名: vc_linear_warp.cu
-  T1: 符合预期 1 / 记录总数 2 (50.00%)
-  T2: 符合预期 0 / 记录总数 1 (0.00%)
-  T4: 符合预期 0 / 记录总数 0 (0.00%)
-  [当前文件总符合率]: 1 / 3 (33.33%)
-
-文件名: vc_topo_base.cu
-  T1: 符合预期 1 / 记录总数 2 (50.00%)
-  T2: 符合预期 0 / 记录总数 3 (0.00%)
-  T4: 符合预期 0 / 记录总数 0 (0.00%)
-  [当前文件总符合率]: 1 / 5 (20.00%)
-
-文件名: vc_topo_bitset.cu
-  T1: 符合预期 1 / 记录总数 2 (50.00%)
-  T2: 符合预期 0 / 记录总数 2 (0.00%)
-  T4: 符合预期 0 / 记录总数 0 (0.00%)
-  [当前文件总符合率]: 1 / 4 (25.00%)
-
-文件名: vc_topo_warp.cu
-  T1: 符合预期 1 / 记录总数 2 (50.00%)
-  T2: 符合预期 0 / 记录总数 1 (0.00%)
-  T4: 符合预期 0 / 记录总数 0 (0.00%)
-  [当前文件总符合率]: 1 / 3 (33.33%)
+File: bc_hybrid_base.cu
+  T1: matched 8 / total 8 (100.00%)
+  T2: matched 5 / total 12 (41.67%)
+  T4: matched 5 / total 5 (100.00%)
+  [File total]: matched 18 / total 25 (72.00%)
+
+File: bc_hybrid_lb.cu
+  T1: matched 19 / total 19 (100.00%)
+  T2: matched 7 / total 19 (36.84%)
+  T4: matched 8 / total 9 (88.89%)
+  [File total]: matched 34 / total 47 (72.34%)
+
+File: bc_hybrid_tile.cu
+  T1: matched 51 / total 53 (96.23%)
+  T2: matched 9 / total 43 (20.93%)
+  T4: matched 19 / total 26 (73.08%)
+  [File total]: matched 79 / total 122 (64.75%)
+
+File: bc_linear_base.cu
+  T1: matched 5 / total 5 (100.00%)
+  T2: matched 3 / total 7 (42.86%)
+  T4: matched 3 / total 3 (100.00%)
+  [File total]: matched 11 / total 15 (73.33%)
+
+File: bc_linear_lb.cu
+  T1: matched 25 / total 25 (100.00%)
+  T2: matched 5 / total 12 (41.67%)
+  T4: matched 9 / total 9 (100.00%)
+  [File total]: matched 39 / total 46 (84.78%)
+
+File: bc_linear_pb.cu
+  T1: matched 17 / total 17 (100.00%)
+  T2: matched 2 / total 22 (9.09%)
+  T4: matched 7 / total 10 (70.00%)
+  [File total]: matched 26 / total 49 (53.06%)
+
+File: bc_topo_base.cu
+  T1: matched 6 / total 6 (100.00%)
+  T2: matched 0 / total 7 (0.00%)
+  T4: matched 3 / total 3 (100.00%)
+  [File total]: matched 9 / total 16 (56.25%)
+
+File: bc_topo_lb.cu
+  T1: matched 22 / total 24 (91.67%)
+  T2: matched 2 / total 14 (14.29%)
+  T4: matched 7 / total 9 (77.78%)
+  [File total]: matched 31 / total 47 (65.96%)
+
+File: bc_topo_pb.cu
+  T1: matched 22 / total 24 (91.67%)
+  T2: matched 2 / total 12 (16.67%)
+  T4: matched 7 / total 9 (77.78%)
+  [File total]: matched 31 / total 45 (68.89%)
+
+File: bfs_atomic_free.cu
+  T1: matched 1 / total 1 (100.00%)
+  T2: matched 0 / total 2 (0.00%)
+  T4: matched 0 / total 0 (0.00%)
+  [File total]: matched 1 / total 3 (33.33%)
+
+File: bfs_bottom_up.cu
+  T1: matched 1 / total 1 (100.00%)
+  T2: matched 0 / total 0 (0.00%)
+  T4: matched 0 / total 0 (0.00%)
+  [File total]: matched 1 / total 1 (100.00%)
+
+File: bfs_fusion.cu
+  T1: matched 1 / total 2 (50.00%)
+  T2: matched 0 / total 0 (0.00%)
+  T4: matched 0 / total 0 (0.00%)
+  [File total]: matched 1 / total 2 (50.00%)
+
+File: bfs_hybrid_base.cu
+  T1: matched 2 / total 2 (100.00%)
+  T2: matched 1 / total 1 (100.00%)
+  T4: matched 0 / total 0 (0.00%)
+  [File total]: matched 3 / total 3 (100.00%)
+
+File: bfs_hybrid_lb.cu
+  T1: matched 8 / total 8 (100.00%)
+  T2: matched 2 / total 5 (40.00%)
+  T4: matched 0 / total 1 (0.00%)
+  [File total]: matched 10 / total 14 (71.43%)
+
+File: bfs_hybrid_tile.cu
+  T1: matched 7 / total 7 (100.00%)
+  T2: matched 3 / total 4 (75.00%)
+  T4: matched 0 / total 0 (0.00%)
+  [File total]: matched 10 / total 11 (90.91%)
+
+File: bfs_hybrid_vector.cu
+  T1: matched 3 / total 3 (100.00%)
+  T2: matched 2 / total 3 (66.67%)
+  T4: matched 0 / total 0 (0.00%)
+  [File total]: matched 5 / total 6 (83.33%)
+
+File: bfs_linear_base.cu
+  T1: matched 1 / total 1 (100.00%)
+  T2: matched 2 / total 2 (100.00%)
+  T4: matched 1 / total 1 (100.00%)
+  [File total]: matched 4 / total 4 (100.00%)
+
+File: bfs_linear_lb.cu
+  T1: matched 3 / total 3 (100.00%)
+  T2: matched 0 / total 0 (0.00%)
+  T4: matched 0 / total 0 (0.00%)
+  [File total]: matched 3 / total 3 (100.00%)
+
+File: bfs_linear_pb.cu
+  T1: matched 4 / total 5 (80.00%)
+  T2: matched 0 / total 4 (0.00%)
+  T4: matched 0 / total 0 (0.00%)
+  [File total]: matched 4 / total 9 (44.44%)
+
+File: bfs_linear_vector.cu
+  T1: matched 2 / total 2 (100.00%)
+  T2: matched 0 / total 0 (0.00%)
+  T4: matched 0 / total 0 (0.00%)
+  [File total]: matched 2 / total 2 (100.00%)
+
+File: bfs_topo_base.cu
+  T1: matched 1 / total 1 (100.00%)
+  T2: matched 2 / total 2 (100.00%)
+  T4: matched 0 / total 0 (0.00%)
+  [File total]: matched 3 / total 3 (100.00%)
+
+File: bfs_topo_lb.cu
+  T1: matched 2 / total 2 (100.00%)
+  T2: matched 1 / total 3 (33.33%)
+  T4: matched 0 / total 0 (0.00%)
+  [File total]: matched 3 / total 5 (60.00%)
+
+File: bfs_topo_pb.cu
+  T1: matched 1 / total 3 (33.33%)
+  T2: matched 0 / total 4 (0.00%)
+  T4: matched 0 / total 0 (0.00%)
+  [File total]: matched 1 / total 7 (14.29%)
+
+File: bfs_topo_vector.cu
+  T1: matched 2 / total 2 (100.00%)
+  T2: matched 0 / total 0 (0.00%)
+  T4: matched 0 / total 0 (0.00%)
+  [File total]: matched 2 / total 2 (100.00%)
+
+File: cc_afforest.cu
+  T1: matched 6 / total 6 (100.00%)
+  T2: matched 1 / total 1 (100.00%)
+  T4: matched 2 / total 2 (100.00%)
+  [File total]: matched 9 / total 9 (100.00%)
+
+File: cc_base.cu
+  T1: matched 3 / total 3 (100.00%)
+  T2: matched 0 / total 0 (0.00%)
+  T4: matched 0 / total 0 (0.00%)
+  [File total]: matched 3 / total 3 (100.00%)
+
+File: cc_fusion.cu
+  T1: matched 3 / total 3 (100.00%)
+  T2: matched 0 / total 0 (0.00%)
+  T4: matched 0 / total 0 (0.00%)
+  [File total]: matched 3 / total 3 (100.00%)
+
+File: cc_partition.cu
+  T1: matched 8 / total 9 (88.89%)
+  T2: matched 5 / total 9 (55.56%)
+  T4: matched 0 / total 1 (0.00%)
+  [File total]: matched 13 / total 19 (68.42%)
+
+File: cc_warp.cu
+  T1: matched 2 / total 2 (100.00%)
+  T2: matched 0 / total 0 (0.00%)
+  T4: matched 0 / total 0 (0.00%)
+  [File total]: matched 2 / total 2 (100.00%)
+
+File: mst_main.cu
+  T1: matched 5 / total 7 (71.43%)
+  T2: matched 0 / total 2 (0.00%)
+  T4: matched 0 / total 0 (0.00%)
+  [File total]: matched 5 / total 9 (55.56%)
+
+File: pr_base.cu
+  T1: matched 1 / total 1 (100.00%)
+  T2: matched 1 / total 1 (100.00%)
+  T4: matched 0 / total 0 (0.00%)
+  [File total]: matched 2 / total 2 (100.00%)
+
+File: pr_delta.cu
+  T1: matched 2 / total 3 (66.67%)
+  T2: matched 0 / total 2 (0.00%)
+  T4: matched 0 / total 0 (0.00%)
+  [File total]: matched 2 / total 5 (40.00%)
+
+File: pr_fusion.cu
+  T1: matched 1 / total 1 (100.00%)
+  T2: matched 1 / total 1 (100.00%)
+  T4: matched 0 / total 0 (0.00%)
+  [File total]: matched 2 / total 2 (100.00%)
+
+File: pr_lb.cu
+  T1: matched 3 / total 4 (75.00%)
+  T2: matched 0 / total 0 (0.00%)
+  T4: matched 0 / total 1 (0.00%)
+  [File total]: matched 3 / total 5 (60.00%)
+
+File: pr_partition.cu
+  T1: matched 4 / total 6 (66.67%)
+  T2: matched 0 / total 1 (0.00%)
+  T4: matched 1 / total 2 (50.00%)
+  [File total]: matched 5 / total 9 (55.56%)
+
+File: pr_push.cu
+  T1: matched 2 / total 5 (40.00%)
+  T2: matched 0 / total 4 (0.00%)
+  T4: matched 0 / total 1 (0.00%)
+  [File total]: matched 2 / total 10 (20.00%)
+
+File: pr_push_pb.cu
+  T1: matched 6 / total 6 (100.00%)
+  T2: matched 0 / total 0 (0.00%)
+  T4: matched 0 / total 1 (0.00%)
+  [File total]: matched 6 / total 7 (85.71%)
+
+File: pr_push_tile.cu
+  T1: matched 6 / total 8 (75.00%)
+  T2: matched 0 / total 5 (0.00%)
+  T4: matched 0 / total 1 (0.00%)
+  [File total]: matched 6 / total 14 (42.86%)
+
+File: pr_tiling.cu
+  T1: matched 0 / total 2 (0.00%)
+  T2: matched 0 / total 0 (0.00%)
+  T4: matched 0 / total 1 (0.00%)
+  [File total]: matched 0 / total 3 (0.00%)
+
+File: pr_warp.cu
+  T1: matched 1 / total 1 (100.00%)
+  T2: matched 0 / total 0 (0.00%)
+  T4: matched 0 / total 0 (0.00%)
+  [File total]: matched 1 / total 1 (100.00%)
+
+File: scc_base.cu
+  T1: matched 3 / total 3 (100.00%)
+  T2: matched 0 / total 10 (0.00%)
+  T4: matched 4 / total 4 (100.00%)
+  [File total]: matched 7 / total 17 (41.18%)
+
+File: scc_bitset.cu
+  T1: matched 12 / total 12 (100.00%)
+  T2: matched 12 / total 36 (33.33%)
+  T4: matched 12 / total 12 (100.00%)
+  [File total]: matched 36 / total 60 (60.00%)
+
+File: scc_wcc.cu
+  T1: matched 3 / total 3 (100.00%)
+  T2: matched 0 / total 4 (0.00%)
+  T4: matched 1 / total 1 (100.00%)
+  [File total]: matched 4 / total 8 (50.00%)
+
+File: sgd_base.cu
+  T1: matched 0 / total 2 (0.00%)
+  T2: matched 0 / total 0 (0.00%)
+  T4: matched 0 / total 1 (0.00%)
+  [File total]: matched 0 / total 3 (0.00%)
+
+File: sgd_vector.cu
+  T1: matched 0 / total 2 (0.00%)
+  T2: matched 0 / total 0 (0.00%)
+  T4: matched 0 / total 1 (0.00%)
+  [File total]: matched 0 / total 3 (0.00%)
+
+File: spmv_base.cu
+  T1: matched 1 / total 1 (100.00%)
+  T2: matched 1 / total 1 (100.00%)
+  T4: matched 0 / total 0 (0.00%)
+  [File total]: matched 2 / total 2 (100.00%)
+
+File: spmv_partition.cu
+  T1: matched 0 / total 3 (0.00%)
+  T2: matched 0 / total 0 (0.00%)
+  T4: matched 0 / total 4 (0.00%)
+  [File total]: matched 0 / total 7 (0.00%)
+
+File: spmv_push.cu
+  T1: matched 2 / total 7 (28.57%)
+  T2: matched 0 / total 4 (0.00%)
+  T4: matched 2 / total 5 (40.00%)
+  [File total]: matched 4 / total 16 (25.00%)
+
+File: spmv_push_tile.cu
+  T1: matched 7 / total 10 (70.00%)
+  T2: matched 0 / total 5 (0.00%)
+  T4: matched 3 / total 5 (60.00%)
+  [File total]: matched 10 / total 20 (50.00%)
+
+File: spmv_tex.cu
+  T1: matched 0 / total 2 (0.00%)
+  T2: matched 0 / total 0 (0.00%)
+  T4: matched 0 / total 1 (0.00%)
+  [File total]: matched 0 / total 3 (0.00%)
+
+File: spmv_tiling.cu
+  T1: matched 2 / total 2 (100.00%)
+  T2: matched 0 / total 0 (0.00%)
+  T4: matched 1 / total 1 (100.00%)
+  [File total]: matched 3 / total 3 (100.00%)
+
+File: sssp_dstep.cu
+  T1: matched 2 / total 3 (66.67%)
+  T2: matched 0 / total 2 (0.00%)
+  T4: matched 1 / total 1 (100.00%)
+  [File total]: matched 3 / total 6 (50.00%)
+
+File: sssp_linear_base.cu
+  T1: matched 2 / total 2 (100.00%)
+  T2: matched 2 / total 2 (100.00%)
+  T4: matched 1 / total 1 (100.00%)
+  [File total]: matched 5 / total 5 (100.00%)
+
+File: sssp_linear_lb.cu
+  T1: matched 3 / total 3 (100.00%)
+  T2: matched 0 / total 0 (0.00%)
+  T4: matched 1 / total 1 (100.00%)
+  [File total]: matched 4 / total 4 (100.00%)
+
+File: sssp_topo_base.cu
+  T1: matched 2 / total 2 (100.00%)
+  T2: matched 0 / total 3 (0.00%)
+  T4: matched 1 / total 1 (100.00%)
+  [File total]: matched 3 / total 6 (50.00%)
+
+File: sssp_topo_lb.cu
+  T1: matched 3 / total 4 (75.00%)
+  T2: matched 0 / total 0 (0.00%)
+  T4: matched 0 / total 0 (0.00%)
+  [File total]: matched 3 / total 4 (75.00%)
+
+File: symgs_base.cu
+  T1: matched 3 / total 3 (100.00%)
+  T2: matched 4 / total 4 (100.00%)
+  T4: matched 2 / total 2 (100.00%)
+  [File total]: matched 9 / total 9 (100.00%)
+
+File: symgs_tex.cu
+  T1: matched 0 / total 2 (0.00%)
+  T2: matched 0 / total 4 (0.00%)
+  T4: matched 0 / total 2 (0.00%)
+  [File total]: matched 0 / total 8 (0.00%)
+
+File: symgs_vector.cu
+  T1: matched 4 / total 4 (100.00%)
+  T2: matched 0 / total 2 (0.00%)
+  T4: matched 0 / total 3 (0.00%)
+  [File total]: matched 4 / total 9 (44.44%)
+
+File: symgs_warp.cu
+  T1: matched 3 / total 3 (100.00%)
+  T2: matched 0 / total 0 (0.00%)
+  T4: matched 0 / total 1 (0.00%)
+  [File total]: matched 3 / total 4 (75.00%)
+
+File: tc_bin.cu
+  T1: matched 1 / total 1 (100.00%)
+  T2: matched 3 / total 3 (100.00%)
+  T4: matched 1 / total 1 (100.00%)
+  [File total]: matched 5 / total 5 (100.00%)
+
+File: vc_linear_base.cu
+  T1: matched 2 / total 2 (100.00%)
+  T2: matched 1 / total 3 (33.33%)
+  T4: matched 0 / total 0 (0.00%)
+  [File total]: matched 3 / total 5 (60.00%)
+
+File: vc_linear_bitset.cu
+  T1: matched 2 / total 2 (100.00%)
+  T2: matched 1 / total 2 (50.00%)
+  T4: matched 0 / total 0 (0.00%)
+  [File total]: matched 3 / total 4 (75.00%)
+
+File: vc_linear_warp.cu
+  T1: matched 2 / total 2 (100.00%)
+  T2: matched 0 / total 1 (0.00%)
+  T4: matched 0 / total 0 (0.00%)
+  [File total]: matched 2 / total 3 (66.67%)
+
+File: vc_topo_base.cu
+  T1: matched 2 / total 2 (100.00%)
+  T2: matched 0 / total 3 (0.00%)
+  T4: matched 0 / total 0 (0.00%)
+  [File total]: matched 2 / total 5 (40.00%)
+
+File: vc_topo_bitset.cu
+  T1: matched 2 / total 2 (100.00%)
+  T2: matched 0 / total 2 (0.00%)
+  T4: matched 0 / total 0 (0.00%)
+  [File total]: matched 2 / total 4 (50.00%)
+
+File: vc_topo_warp.cu
+  T1: matched 2 / total 2 (100.00%)
+  T2: matched 0 / total 1 (0.00%)
+  T4: matched 0 / total 0 (0.00%)
+  [File total]: matched 2 / total 3 (66.67%)
 
 ==================================================
-全局整体统计结果：
+Global validation summary
 --------------------------------------------------
-模式分类 | 符合预期数量 | 记录总数量 | 理想编译达成率
-T1       | 251          | 377        | 66.58%
-T2       | 0            | 296        | 0.00%
-T4       | 33           | 143        | 23.08%
+Pattern  | Matched      | Total      | Match Rate
+T1       | 332          | 377        | 88.06%
+T2       | 80           | 296        | 27.03%
+T4       | 102          | 143        | 71.33%
 --------------------------------------------------
-全局汇总     | 284          | 816        | 34.80%
+TOTAL    | 514          | 816        | 62.99%
 ==================================================
