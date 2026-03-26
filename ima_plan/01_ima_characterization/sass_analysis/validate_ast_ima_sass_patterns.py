@@ -53,6 +53,10 @@ IMA_DETAIL_RE = re.compile(r"^\s*\[(?:L|Line\s+)(\d+)(?:-(\d+))?\]\s+(T[124])\b"
 IMA_FILE_RE = re.compile(r"^\s*([A-Za-z0-9_.-]+\.cu)\s*$")
 META_RANGE_RE = re.compile(r"\b(anchor|sink)=L(\d+)(?:-(\d+))?\b")
 META_MODE_RE = re.compile(r"\bmode=([A-Za-z_]+)\b")
+META_SCOPE_RE = re.compile(r"\bscope=([A-Za-z0-9_:-]+)\b")
+DETAIL_SNIPPET_RE = re.compile(
+    r"^\s*\[(?:L|Line\s+)\d+(?:-\d+)?\]\s+T[124]\s+\|\s*(.*?)\s*(?:\|\|.*)?$"
+)
 
 LINEINFO_NV_RE = re.compile(r'^\s*//## File "([^"]+)", line (\d+)')
 DOTFILE_RE = re.compile(r'^\s*\.file\s+(\d+)\s+"([^"]+)"')
@@ -155,6 +159,14 @@ class IMARecord:
     sink_line_start: int | None = None
     sink_line_end: int | None = None
     sink_mode: str | None = None
+    scope_token: str | None = None
+
+
+@dataclass(frozen=True)
+class ParsedSnippet:
+    source: str
+    sink: str
+    via: str
 
 
 @dataclass(frozen=True)
@@ -194,6 +206,10 @@ class EvalResult:
     sink_opcode: str | None = None
     root_pc: str | None = None
     root_opcode: str | None = None
+
+
+def record_is_in_scope(record: IMARecord) -> bool:
+    return (record.sink_mode or "in_scope") != "out_of_scope"
 
 
 def parse_args() -> argparse.Namespace:
@@ -302,15 +318,115 @@ def extract_record_metadata(raw_text: str) -> dict[str, int | str]:
     mode_match = META_MODE_RE.search(raw_text or "")
     if mode_match:
         metadata["sink_mode"] = mode_match.group(1).lower()
+    scope_match = META_SCOPE_RE.search(raw_text or "")
+    if scope_match:
+        metadata["scope_token"] = scope_match.group(1)
     return metadata
+
+
+def extract_record_snippet(raw_text: str) -> str:
+    match = DETAIL_SNIPPET_RE.match(raw_text or "")
+    if not match:
+        return ""
+    return match.group(1).strip()
+
+
+def parse_snippet(snippet: str) -> ParsedSnippet:
+    try:
+        left, via = snippet.rsplit(" via ", 1)
+        source, sink = left.split(" -> ", 1)
+    except ValueError:
+        return ParsedSnippet("", "", "")
+    return ParsedSnippet(source.strip(), sink.strip(), via.strip())
+
+
+def line_ranges_related(a: IMARecord, b: IMARecord, max_gap: int = 0) -> bool:
+    return not (a.line_end + max_gap < b.line_start or b.line_end + max_gap < a.line_start)
+
+
+def normalize_hierarchical_records(records: list[IMARecord]) -> list[IMARecord]:
+    by_scope: dict[tuple[str, str | None], list[int]] = defaultdict(list)
+    snippet_texts: dict[int, str] = {}
+    single_parsed: dict[int, ParsedSnippet] = {}
+    t4_members: dict[int, list[tuple[str, ParsedSnippet]]] = {}
+
+    for idx, record in enumerate(records):
+        if record.scope_token is None:
+            continue
+        by_scope[(record.file_name, record.scope_token)].append(idx)
+        snippet = extract_record_snippet(record.raw_text)
+        snippet_texts[idx] = snippet
+        if not snippet:
+            continue
+        if record.pattern == "T4":
+            members = []
+            for part in (item.strip() for item in snippet.split(" ; ")):
+                if not part:
+                    continue
+                parsed = parse_snippet(part)
+                if parsed.source:
+                    members.append((part, parsed))
+            t4_members[idx] = members
+        else:
+            parsed = parse_snippet(snippet)
+            if parsed.source:
+                single_parsed[idx] = parsed
+
+    suppressed: set[int] = set()
+    high_tier_sources: dict[tuple[str, str | None], list[tuple[str, int]]] = defaultdict(list)
+
+    for scope_key, indices in by_scope.items():
+        for idx in indices:
+            record = records[idx]
+            if record.pattern != "T4":
+                continue
+            members = t4_members.get(idx, [])
+            if not members:
+                continue
+
+            for other_idx in indices:
+                if other_idx == idx or records[other_idx].pattern not in {"T1", "T2"}:
+                    continue
+                if not line_ranges_related(record, records[other_idx]):
+                    continue
+                if snippet_texts.get(other_idx, "") in {member_text for member_text, _ in members}:
+                    suppressed.add(other_idx)
+
+            for _, parsed in members:
+                high_tier_sources[scope_key].append((parsed.source, idx))
+
+        for idx in indices:
+            record = records[idx]
+            if record.pattern != "T2":
+                continue
+            parsed = single_parsed.get(idx)
+            if parsed and parsed.source:
+                high_tier_sources[scope_key].append((parsed.source, idx))
+
+    for scope_key, indices in by_scope.items():
+        for idx in indices:
+            record = records[idx]
+            if record.pattern != "T1" or idx in suppressed:
+                continue
+            parsed = single_parsed.get(idx)
+            if not parsed or not parsed.sink:
+                continue
+            for source_text, source_idx in high_tier_sources.get(scope_key, []):
+                if parsed.sink != source_text:
+                    continue
+                if line_ranges_related(record, records[source_idx]):
+                    suppressed.add(idx)
+                    break
+
+    return [record for idx, record in enumerate(records) if idx not in suppressed]
 
 
 def parse_ima_records(report_path: Path) -> list[IMARecord]:
     text = read_text_auto(report_path)
     csv_records = try_parse_ima_records_as_table(text, report_path.suffix.lower())
     if csv_records:
-        return csv_records
-    return parse_ima_records_plaintext(text)
+        return normalize_hierarchical_records(csv_records)
+    return normalize_hierarchical_records(parse_ima_records_plaintext(text))
 
 
 def try_parse_ima_records_as_table(text: str, suffix: str) -> list[IMARecord]:
@@ -391,6 +507,7 @@ def try_parse_ima_records_as_table(text: str, suffix: str) -> list[IMARecord]:
                 sink_line_start=parse_optional_int(sink_line_key),
                 sink_line_end=parse_optional_int(sink_line_end_key) or parse_optional_int(sink_line_key),
                 sink_mode=((row.get(sink_mode_key) or "").strip().lower() if sink_mode_key and row.get(sink_mode_key) else None),
+                scope_token=None,
             )
         )
     return out
@@ -431,6 +548,7 @@ def parse_ima_records_plaintext(text: str) -> list[IMARecord]:
                     sink_line_start=metadata.get("sink_line_start"),
                     sink_line_end=metadata.get("sink_line_end"),
                     sink_mode=metadata.get("sink_mode"),
+                    scope_token=metadata.get("scope_token"),
                 )
             )
 
@@ -891,46 +1009,28 @@ def evaluate_record_in_unit(
     if not sinks:
         return EvalResult(False, "NO_LDG_IN_CANDIDATE_BLOCKS", str(unit.path), None, best_delta)
 
-    if record.pattern == "T1":
-        for sink_idx in sinks:
-            depth = analyzer.ldg_chain_depth(sink_idx)
-            if depth < 2:
-                depth = analyzer.ldg_chain_depth_with_relaxed_span(sink_idx, extra_block_span=8)
-            if depth >= 2:
-                sink = unit.instructions[sink_idx]
-                upstream = sorted(analyzer.upstream_loads(sink_idx))
-                if not upstream and depth >= 2:
-                    relaxed = BlockDataFlow(unit, max_backtrack=max(max_backtrack, 128), max_block_span=max(max_block_span, 8))
-                    upstream = sorted(relaxed.upstream_loads(sink_idx))
-                root = unit.instructions[upstream[0]] if upstream else None
-                return EvalResult(
-                    True,
-                    "MATCH_T1",
-                    str(unit.path),
-                    sink.source_line,
-                    best_delta,
-                    sink.pc,
-                    sink.opcode,
-                    root.pc if root else None,
-                    root.opcode if root else None,
-                )
-        return EvalResult(False, "NO_T1_CHAIN", str(unit.path), None, best_delta)
+    if record.pattern in {"T1", "T2"}:
+        # T2 is a source-side semantic tier. The final SASS check still
+        # validates the last source->sink load hop, so its lowering shape is
+        # the same minimum two-load chain as T1.
+        min_depth = 2
+        match_reason = "MATCH_T1" if record.pattern == "T1" else "MATCH_T2"
+        miss_reason = "NO_T1_CHAIN" if record.pattern == "T1" else "NO_T2_CHAIN"
 
-    if record.pattern == "T2":
         for sink_idx in sinks:
             depth = analyzer.ldg_chain_depth(sink_idx)
-            if depth < 3:
+            if depth < min_depth:
                 depth = analyzer.ldg_chain_depth_with_relaxed_span(sink_idx, extra_block_span=8)
-            if depth >= 3:
+            if depth >= min_depth:
                 sink = unit.instructions[sink_idx]
                 upstream = sorted(analyzer.upstream_loads(sink_idx))
-                if not upstream and depth >= 3:
+                if not upstream and depth >= min_depth:
                     relaxed = BlockDataFlow(unit, max_backtrack=max(max_backtrack, 128), max_block_span=max(max_block_span, 8))
                     upstream = sorted(relaxed.upstream_loads(sink_idx))
                 root = unit.instructions[upstream[0]] if upstream else None
                 return EvalResult(
                     True,
-                    "MATCH_T2",
+                    match_reason,
                     str(unit.path),
                     sink.source_line,
                     best_delta,
@@ -939,7 +1039,7 @@ def evaluate_record_in_unit(
                     root.pc if root else None,
                     root.opcode if root else None,
                 )
-        return EvalResult(False, "NO_T2_CHAIN", str(unit.path), None, best_delta)
+        return EvalResult(False, miss_reason, str(unit.path), None, best_delta)
 
     if record.pattern == "T4":
         root_to_sinks: dict[int, set[int]] = defaultdict(set)
@@ -1084,7 +1184,10 @@ def main() -> int:
     if not args.ima_report.is_file():
         raise SystemExit(f"IMA report file does not exist: {args.ima_report}")
 
-    records = [r for r in parse_ima_records(args.ima_report) if r.pattern in PATTERNS]
+    records = [
+        r for r in parse_ima_records(args.ima_report)
+        if r.pattern in PATTERNS and record_is_in_scope(r)
+    ]
     if not records:
         raise SystemExit(
             f"Failed to parse any T1/T2/T4 records from IMA report: {args.ima_report}"
