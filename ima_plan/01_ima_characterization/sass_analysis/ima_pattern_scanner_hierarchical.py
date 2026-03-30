@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import ctypes
+import re
 import sys
 import warnings
 from collections import defaultdict
@@ -128,6 +129,8 @@ OUT_OF_SCOPE_SINK_PREFIXES = (
     "sh_",
 )
 
+INCLUDE_RE = re.compile(r'^\s*#\s*include\s*"([^"]+)"', re.MULTILINE)
+
 
 @dataclass(frozen=True)
 class PatternHit:
@@ -156,6 +159,7 @@ class PatternHit:
 class Provenance:
     source_access_text: str
     source_index_text: str
+    source_memory_space: str
     source_line_start: int
     source_line_end: int
     chain_depth: int
@@ -192,6 +196,7 @@ class CandidateAccess:
     snippet: str
     scope_key: tuple[str, int, int]
     reuse_key: str
+    sink_memory_space: str
     mode: str = "in_scope"
 
 
@@ -345,6 +350,11 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Keep iterator/control-chain accesses in the report for debugging.",
     )
+    parser.add_argument(
+        "--debug-memory-space",
+        action="store_true",
+        help="Print source/sink memory-space resolution for suspicious shared/local IMA candidates.",
+    )
     return parser.parse_args()
 
 
@@ -366,21 +376,39 @@ class FileAnalyzer:
         self,
         path: Path,
         parser,
+        scan_root: Path,
         max_alias_depth: int,
         include_host: bool,
         include_out_of_scope: bool,
+        debug_memory_space: bool = False,
+        analyzer_cache: dict[Path, "FileAnalyzer"] | None = None,
     ):
         self.path = path
+        self.parser = parser
+        self.scan_root = scan_root
         self.source = path.read_bytes()
         self.tree = parser.parse(self.source)
         self.root = self.tree.root_node
         self.max_alias_depth = max_alias_depth
         self.include_host = include_host
         self.include_out_of_scope = include_out_of_scope
+        self.debug_memory_space = debug_memory_space
+        self.analyzer_cache = analyzer_cache if analyzer_cache is not None else {}
 
         self._contains_subscript_cache: dict[tuple[int, int, str], bool] = {}
         self._pure_chain_depth_cache: dict[tuple[int, int, str], int] = {}
         self._subscript_descendants_cache: dict[tuple[int, int, str], tuple] = {}
+        self._function_index: dict[str, list[tuple["FileAnalyzer", object]]] | None = None
+        self._function_return_cache: dict[tuple[int, int], tuple[Provenance, ...]] = {}
+        self._function_params_cache: dict[tuple[int, int], list[str]] = {}
+        self._function_param_info_cache: dict[
+            tuple[int, int], list[tuple[str, str | None]]
+        ] = {}
+        self._function_owner_cache: dict[tuple[int, int], str | None] = {}
+        self._memory_space_cache: dict[tuple[int, int, str], str] = {}
+        self._include_analyzers: list["FileAnalyzer"] | None = None
+
+        self.analyzer_cache[self.path.resolve()] = self
 
     def node_key(self, node) -> tuple[int, int, str]:
         return (node.start_byte, node.end_byte, node.type)
@@ -405,6 +433,71 @@ class FileAnalyzer:
         for sep in ("->", ".", "::"):
             prefix = prefix.split(sep)[-1]
         return prefix.strip("&*() ").lower()
+
+    def resolve_local_include(self, include_name: str) -> Path | None:
+        candidate = (self.path.parent / include_name).resolve()
+        if candidate.exists():
+            return candidate
+
+        matches = list(self.scan_root.rglob(Path(include_name).name))
+        if len(matches) == 1:
+            return matches[0].resolve()
+
+        exact_matches = [path.resolve() for path in matches if path.as_posix().endswith(include_name)]
+        if len(exact_matches) == 1:
+            return exact_matches[0]
+        return None
+
+    def local_include_paths(self) -> list[Path]:
+        includes: list[Path] = []
+        source_text = self.source.decode("utf-8", errors="ignore")
+        for match in INCLUDE_RE.finditer(source_text):
+            include_path = self.resolve_local_include(match.group(1))
+            if include_path is not None:
+                includes.append(include_path)
+        return includes
+
+    def include_analyzers(self) -> list["FileAnalyzer"]:
+        if self._include_analyzers is not None:
+            return self._include_analyzers
+
+        analyzers: list[FileAnalyzer] = []
+        for include_path in self.local_include_paths():
+            cached = self.analyzer_cache.get(include_path)
+            if cached is not None:
+                analyzers.append(cached)
+                continue
+            try:
+                analyzers.append(
+                    FileAnalyzer(
+                        include_path,
+                        self.parser,
+                        self.scan_root,
+                        self.max_alias_depth,
+                        include_host=True,
+                        include_out_of_scope=self.include_out_of_scope,
+                        debug_memory_space=self.debug_memory_space,
+                        analyzer_cache=self.analyzer_cache,
+                    )
+                )
+            except OSError:
+                continue
+        self._include_analyzers = analyzers
+        return analyzers
+
+    def build_function_index(self) -> dict[str, list[tuple["FileAnalyzer", object]]]:
+        if self._function_index is not None:
+            return self._function_index
+
+        index: dict[str, list[tuple[FileAnalyzer, object]]] = defaultdict(list)
+        self._function_index = index
+        for function_node in self.find_function_definitions():
+            name = self.extract_function_name(function_node)
+            index[name].append((self, function_node))
+        for include_analyzer in self.include_analyzers():
+            for name, matches in include_analyzer.build_function_index().items():
+                index[name].extend(matches)
+        return index
 
     def unwrap_expression(self, node):
         current = node
@@ -572,6 +665,410 @@ class FileAnalyzer:
                     return name
         return None
 
+    def extract_callee_name(self, node) -> str | None:
+        raw_name = self.extract_identifier_name(node)
+        if not raw_name:
+            return None
+        for sep in ("->", ".", "::"):
+            raw_name = raw_name.split(sep)[-1]
+        return raw_name.strip("&*() ") or None
+
+    def normalize_type_name(self, text: str) -> str | None:
+        compact = " ".join(text.replace("*", " ").replace("&", " ").split())
+        if not compact:
+            return None
+        tokens = re.findall(r"[A-Za-z_]\w*(?:::\w+)*", compact)
+        ignored = {
+            "const",
+            "volatile",
+            "typename",
+            "struct",
+            "class",
+            "__restrict__",
+            "__device__",
+            "__host__",
+        }
+        candidates = [token for token in tokens if token not in ignored]
+        if not candidates:
+            return None
+        return candidates[-1].split("::")[-1]
+
+    def declared_type_for_name(self, node, var_name: str) -> str | None:
+        text = self.compact_text(node)
+        if "=" in text:
+            text = text.split("=", 1)[0].strip()
+        match = re.search(rf"\b{re.escape(var_name)}\b", text)
+        if match is None:
+            return None
+        return self.normalize_type_name(text[: match.start()])
+
+    def declaration_names_from_text(self, node) -> list[str]:
+        text = self.compact_text(node).rstrip(";")
+        if not text:
+            return []
+
+        flattened: list[str] = []
+        brace_depth = 0
+        for ch in text:
+            if ch == "{":
+                brace_depth += 1
+                if brace_depth == 1:
+                    flattened.append(" ")
+                continue
+            if ch == "}":
+                if brace_depth > 0:
+                    brace_depth -= 1
+                    if brace_depth == 0:
+                        flattened.append(" ")
+                continue
+            if brace_depth == 0:
+                flattened.append(ch)
+
+        names: list[str] = []
+        for part in "".join(flattened).split(","):
+            declarator_text = part.split("=", 1)[0].strip()
+            if not declarator_text:
+                continue
+            match = re.search(
+                r"([A-Za-z_]\w*)\s*(?:\[[^\]]*\]\s*)*$",
+                declarator_text,
+            )
+            if match:
+                names.append(match.group(1))
+        return names
+
+    def identifier_names_in_declaration(self, node) -> list[str]:
+        names: list[str] = []
+        for child in self.named_children(node):
+            if child.type == "init_declarator":
+                declarator = child.child_by_field_name("declarator")
+                if declarator is None:
+                    grand_children = self.named_children(child)
+                    declarator = grand_children[0] if grand_children else None
+                name = self.extract_identifier_name(declarator) if declarator else None
+                if name:
+                    names.append(name)
+
+        if names:
+            return names
+
+        for child in self.named_children(node):
+            if "declarator" in child.type:
+                name = self.extract_identifier_name(child)
+                if name:
+                    names.append(name)
+        if names:
+            return names
+
+        text_names = self.declaration_names_from_text(node)
+        if text_names:
+            return text_names
+
+        bare_identifiers = [
+            self.node_text(child)
+            for child in self.named_children(node)
+            if child.type in {"identifier", "field_identifier"}
+        ]
+        if bare_identifiers:
+            return [bare_identifiers[-1]]
+        return names
+
+    def declaration_has_shared_specifier(self, node) -> bool:
+        text = self.compact_text(node)
+        return "__shared__" in text or "shared" in text.split()
+
+    def emit_declaration_space_debug(
+        self, node, names: list[str], space: str
+    ) -> None:
+        if not self.debug_memory_space:
+            return
+        text = self.compact_text(node)
+        if "__shared__" not in text:
+            return
+        print(
+            "DEBUG_DECL_SPACE"
+            f" file={self.path.name}"
+            f" line={node.start_point[0] + 1}"
+            f" space={space}"
+            f" names={names}"
+            f" decl={text}"
+        )
+
+    def function_parameters(self, function_node) -> list[str]:
+        key = (function_node.start_byte, function_node.end_byte)
+        if key in self._function_params_cache:
+            return self._function_params_cache[key]
+
+        params = [name for name, _ in self.function_parameter_info(function_node)]
+        self._function_params_cache[key] = params
+        return params
+
+    def function_parameter_info(
+        self, function_node
+    ) -> list[tuple[str, str | None]]:
+        key = (function_node.start_byte, function_node.end_byte)
+        if key in self._function_param_info_cache:
+            return self._function_param_info_cache[key]
+
+        declarator = function_node.child_by_field_name("declarator")
+        if declarator is None:
+            for child in self.named_children(function_node):
+                if "declarator" in child.type:
+                    declarator = child
+                    break
+
+        params: list[tuple[str, str | None]] = []
+        if declarator is not None:
+            for param in self.find_descendants_of_type(declarator, "parameter_declaration"):
+                names = self.identifier_names_in_declaration(param)
+                if names:
+                    name = names[-1]
+                    params.append((name, self.declared_type_for_name(param, name)))
+
+        self._function_param_info_cache[key] = params
+        return params
+
+    def declaration_type_map_for_scope(self, scope_node) -> dict[str, str]:
+        mapping: dict[str, str] = {}
+        stack = [scope_node]
+        while stack:
+            current = stack.pop()
+            if current.type == "declaration":
+                for name in self.identifier_names_in_declaration(current):
+                    declared_type = self.declared_type_for_name(current, name)
+                    if declared_type:
+                        mapping.setdefault(name, declared_type)
+                continue
+
+            if current.type in {"lambda_expression", "function_definition"} and current is not scope_node:
+                continue
+
+            stack.extend(reversed(self.named_children(current)))
+        return mapping
+
+    def visible_variable_type_map(self, node) -> dict[str, str]:
+        mapping: dict[str, str] = {}
+        current = node
+        while current is not None:
+            if current.type == "function_definition":
+                for param_name, param_type in self.function_parameter_info(current):
+                    if param_name and param_type:
+                        mapping.setdefault(param_name, param_type)
+                break
+
+            if current.type == "compound_statement":
+                local_map = self.declaration_type_map_for_scope(current)
+                for name, declared_type in local_map.items():
+                    mapping.setdefault(name, declared_type)
+
+            current = current.parent
+        return mapping
+
+    def function_owner_name(self, function_node) -> str | None:
+        key = (function_node.start_byte, function_node.end_byte)
+        if key in self._function_owner_cache:
+            return self._function_owner_cache[key]
+
+        current = function_node.parent
+        while current is not None:
+            if current.type in {"class_specifier", "struct_specifier"}:
+                name_node = current.child_by_field_name("name")
+                if name_node is None:
+                    for child in self.named_children(current):
+                        if child.type in {
+                            "type_identifier",
+                            "identifier",
+                            "qualified_identifier",
+                            "scoped_identifier",
+                        }:
+                            name_node = child
+                            break
+                owner = self.extract_identifier_name(name_node) if name_node is not None else None
+                owner = self.normalize_type_name(owner or "")
+                self._function_owner_cache[key] = owner
+                return owner
+            current = current.parent
+
+        self._function_owner_cache[key] = None
+        return None
+
+    def call_receiver_type(self, call_node) -> str | None:
+        callee = call_node.child_by_field_name("function")
+        current = self.unwrap_expression(callee)
+        if current is None:
+            return None
+
+        receiver = None
+        if current.type in {"field_expression", "pointer_expression"}:
+            receiver = current.child_by_field_name("argument")
+            if receiver is None:
+                children = self.named_children(current)
+                receiver = children[0] if len(children) >= 2 else None
+        elif current.type in {"qualified_identifier", "scoped_identifier"}:
+            raw_name = self.extract_identifier_name(current)
+            if raw_name and "::" in raw_name:
+                return self.normalize_type_name(raw_name.rsplit("::", 1)[0])
+
+        receiver = self.unwrap_expression(receiver)
+        if receiver is None:
+            return None
+
+        receiver_name = self.extract_identifier_name(receiver)
+        if receiver_name:
+            visible_types = self.visible_variable_type_map(receiver)
+            declared_type = visible_types.get(receiver_name)
+            if declared_type:
+                return self.normalize_type_name(declared_type)
+
+        return self.normalize_type_name(self.compact_text(receiver))
+
+    def declaration_space_map_for_scope(self, scope_node) -> dict[str, str]:
+        mapping: dict[str, str] = {}
+        stack = [scope_node]
+        while stack:
+            current = stack.pop()
+            if current.type == "declaration":
+                space = (
+                    "shared"
+                    if self.declaration_has_shared_specifier(current)
+                    else "local"
+                )
+                names = self.identifier_names_in_declaration(current)
+                self.emit_declaration_space_debug(current, names, space)
+                for name in names:
+                    mapping.setdefault(name, space)
+                continue
+
+            if current.type in {"lambda_expression", "function_definition"} and current is not scope_node:
+                continue
+
+            stack.extend(reversed(self.named_children(current)))
+        return mapping
+
+    def visible_memory_space_map(self, node) -> dict[str, str]:
+        mapping: dict[str, str] = {}
+        current = node
+        while current is not None:
+            if current.type == "function_definition":
+                for param_name in self.function_parameters(current):
+                    mapping.setdefault(param_name, "global")
+                break
+
+            if current.type == "compound_statement":
+                local_map = self.declaration_space_map_for_scope(current)
+                for name, space in local_map.items():
+                    mapping.setdefault(name, space)
+
+            current = current.parent
+        return mapping
+
+    def access_root_name(self, node) -> str | None:
+        current = self.unwrap_expression(node)
+        if current is None:
+            return None
+
+        if current.type in {"identifier", "field_identifier", "namespace_identifier"}:
+            return self.node_text(current)
+
+        if current.type == "subscript_expression":
+            return self.access_root_name(self.get_array_node(current))
+
+        if current.type in {"field_expression", "pointer_expression"}:
+            base = current.child_by_field_name("argument")
+            if base is None:
+                children = self.named_children(current)
+                base = children[0] if children else None
+            return self.access_root_name(base)
+
+        if current.type in {"qualified_identifier", "scoped_identifier"}:
+            text = self.compact_text(current)
+            if "::" in text:
+                return text.split("::", 1)[0].strip()
+            return text or None
+
+        if current.type == "template_function":
+            children = self.named_children(current)
+            return self.access_root_name(children[0]) if children else None
+
+        return self.extract_identifier_name(current)
+
+    def access_root_name_from_text(self, text: str) -> str | None:
+        compact = " ".join(text.split()).strip()
+        if not compact:
+            return None
+
+        while compact.startswith("(") and compact.endswith(")"):
+            inner = compact[1:-1].strip()
+            if not inner:
+                break
+            compact = inner
+
+        compact = compact.lstrip("&*")
+        for sep in ("[", "->", ".", "::"):
+            if sep in compact:
+                compact = compact.split(sep, 1)[0]
+        root = compact.strip("&*() ")
+        return root or None
+
+    def infer_memory_space_from_access_text(self, access_text: str, context_node) -> str:
+        root_name = self.access_root_name_from_text(access_text)
+        if root_name:
+            visible = self.visible_memory_space_map(context_node)
+            if root_name in visible:
+                return visible[root_name]
+        return "global"
+
+    def infer_memory_space(self, node) -> str:
+        if node is None:
+            return "unknown"
+
+        key = self.node_key(node)
+        if key in self._memory_space_cache:
+            return self._memory_space_cache[key]
+
+        current = self.unwrap_expression(node)
+        if current is None:
+            self._memory_space_cache[key] = "unknown"
+            return "unknown"
+
+        if current.type == "subscript_expression":
+            base_node = self.get_array_node(current)
+            space = self.infer_memory_space(base_node)
+            self._memory_space_cache[key] = space
+            return space
+
+        if current.type in {"field_expression", "pointer_expression"}:
+            base_node = current.child_by_field_name("argument")
+            if base_node is None:
+                children = self.named_children(current)
+                base_node = children[0] if children else None
+            space = self.infer_memory_space(base_node)
+            self._memory_space_cache[key] = space
+            return space
+
+        if current.type in {
+            "identifier",
+            "field_identifier",
+            "qualified_identifier",
+            "scoped_identifier",
+            "field_expression",
+            "pointer_expression",
+            "template_function",
+        }:
+            name = self.access_root_name(current)
+            if name:
+                visible = self.visible_memory_space_map(current)
+                if name in visible:
+                    self._memory_space_cache[key] = visible[name]
+                    return visible[name]
+
+        if current.type == "call_expression":
+            self._memory_space_cache[key] = "global"
+            return "global"
+
+        self._memory_space_cache[key] = "global"
+        return "global"
+
     def provenance_from_subscript(
         self,
         node,
@@ -593,6 +1090,7 @@ class FileAnalyzer:
         return Provenance(
             source_access_text=self.compact_text(node),
             source_index_text=self.compact_text(index_node),
+            source_memory_space=self.infer_memory_space(node),
             source_line_start=node.start_point[0] + 1,
             source_line_end=node.end_point[0] + 1,
             chain_depth=self.pure_chain_depth(node),
@@ -637,6 +1135,7 @@ class FileAnalyzer:
                 Provenance(
                     source_access_text=prov.source_access_text,
                     source_index_text=prov.source_index_text,
+                    source_memory_space=prov.source_memory_space,
                     source_line_start=prov.source_line_start,
                     source_line_end=prov.source_line_end,
                     chain_depth=prov.chain_depth,
@@ -660,6 +1159,15 @@ class FileAnalyzer:
         if current.type == "subscript_expression":
             direct = self.provenance_from_subscript(current, env, defined_var=None)
             return (direct,) if direct is not None else tuple()
+
+        if current.type == "call_expression":
+            resolved = self.resolve_call_expression_provenances(current, env)
+            if resolved:
+                return resolved
+            collected: list[Provenance] = []
+            for child in self.named_children(current):
+                collected.extend(self.resolve_expr_provenances(child, env))
+            return self.mark_provenances_computed(collected, current)
 
         if current.type == "update_expression":
             child = self.first_named_child(current)
@@ -687,6 +1195,98 @@ class FileAnalyzer:
 
         return tuple()
 
+    def resolve_call_expression_provenances(self, call_node, env: Env) -> tuple[Provenance, ...]:
+        resolved = self.resolve_called_function(call_node)
+        if resolved is None:
+            return tuple()
+        function_analyzer, function_node = resolved
+
+        args_node = call_node.child_by_field_name("arguments")
+        arg_nodes = self.named_children(args_node) if args_node is not None else []
+        param_names = function_analyzer.function_parameters(function_node)
+        if not param_names or len(arg_nodes) != len(param_names):
+            return tuple()
+
+        call_env: Env = {}
+        for param_name, arg_node in zip(param_names, arg_nodes):
+            arg_provs = self.resolve_expr_provenances(arg_node, env)
+            if not arg_provs:
+                continue
+            rebased = [self.rebased_provenance(base=prov, new_var=param_name) for prov in arg_provs]
+            self.add_env_provenances(call_env, param_name, rebased)
+
+        returned = function_analyzer.collect_function_return_provenances(
+            function_node, call_env
+        )
+        if not returned:
+            return tuple()
+        # A successfully inlined accessor/forwarder should preserve the callee's
+        # original pattern tier instead of being upgraded to T3 just because it
+        # crossed a call boundary. Real compute inside the callee is already
+        # reflected in the returned provenance itself.
+        return self.dedupe_provenances(returned)
+
+    def resolve_called_function(self, call_node):
+        callee = call_node.child_by_field_name("function")
+        callee_name = self.extract_callee_name(callee) if callee is not None else None
+        if not callee_name:
+            named = self.named_children(call_node)
+            callee_name = self.extract_callee_name(named[0]) if named else None
+        if not callee_name:
+            return None
+
+        matches = self.build_function_index().get(callee_name, [])
+        if not matches:
+            return None
+
+        args_node = call_node.child_by_field_name("arguments")
+        arg_count = len(self.named_children(args_node)) if args_node is not None else 0
+        arity_matches = [
+            match
+            for match in matches
+            if len(match[0].function_parameters(match[1])) == arg_count
+        ]
+        if arity_matches:
+            matches = arity_matches
+
+        receiver_type = self.call_receiver_type(call_node)
+        if receiver_type:
+            owner_matches = [
+                match
+                for match in matches
+                if match[0].function_owner_name(match[1]) == receiver_type
+            ]
+            if owner_matches:
+                matches = owner_matches
+
+        if len(matches) != 1:
+            return None
+        return matches[0]
+
+    def collect_function_return_provenances(
+        self, function_node, env: Env
+    ) -> tuple[Provenance, ...]:
+        body = function_node.child_by_field_name("body")
+        if body is None:
+            for child in self.named_children(function_node):
+                if child.type == "compound_statement":
+                    body = child
+                    break
+        if body is None:
+            return tuple()
+
+        cache_key = (function_node.start_byte, function_node.end_byte)
+        if not env and cache_key in self._function_return_cache:
+            return self._function_return_cache[cache_key]
+
+        local_env = self.clone_env(env)
+        returns: list[Provenance] = []
+        self.analyze_compound_statement(body, local_env, return_collector=returns)
+        deduped = self.dedupe_provenances(returns)
+        if not env:
+            self._function_return_cache[cache_key] = deduped
+        return deduped
+
     def rebased_provenance(self, base: Provenance, new_var: str) -> Provenance:
         if self.max_alias_depth > 0:
             alias_chain = tuple(
@@ -698,6 +1298,7 @@ class FileAnalyzer:
         return Provenance(
             source_access_text=base.source_access_text,
             source_index_text=base.source_index_text,
+            source_memory_space=base.source_memory_space,
             source_line_start=base.source_line_start,
             source_line_end=base.source_line_end,
             chain_depth=base.chain_depth,
@@ -776,6 +1377,7 @@ class FileAnalyzer:
         snippet = (
             f"{provenance.source_access_text} -> {sink_text} via {provenance.via_text}"
         )
+        sink_space = self.infer_memory_space_from_access_text(sink_text, sink_node)
         return CandidateAccess(
             pattern=self.classify_pattern(provenance),
             line_start=line_start,
@@ -783,7 +1385,37 @@ class FileAnalyzer:
             snippet=snippet,
             scope_key=self.nearest_scope_key(sink_node),
             reuse_key=provenance.reuse_key,
+            sink_memory_space=sink_space,
             mode=self.classify_scope_mode(provenance.source_access_text, sink_text),
+        )
+
+    def should_debug_memory_space(self, source_text: str, sink_text: str) -> bool:
+        if not self.debug_memory_space:
+            return False
+        combined = f"{source_text} {sink_text}"
+        return "nps." in combined or "_np_closure[" in combined
+
+    def emit_memory_space_debug(
+        self,
+        source_text: str,
+        sink_text: str,
+        source_space: str,
+        sink_space: str,
+        sink_node,
+    ) -> None:
+        source_root = self.access_root_name_from_text(source_text) or "<none>"
+        sink_root = self.access_root_name_from_text(sink_text) or "<none>"
+        line = sink_node.start_point[0] + 1
+        print(
+            "DEBUG_MEMORY_SPACE"
+            f" file={self.path.name}"
+            f" line={line}"
+            f" source={source_text}"
+            f" source_root={source_root}"
+            f" source_space={source_space}"
+            f" sink={sink_text}"
+            f" sink_root={sink_root}"
+            f" sink_space={sink_space}"
         )
 
     def is_nested_inside_parent_index(self, node) -> bool:
@@ -812,7 +1444,23 @@ class FileAnalyzer:
 
             provenances = self.resolve_expr_provenances(sink_index_node, env)
             for prov in provenances:
+                sink_text = self.compact_text(subscript)
+                source_space = self.infer_memory_space_from_access_text(
+                    prov.source_access_text, subscript
+                )
                 candidate = self.build_candidate(subscript, prov)
+                if self.should_debug_memory_space(prov.source_access_text, sink_text):
+                    self.emit_memory_space_debug(
+                        prov.source_access_text,
+                        sink_text,
+                        source_space,
+                        candidate.sink_memory_space,
+                        subscript,
+                    )
+                if source_space != "global":
+                    continue
+                if candidate.sink_memory_space != "global":
+                    continue
                 if candidate.mode != "in_scope" and not self.include_out_of_scope:
                     continue
                 candidates.append(candidate)
@@ -907,7 +1555,7 @@ class FileAnalyzer:
                 candidates.extend(self.handle_assignment_like(child, env))
         return self.dedupe_candidates(candidates)
 
-    def analyze_statement(self, node, env: Env) -> list[CandidateAccess]:
+    def analyze_statement(self, node, env: Env, return_collector: list[Provenance] | None = None) -> list[CandidateAccess]:
         candidates: list[CandidateAccess] = []
 
         if node.type in TRACKED_ASSIGNMENT_NODES:
@@ -919,7 +1567,7 @@ class FileAnalyzer:
         if node.type == "for_statement":
             loop_env = self.clone_env(env)
             for child in self.named_children(node):
-                candidates.extend(self.analyze_statement(child, loop_env))
+                candidates.extend(self.analyze_statement(child, loop_env, return_collector))
             self.merge_env_into(env, loop_env)
             return self.dedupe_candidates(candidates)
 
@@ -929,7 +1577,7 @@ class FileAnalyzer:
 
             for child in self.named_children(node):
                 child_env = self.clone_env(pre_branch_env)
-                candidates.extend(self.analyze_statement(child, child_env))
+                candidates.extend(self.analyze_statement(child, child_env, return_collector))
                 merged_children.append(child_env)
 
             for child_env in merged_children:
@@ -938,14 +1586,23 @@ class FileAnalyzer:
 
         if node.type == "compound_statement":
             scope_env = self.clone_env(env)
-            candidates.extend(self.analyze_compound_statement(node, scope_env))
+            candidates.extend(
+                self.analyze_compound_statement(
+                    node, scope_env, return_collector=return_collector
+                )
+            )
             self.merge_env_into(env, scope_env)
             return self.dedupe_candidates(candidates)
 
         if node.type in {"expression_statement", "return_statement"}:
             expr = self.first_named_child(node)
             if expr is not None:
-                return self.collect_from_expression_node(expr, env)
+                if expr.type in TRACKED_ASSIGNMENT_NODES:
+                    candidates.extend(self.handle_assignment_like(expr, env))
+                if node.type == "return_statement" and return_collector is not None:
+                    return_collector.extend(self.resolve_expr_provenances(expr, env))
+                candidates.extend(self.collect_from_expression_node(expr, env))
+                return self.dedupe_candidates(candidates)
             return []
 
         if node.type == "condition_clause":
@@ -956,19 +1613,24 @@ class FileAnalyzer:
 
         if node.type in {"case_statement", "labeled_statement"}:
             for child in self.named_children(node):
-                candidates.extend(self.analyze_statement(child, env))
+                candidates.extend(self.analyze_statement(child, env, return_collector))
             return self.dedupe_candidates(candidates)
 
         for child in self.named_children(node):
-            candidates.extend(self.analyze_statement(child, env))
+            candidates.extend(self.analyze_statement(child, env, return_collector))
 
         return self.dedupe_candidates(candidates)
 
-    def analyze_compound_statement(self, node, initial_env: Env) -> list[CandidateAccess]:
+    def analyze_compound_statement(
+        self,
+        node,
+        initial_env: Env,
+        return_collector: list[Provenance] | None = None,
+    ) -> list[CandidateAccess]:
         env = self.clone_env(initial_env)
         candidates: list[CandidateAccess] = []
         for child in self.named_children(node):
-            candidates.extend(self.analyze_statement(child, env))
+            candidates.extend(self.analyze_statement(child, env, return_collector))
         self.merge_env_into(initial_env, env)
         return self.dedupe_candidates(candidates)
 
@@ -1201,14 +1863,18 @@ def main() -> int:
         )
 
     all_hits_by_file: dict[str, list[PatternHit]] = {}
+    analyzer_cache: dict[Path, FileAnalyzer] = {}
 
     for path in files:
         analyzer = FileAnalyzer(
             path,
             parser,
+            input_dir,
             max_alias_depth=args.max_alias_depth,
             include_host=args.include_host,
             include_out_of_scope=args.include_out_of_scope,
+            debug_memory_space=args.debug_memory_space,
+            analyzer_cache=analyzer_cache,
         )
         hits = analyzer.build_pattern_hits()
         shown_name = display_file_name(input_dir, path)

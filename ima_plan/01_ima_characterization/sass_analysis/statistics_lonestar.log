@@ -1,19 +1,166 @@
+DEBUG_DECL_SPACE file=kernel.cu line=39 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=40 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=41 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=39 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=40 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=41 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=39 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=40 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=41 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=39 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=40 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=41 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=39 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=40 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=41 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=39 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=40 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=41 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=39 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=40 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=41 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=39 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=40 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=41 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=39 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=40 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=41 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=39 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=40 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=41 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=39 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=40 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=41 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=39 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=40 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=41 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=39 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=40 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=41 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=137 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=137 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=137 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=137 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel.cu line=232 source=nps.warp.start[warpid] source_root=nps source_space=shared sink=graph.node_data[dst] sink_root=graph sink_space=global
+DEBUG_DECL_SPACE file=kernel.cu line=137 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=137 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel.cu line=235 source=nps.warp.start[warpid] source_root=nps source_space=shared sink=graph.node_data[dst] sink_root=graph sink_space=global
+DEBUG_DECL_SPACE file=kernel.cu line=137 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=137 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=137 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel.cu line=261 source=nps.warp.start[warpid] source_root=nps source_space=shared sink=graph.node_data[dst] sink_root=graph sink_space=global
+DEBUG_DECL_SPACE file=kernel.cu line=137 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=137 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel.cu line=261 source=nps.fg.itvalue[_np_i] source_root=nps source_space=shared sink=graph.node_data[dst] sink_root=graph sink_space=global
+DEBUG_DECL_SPACE file=kernel.cu line=137 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=137 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel.cu line=264 source=nps.warp.start[warpid] source_root=nps source_space=shared sink=graph.node_data[dst] sink_root=graph sink_space=global
+DEBUG_DECL_SPACE file=kernel.cu line=137 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=137 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel.cu line=264 source=nps.fg.itvalue[_np_i] source_root=nps source_space=shared sink=graph.node_data[dst] sink_root=graph sink_space=global
 bfs_kernel.cu
-Metric | T1    | T2    | T3    | T4    | Total
--------+-------+-------+-------+-------+------
-Count  | 0     | 0     | 0     | 0     | 0    
-Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
+Metric | T1    | T2    | T3      | T4    | Total  
+-------+-------+-------+---------+-------+--------
+Count  | 0     | 0     | 3       | 0     | 3      
+Ratio  | 0.00% | 0.00% | 100.00% | 0.00% | 100.00%
 Details
-(none)
+[L47-81] T3 | thread_prefix_work_wl[num_items - 1] -> thread_src_wl.in_wl().dwl[src_index] via src_index || mode=in_scope scope=compound_statement:2803:3467
+[L81-86] T3 | thread_src_wl.in_wl().dwl[src_index] -> graph.node_data[dst] via dst || mode=in_scope scope=compound_statement:3102:3415
+[L81-89] T3 | thread_src_wl.in_wl().dwl[src_index] -> graph.node_data[dst] via dst || mode=in_scope scope=compound_statement:3222:3407
 
+DEBUG_DECL_SPACE file=kernel.cu line=37 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=38 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=39 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=37 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=38 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=39 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=37 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=38 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=39 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=37 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=38 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=39 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=37 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=38 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=39 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=37 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=38 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=39 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=37 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=38 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=39 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=37 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=38 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=39 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=37 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=38 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=39 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=37 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=38 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=39 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=37 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=38 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=39 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=126 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=126 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=126 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=126 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=126 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel.cu line=210 source=nps.warp.src[warpid] source_root=nps source_space=shared sink=_np_closure[nps.warp.src[warpid]] sink_root=_np_closure sink_space=global
+DEBUG_DECL_SPACE file=kernel.cu line=126 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=126 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel.cu line=210 source=nps.warp.src[warpid] source_root=nps source_space=shared sink=_np_closure[nps.warp.src[warpid]] sink_root=_np_closure sink_space=global
+DEBUG_DECL_SPACE file=kernel.cu line=126 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=126 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel.cu line=216 source=nps.warp.start[warpid] source_root=nps source_space=shared sink=edge_src[edge] sink_root=edge_src sink_space=global
+DEBUG_DECL_SPACE file=kernel.cu line=126 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=126 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=126 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel.cu line=236 source=nps.fg.src[_np_i] source_root=nps source_space=shared sink=_np_closure[nps.fg.src[_np_i]] sink_root=_np_closure sink_space=global
+DEBUG_DECL_SPACE file=kernel.cu line=126 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=126 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel.cu line=236 source=nps.fg.src[_np_i] source_root=nps source_space=shared sink=_np_closure[nps.fg.src[_np_i]] sink_root=_np_closure sink_space=global
+DEBUG_DECL_SPACE file=kernel.cu line=126 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=126 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=126 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel.cu line=239 source=nps.warp.start[warpid] source_root=nps source_space=shared sink=edge_src[edge] sink_root=edge_src sink_space=global
+DEBUG_DECL_SPACE file=kernel.cu line=126 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=126 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel.cu line=239 source=nps.fg.itvalue[_np_i] source_root=nps source_space=shared sink=edge_src[edge] sink_root=edge_src sink_space=global
+DEBUG_DECL_SPACE file=kernel.cu line=273 space=shared names=['_ts'] decl=__shared__ _br::TempStorage _ts;
+DEBUG_DECL_SPACE file=kernel.cu line=273 space=shared names=['_ts'] decl=__shared__ _br::TempStorage _ts;
+DEBUG_DECL_SPACE file=kernel.cu line=273 space=shared names=['_ts'] decl=__shared__ _br::TempStorage _ts;
+DEBUG_DECL_SPACE file=kernel.cu line=273 space=shared names=['_ts'] decl=__shared__ _br::TempStorage _ts;
+DEBUG_DECL_SPACE file=kernel.cu line=273 space=shared names=['_ts'] decl=__shared__ _br::TempStorage _ts;
+DEBUG_DECL_SPACE file=kernel.cu line=273 space=shared names=['_ts'] decl=__shared__ _br::TempStorage _ts;
+DEBUG_DECL_SPACE file=kernel.cu line=273 space=shared names=['_ts'] decl=__shared__ _br::TempStorage _ts;
+DEBUG_DECL_SPACE file=kernel.cu line=273 space=shared names=['_ts'] decl=__shared__ _br::TempStorage _ts;
+DEBUG_DECL_SPACE file=kernel.cu line=273 space=shared names=['_ts'] decl=__shared__ _br::TempStorage _ts;
+DEBUG_DECL_SPACE file=kernel.cu line=309 space=shared names=['_ts'] decl=__shared__ _br::TempStorage _ts;
+DEBUG_DECL_SPACE file=kernel.cu line=309 space=shared names=['_ts'] decl=__shared__ _br::TempStorage _ts;
+DEBUG_DECL_SPACE file=kernel.cu line=309 space=shared names=['_ts'] decl=__shared__ _br::TempStorage _ts;
+DEBUG_DECL_SPACE file=kernel.cu line=309 space=shared names=['_ts'] decl=__shared__ _br::TempStorage _ts;
+DEBUG_DECL_SPACE file=kernel.cu line=309 space=shared names=['_ts'] decl=__shared__ _br::TempStorage _ts;
+DEBUG_DECL_SPACE file=kernel.cu line=309 space=shared names=['_ts'] decl=__shared__ _br::TempStorage _ts;
+DEBUG_DECL_SPACE file=kernel.cu line=309 space=shared names=['_ts'] decl=__shared__ _br::TempStorage _ts;
+DEBUG_DECL_SPACE file=kernel.cu line=309 space=shared names=['_ts'] decl=__shared__ _br::TempStorage _ts;
+DEBUG_DECL_SPACE file=kernel.cu line=309 space=shared names=['_ts'] decl=__shared__ _br::TempStorage _ts;
+DEBUG_DECL_SPACE file=kernel.cu line=345 space=shared names=['_ts'] decl=__shared__ _br::TempStorage _ts;
+DEBUG_DECL_SPACE file=kernel.cu line=345 space=shared names=['_ts'] decl=__shared__ _br::TempStorage _ts;
+DEBUG_DECL_SPACE file=kernel.cu line=345 space=shared names=['_ts'] decl=__shared__ _br::TempStorage _ts;
+DEBUG_DECL_SPACE file=kernel.cu line=345 space=shared names=['_ts'] decl=__shared__ _br::TempStorage _ts;
+DEBUG_DECL_SPACE file=kernel.cu line=399 space=shared names=['_ts'] decl=__shared__ _br::TempStorage _ts;
+DEBUG_DECL_SPACE file=kernel.cu line=399 space=shared names=['_ts'] decl=__shared__ _br::TempStorage _ts;
+DEBUG_DECL_SPACE file=kernel.cu line=399 space=shared names=['_ts'] decl=__shared__ _br::TempStorage _ts;
+DEBUG_DECL_SPACE file=kernel.cu line=399 space=shared names=['_ts'] decl=__shared__ _br::TempStorage _ts;
 cc_kernel.cu
 Metric | T1     | T2    | T3     | T4    | Total  
 -------+--------+-------+--------+-------+--------
-Count  | 7      | 0     | 5      | 0     | 12     
-Ratio  | 58.33% | 0.00% | 41.67% | 0.00% | 100.00%
+Count  | 5      | 0     | 7      | 0     | 12     
+Ratio  | 41.67% | 0.00% | 58.33% | 0.00% | 100.00%
 Details
-[L210] T1 | nps.warp.src[warpid] -> _np_closure[nps.warp.src[warpid]] via nps.warp.src[warpid] || mode=in_scope scope=compound_statement:6628:7473
-[L236] T1 | nps.fg.src[_np_i] -> _np_closure[nps.fg.src[_np_i]] via nps.fg.src[_np_i] || mode=in_scope scope=compound_statement:7828:8058
+[L45-79] T3 | thread_prefix_work_wl[num_items - 1] -> thread_src_wl.in_wl().dwl[src_index] via src_index || mode=in_scope scope=compound_statement:2716:3107
+[L79-82] T3 | thread_src_wl.in_wl().dwl[src_index] -> edge_src[edge] via edge || mode=in_scope scope=compound_statement:3015:3055
 [L259-263] T3 | edge_src[edge] -> graph.node_data[mx] via mx || mode=in_scope scope=compound_statement:8503:8693
 [L281-283] T1 | edge_src[edge] -> graph.node_data[u] via u || mode=in_scope scope=compound_statement:9169:9640
 [L283-293] T3 | graph.node_data[u] -> graph.node_data[mn] via mn || mode=in_scope scope=compound_statement:9522:9634
@@ -49,45 +196,267 @@ Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
 Details
 (none)
 
+DEBUG_DECL_SPACE file=kernel.cu line=126 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=126 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=126 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=126 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=126 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel.cu line=180 source=nps.warp.src[warpid] source_root=nps source_space=shared sink=_np_closure[nps.warp.src[warpid]] sink_root=_np_closure sink_space=global
+DEBUG_DECL_SPACE file=kernel.cu line=126 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=126 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel.cu line=180 source=nps.warp.src[warpid] source_root=nps source_space=shared sink=_np_closure[nps.warp.src[warpid]] sink_root=_np_closure sink_space=global
+DEBUG_DECL_SPACE file=kernel.cu line=126 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=126 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=126 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel.cu line=215 source=nps.fg.src[_np_i] source_root=nps source_space=shared sink=_np_closure[nps.fg.src[_np_i]] sink_root=_np_closure sink_space=global
+DEBUG_DECL_SPACE file=kernel.cu line=126 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=126 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel.cu line=215 source=nps.fg.src[_np_i] source_root=nps source_space=shared sink=_np_closure[nps.fg.src[_np_i]] sink_root=_np_closure sink_space=global
+DEBUG_DECL_SPACE file=kernel.cu line=126 space=shared names=['nps'] decl=__shared__ npsTy nps ;
 pr_kernel.cu
-Metric | T1      | T2    | T3    | T4    | Total  
--------+---------+-------+-------+-------+--------
-Count  | 2       | 0     | 0     | 0     | 2      
-Ratio  | 100.00% | 0.00% | 0.00% | 0.00% | 100.00%
+Metric | T1    | T2    | T3    | T4    | Total
+-------+-------+-------+-------+-------+------
+Count  | 0     | 0     | 0     | 0     | 0    
+Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
 Details
-[L180] T1 | nps.warp.src[warpid] -> _np_closure[nps.warp.src[warpid]] via nps.warp.src[warpid] || mode=in_scope scope=compound_statement:5632:6803
-[L215] T1 | nps.fg.src[_np_i] -> _np_closure[nps.fg.src[_np_i]] via nps.fg.src[_np_i] || mode=in_scope scope=compound_statement:7158:7727
+(none)
 
+DEBUG_DECL_SPACE file=kernel.cu line=84 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=85 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=86 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=84 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=85 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=86 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=84 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=85 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=86 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=84 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=85 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=86 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=84 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=85 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=86 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=84 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=85 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=86 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=84 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=85 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=86 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=84 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=85 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=86 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=84 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=85 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=86 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=84 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=85 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=86 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=84 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=85 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=86 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=84 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=85 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=86 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=84 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=85 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=86 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=84 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=85 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=86 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=84 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=85 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=86 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=84 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=85 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=86 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=84 space=shared names=['total_work'] decl=__shared__ unsigned int total_work;
+DEBUG_DECL_SPACE file=kernel.cu line=85 space=shared names=['block_start_src_index'] decl=__shared__ unsigned block_start_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=86 space=shared names=['block_end_src_index'] decl=__shared__ unsigned block_end_src_index;
+DEBUG_DECL_SPACE file=kernel.cu line=193 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=193 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=193 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=193 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=193 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=193 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel.cu line=238 source=nps.warp.src[warpid] source_root=nps source_space=shared sink=_np_closure[nps.warp.src[warpid]] sink_root=_np_closure sink_space=global
+DEBUG_DECL_SPACE file=kernel.cu line=193 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=193 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel.cu line=238 source=nps.warp.src[warpid] source_root=nps source_space=shared sink=_np_closure[nps.warp.src[warpid]] sink_root=_np_closure sink_space=global
+DEBUG_MEMORY_SPACE file=csr_graph.h line=92 source=nps.warp.start[warpid] source_root=nps source_space=global sink=edge_data[abs_edge] sink_root=edge_data sink_space=global
+DEBUG_DECL_SPACE file=kernel.cu line=193 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=193 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel.cu line=246 source=nps.warp.start[warpid] source_root=nps source_space=shared sink=graph.node_data[dst] sink_root=graph sink_space=global
+DEBUG_DECL_SPACE file=kernel.cu line=193 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=193 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=193 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel.cu line=279 source=nps.fg.src[_np_i] source_root=nps source_space=shared sink=_np_closure[nps.fg.src[_np_i]] sink_root=_np_closure sink_space=global
+DEBUG_DECL_SPACE file=kernel.cu line=193 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=193 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel.cu line=279 source=nps.fg.src[_np_i] source_root=nps source_space=shared sink=_np_closure[nps.fg.src[_np_i]] sink_root=_np_closure sink_space=global
+DEBUG_DECL_SPACE file=kernel.cu line=193 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=csr_graph.h line=92 source=nps.warp.start[warpid] source_root=nps source_space=global sink=edge_data[abs_edge] sink_root=edge_data sink_space=global
+DEBUG_MEMORY_SPACE file=csr_graph.h line=92 source=nps.fg.itvalue[_np_i] source_root=nps source_space=global sink=edge_data[abs_edge] sink_root=edge_data sink_space=global
+DEBUG_DECL_SPACE file=kernel.cu line=193 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=193 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel.cu line=284 source=nps.warp.start[warpid] source_root=nps source_space=shared sink=graph.node_data[dst] sink_root=graph sink_space=global
+DEBUG_DECL_SPACE file=kernel.cu line=193 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=193 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel.cu line=284 source=nps.fg.itvalue[_np_i] source_root=nps source_space=shared sink=graph.node_data[dst] sink_root=graph sink_space=global
 sssp_kernel.cu
-Metric | T1      | T2    | T3    | T4    | Total  
--------+---------+-------+-------+-------+--------
-Count  | 2       | 0     | 0     | 0     | 2      
-Ratio  | 100.00% | 0.00% | 0.00% | 0.00% | 100.00%
+Metric | T1    | T2     | T3     | T4     | Total  
+-------+-------+--------+--------+--------+--------
+Count  | 0     | 1      | 2      | 1      | 4      
+Ratio  | 0.00% | 25.00% | 50.00% | 25.00% | 100.00%
 Details
-[L238] T1 | nps.warp.src[warpid] -> _np_closure[nps.warp.src[warpid]] via nps.warp.src[warpid] || mode=in_scope scope=compound_statement:7840:9232
-[L279] T1 | nps.fg.src[_np_i] -> _np_closure[nps.fg.src[_np_i]] via nps.fg.src[_np_i] || mode=in_scope scope=compound_statement:9587:10365
+[L92-126] T3 | thread_prefix_work_wl[num_items - 1] -> thread_src_wl.in_wl().dwl[src_index] via src_index || mode=in_scope scope=compound_statement:4097:5006
+[L126-131] T2 | thread_src_wl.in_wl().dwl[src_index] -> graph.node_data[node] via node || mode=in_scope scope=compound_statement:4396:4954
+[L126-131] T3 | thread_src_wl.in_wl().dwl[src_index] -> graph.node_data[dst] via dst || mode=in_scope scope=compound_statement:4396:4954
+[L126-134] T4 | thread_src_wl.in_wl().dwl[src_index] -> graph.node_data[node] via node ; thread_src_wl.in_wl().dwl[src_index] -> graph.node_data[node] via node || mode=in_scope scope=compound_statement:4579:4946
 
+DEBUG_DECL_SPACE file=kernel-nontex.cu line=28 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel-nontex.cu line=28 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel-nontex.cu line=28 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel-nontex.cu line=123 source=nps.fg.src[_np_i] source_root=nps source_space=shared sink=_np_closure[nps.fg.src[_np_i]] sink_root=_np_closure sink_space=global
+DEBUG_DECL_SPACE file=kernel-nontex.cu line=28 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel-nontex.cu line=28 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel-nontex.cu line=123 source=nps.fg.src[_np_i] source_root=nps source_space=shared sink=_np_closure[nps.fg.src[_np_i]] sink_root=_np_closure sink_space=global
+DEBUG_DECL_SPACE file=kernel-nontex.cu line=28 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel-nontex.cu line=28 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel-nontex.cu line=28 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel-nontex.cu line=124 source=nps.fg.src[_np_i] source_root=nps source_space=shared sink=_np_closure[nps.fg.src[_np_i]] sink_root=_np_closure sink_space=global
+DEBUG_DECL_SPACE file=kernel-nontex.cu line=28 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel-nontex.cu line=28 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel-nontex.cu line=124 source=nps.fg.src[_np_i] source_root=nps source_space=shared sink=_np_closure[nps.fg.src[_np_i]] sink_root=_np_closure sink_space=global
+DEBUG_DECL_SPACE file=kernel-nontex.cu line=28 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel-nontex.cu line=28 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel-nontex.cu line=28 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel-nontex.cu line=131 source=nps.fg.itvalue[_np_i] source_root=nps source_space=shared sink=graph.edge_data[edge] sink_root=graph sink_space=global
+DEBUG_DECL_SPACE file=kernel-nontex.cu line=28 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel-nontex.cu line=28 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel-nontex.cu line=136 source=nps.fg.itvalue[_np_i] source_root=nps source_space=shared sink=graph.edge_data[edge] sink_root=graph sink_space=global
+DEBUG_DECL_SPACE file=kernel-nontex.cu line=199 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel-nontex.cu line=199 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel-nontex.cu line=199 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel-nontex.cu line=285 source=nps.fg.src[_np_i] source_root=nps source_space=shared sink=_np_closure[nps.fg.src[_np_i]] sink_root=_np_closure sink_space=global
+DEBUG_DECL_SPACE file=kernel-nontex.cu line=199 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel-nontex.cu line=199 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel-nontex.cu line=285 source=nps.fg.src[_np_i] source_root=nps source_space=shared sink=_np_closure[nps.fg.src[_np_i]] sink_root=_np_closure sink_space=global
+DEBUG_DECL_SPACE file=kernel-nontex.cu line=199 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel-nontex.cu line=155 source=nps.fg.itvalue[_np_i] source_root=nps source_space=global sink=valid_edges[u] sink_root=valid_edges sink_space=global
 triangle_kernel-nontex.cu
-Metric | T1     | T2    | T3    | T4     | Total  
--------+--------+-------+-------+--------+--------
-Count  | 1      | 0     | 0     | 1      | 2      
-Ratio  | 50.00% | 0.00% | 0.00% | 50.00% | 100.00%
+Metric | T1    | T2    | T3    | T4    | Total
+-------+-------+-------+-------+-------+------
+Count  | 0     | 0     | 0     | 0     | 0    
+Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
 Details
-[L123-124] T4 | nps.fg.src[_np_i] -> _np_closure[nps.fg.src[_np_i]] via nps.fg.src[_np_i] ; nps.fg.src[_np_i] -> _np_closure[nps.fg.src[_np_i]] via nps.fg.src[_np_i] || mode=in_scope scope=compound_statement:4102:4742
-[L285] T1 | nps.fg.src[_np_i] -> _np_closure[nps.fg.src[_np_i]] via nps.fg.src[_np_i] || mode=in_scope scope=compound_statement:8761:9224
+(none)
 
+DEBUG_DECL_SPACE file=kernel.cu line=28 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=28 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=28 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel.cu line=123 source=nps.fg.src[_np_i] source_root=nps source_space=shared sink=_np_closure[nps.fg.src[_np_i]] sink_root=_np_closure sink_space=global
+DEBUG_DECL_SPACE file=kernel.cu line=28 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=28 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel.cu line=123 source=nps.fg.src[_np_i] source_root=nps source_space=shared sink=_np_closure[nps.fg.src[_np_i]] sink_root=_np_closure sink_space=global
+DEBUG_DECL_SPACE file=kernel.cu line=28 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=28 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=28 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel.cu line=124 source=nps.fg.src[_np_i] source_root=nps source_space=shared sink=_np_closure[nps.fg.src[_np_i]] sink_root=_np_closure sink_space=global
+DEBUG_DECL_SPACE file=kernel.cu line=28 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=28 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel.cu line=124 source=nps.fg.src[_np_i] source_root=nps source_space=shared sink=_np_closure[nps.fg.src[_np_i]] sink_root=_np_closure sink_space=global
+DEBUG_DECL_SPACE file=kernel.cu line=28 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=28 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=28 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel.cu line=131 source=nps.fg.itvalue[_np_i] source_root=nps source_space=shared sink=graph.edge_data[edge] sink_root=graph sink_space=global
+DEBUG_DECL_SPACE file=kernel.cu line=28 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=28 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel.cu line=136 source=nps.fg.itvalue[_np_i] source_root=nps source_space=shared sink=graph.edge_data[edge] sink_root=graph sink_space=global
+DEBUG_DECL_SPACE file=kernel.cu line=199 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=199 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=199 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel.cu line=285 source=nps.fg.src[_np_i] source_root=nps source_space=shared sink=_np_closure[nps.fg.src[_np_i]] sink_root=_np_closure sink_space=global
+DEBUG_DECL_SPACE file=kernel.cu line=199 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_DECL_SPACE file=kernel.cu line=199 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel.cu line=285 source=nps.fg.src[_np_i] source_root=nps source_space=shared sink=_np_closure[nps.fg.src[_np_i]] sink_root=_np_closure sink_space=global
+DEBUG_DECL_SPACE file=kernel.cu line=199 space=shared names=['nps'] decl=__shared__ npsTy nps ;
+DEBUG_MEMORY_SPACE file=kernel.cu line=155 source=nps.fg.itvalue[_np_i] source_root=nps source_space=global sink=valid_edges[u] sink_root=valid_edges sink_space=global
 triangle_kernel.cu
+Metric | T1    | T2    | T3    | T4    | Total
+-------+-------+-------+-------+-------+------
+Count  | 0     | 0     | 0     | 0     | 0    
+Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
+Details
+(none)
+
+src_csr_graph.cu
+Metric | T1    | T2    | T3    | T4    | Total
+-------+-------+-------+-------+-------+------
+Count  | 0     | 0     | 0     | 0     | 0    
+Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
+Details
+(none)
+
+src_ggc_rt.cu
+Metric | T1    | T2    | T3    | T4    | Total
+-------+-------+-------+-------+-------+------
+Count  | 0     | 0     | 0     | 0     | 0    
+Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
+Details
+(none)
+
+src_instr.cu
+Metric | T1    | T2    | T3    | T4    | Total
+-------+-------+-------+-------+-------+------
+Count  | 0     | 0     | 0     | 0     | 0    
+Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
+Details
+(none)
+
+tests_la.cu
+Metric | T1    | T2    | T3    | T4    | Total
+-------+-------+-------+-------+-------+------
+Count  | 0     | 0     | 0     | 0     | 0    
+Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
+Details
+(none)
+
+tests_mincomp.cu
 Metric | T1     | T2    | T3    | T4     | Total  
 -------+--------+-------+-------+--------+--------
 Count  | 1      | 0     | 0     | 1      | 2      
 Ratio  | 50.00% | 0.00% | 0.00% | 50.00% | 100.00%
 Details
-[L123-124] T4 | nps.fg.src[_np_i] -> _np_closure[nps.fg.src[_np_i]] via nps.fg.src[_np_i] ; nps.fg.src[_np_i] -> _np_closure[nps.fg.src[_np_i]] via nps.fg.src[_np_i] || mode=in_scope scope=compound_statement:4112:4752
-[L285] T1 | nps.fg.src[_np_i] -> _np_closure[nps.fg.src[_np_i]] via nps.fg.src[_np_i] || mode=in_scope scope=compound_statement:8777:9240
+[L22-25] T1 | components[tid] -> compweights[compid] via compid || mode=in_scope scope=compound_statement:530:716
+[L22-27] T4 | components[tid] -> compweights[compid] via compid ; components[tid] -> comptids[compid] via compid || mode=in_scope scope=compound_statement:602:672
+
+skelapp_skel.cu
+Metric | T1    | T2    | T3    | T4    | Total
+-------+-------+-------+-------+-------+------
+Count  | 0     | 0     | 0     | 0     | 0    
+Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
+Details
+(none)
+
+skelapp_test_csr.cu
+Metric | T1    | T2    | T3    | T4    | Total
+-------+-------+-------+-------+-------+------
+Count  | 0     | 0     | 0     | 0     | 0    
+Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
+Details
+(none)
+
+tuning_tune_helper.cu
+Metric | T1    | T2    | T3    | T4    | Total
+-------+-------+-------+-------+-------+------
+Count  | 0     | 0     | 0     | 0     | 0    
+Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
+Details
+(none)
 
 ================================================
 Overall Summary
-Metric | T1     | T2    | T3     | T4     | Total  
--------+--------+-------+--------+--------+--------
-Count  | 13     | 0     | 5      | 2      | 20     
-Ratio  | 65.00% | 0.00% | 25.00% | 10.00% | 100.00%
+Metric | T1     | T2    | T3     | T4    | Total  
+-------+--------+-------+--------+-------+--------
+Count  | 6      | 1     | 12     | 2     | 21     
+Ratio  | 28.57% | 4.76% | 57.14% | 9.52% | 100.00%
