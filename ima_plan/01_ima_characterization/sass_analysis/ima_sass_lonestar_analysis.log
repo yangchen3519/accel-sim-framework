@@ -1,0 +1,43 @@
+==================================================
+Per-file validation summary
+--------------------------------------------------
+File: cc_kernel.cu
+  T1: matched 5 / total 7 (71.43%)
+  T2: matched 0 / total 0 (0.00%)
+  T4: matched 0 / total 0 (0.00%)
+  [File total]: matched 5 / total 7 (71.43%)
+
+File: pr_kernel.cu
+  T1: matched 0 / total 2 (0.00%)
+  T2: matched 0 / total 0 (0.00%)
+  T4: matched 0 / total 0 (0.00%)
+  [File total]: matched 0 / total 2 (0.00%)
+
+File: sssp_kernel.cu
+  T1: matched 2 / total 2 (100.00%)
+  T2: matched 0 / total 0 (0.00%)
+  T4: matched 0 / total 0 (0.00%)
+  [File total]: matched 2 / total 2 (100.00%)
+
+File: triangle_kernel-nontex.cu
+  T1: matched 0 / total 1 (0.00%)
+  T2: matched 0 / total 0 (0.00%)
+  T4: matched 1 / total 1 (100.00%)
+  [File total]: matched 1 / total 2 (50.00%)
+
+File: triangle_kernel.cu
+  T1: matched 0 / total 1 (0.00%)
+  T2: matched 0 / total 0 (0.00%)
+  T4: matched 1 / total 1 (100.00%)
+  [File total]: matched 1 / total 2 (50.00%)
+
+==================================================
+Global validation summary
+--------------------------------------------------
+Pattern  | Matched      | Total      | Match Rate
+T1       | 7            | 13         | 53.85%
+T2       | 0            | 0          | 0.00%
+T4       | 2            | 2          | 100.00%
+--------------------------------------------------
+TOTAL    | 9            | 15         | 60.00%
+==================================================

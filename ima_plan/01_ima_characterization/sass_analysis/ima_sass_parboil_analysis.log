@@ -1,0 +1,43 @@
+==================================================
+Per-file validation summary
+--------------------------------------------------
+File: cuda_base_jds_kernels.cu
+  T1: matched 1 / total 1 (100.00%)
+  T2: matched 1 / total 1 (100.00%)
+  T4: matched 0 / total 1 (0.00%)
+  [File total]: matched 2 / total 3 (66.67%)
+
+File: cuda_base_kernel.cu
+  T1: matched 0 / total 0 (0.00%)
+  T2: matched 0 / total 0 (0.00%)
+  T4: matched 1 / total 1 (100.00%)
+  [File total]: matched 1 / total 1 (100.00%)
+
+File: cuda_base_tex_jds_kernels.cu
+  T1: matched 1 / total 1 (100.00%)
+  T2: matched 0 / total 0 (0.00%)
+  T4: matched 1 / total 1 (100.00%)
+  [File total]: matched 2 / total 2 (100.00%)
+
+File: cuda_jds_kernels.cu
+  T1: matched 0 / total 1 (0.00%)
+  T2: matched 3 / total 3 (100.00%)
+  T4: matched 0 / total 3 (0.00%)
+  [File total]: matched 3 / total 7 (42.86%)
+
+File: cuda_tex_jds_kernels.cu
+  T1: matched 1 / total 1 (100.00%)
+  T2: matched 0 / total 0 (0.00%)
+  T4: matched 2 / total 3 (66.67%)
+  [File total]: matched 3 / total 4 (75.00%)
+
+==================================================
+Global validation summary
+--------------------------------------------------
+Pattern  | Matched      | Total      | Match Rate
+T1       | 3            | 4          | 75.00%
+T2       | 4            | 4          | 100.00%
+T4       | 4            | 9          | 44.44%
+--------------------------------------------------
+TOTAL    | 11           | 17         | 64.71%
+==================================================

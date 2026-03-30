@@ -1,0 +1,93 @@
+bfs_kernel.cu
+Metric | T1    | T2    | T3    | T4    | Total
+-------+-------+-------+-------+-------+------
+Count  | 0     | 0     | 0     | 0     | 0    
+Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
+Details
+(none)
+
+cc_kernel.cu
+Metric | T1     | T2    | T3     | T4    | Total  
+-------+--------+-------+--------+-------+--------
+Count  | 7      | 0     | 5      | 0     | 12     
+Ratio  | 58.33% | 0.00% | 41.67% | 0.00% | 100.00%
+Details
+[L210] T1 | nps.warp.src[warpid] -> _np_closure[nps.warp.src[warpid]] via nps.warp.src[warpid] || mode=in_scope scope=compound_statement:6628:7473
+[L236] T1 | nps.fg.src[_np_i] -> _np_closure[nps.fg.src[_np_i]] via nps.fg.src[_np_i] || mode=in_scope scope=compound_statement:7828:8058
+[L259-263] T3 | edge_src[edge] -> graph.node_data[mx] via mx || mode=in_scope scope=compound_statement:8503:8693
+[L281-283] T1 | edge_src[edge] -> graph.node_data[u] via u || mode=in_scope scope=compound_statement:9169:9640
+[L283-293] T3 | graph.node_data[u] -> graph.node_data[mn] via mn || mode=in_scope scope=compound_statement:9522:9634
+[L284-293] T3 | graph.node_data[v] -> graph.node_data[mn] via mn || mode=in_scope scope=compound_statement:9522:9634
+[L317-319] T1 | edge_src[edge] -> graph.node_data[u] via u || mode=in_scope scope=compound_statement:10134:10605
+[L319-329] T3 | graph.node_data[u] -> graph.node_data[mx] via mx || mode=in_scope scope=compound_statement:10487:10599
+[L320-329] T3 | graph.node_data[v] -> graph.node_data[mx] via mx || mode=in_scope scope=compound_statement:10487:10599
+[L351-352] T1 | graph.node_data[node] -> graph.node_data[p_u] via p_u || mode=in_scope scope=compound_statement:11044:11274
+[L408-409] T1 | graph.node_data[node] -> graph.node_data[p_u] via p_u || mode=in_scope scope=compound_statement:12532:12830
+[L441-442] T1 | graph.node_data[node] -> graph.node_data[p_u] via p_u || mode=in_scope scope=compound_statement:13453:13620
+
+mis_kernel.cu
+Metric | T1    | T2    | T3    | T4    | Total
+-------+-------+-------+-------+-------+------
+Count  | 0     | 0     | 0     | 0     | 0    
+Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
+Details
+(none)
+
+mst_kernel-nontex.cu
+Metric | T1    | T2    | T3    | T4    | Total
+-------+-------+-------+-------+-------+------
+Count  | 0     | 0     | 0     | 0     | 0    
+Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
+Details
+(none)
+
+mst_kernel.cu
+Metric | T1    | T2    | T3    | T4    | Total
+-------+-------+-------+-------+-------+------
+Count  | 0     | 0     | 0     | 0     | 0    
+Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
+Details
+(none)
+
+pr_kernel.cu
+Metric | T1      | T2    | T3    | T4    | Total  
+-------+---------+-------+-------+-------+--------
+Count  | 2       | 0     | 0     | 0     | 2      
+Ratio  | 100.00% | 0.00% | 0.00% | 0.00% | 100.00%
+Details
+[L180] T1 | nps.warp.src[warpid] -> _np_closure[nps.warp.src[warpid]] via nps.warp.src[warpid] || mode=in_scope scope=compound_statement:5632:6803
+[L215] T1 | nps.fg.src[_np_i] -> _np_closure[nps.fg.src[_np_i]] via nps.fg.src[_np_i] || mode=in_scope scope=compound_statement:7158:7727
+
+sssp_kernel.cu
+Metric | T1      | T2    | T3    | T4    | Total  
+-------+---------+-------+-------+-------+--------
+Count  | 2       | 0     | 0     | 0     | 2      
+Ratio  | 100.00% | 0.00% | 0.00% | 0.00% | 100.00%
+Details
+[L238] T1 | nps.warp.src[warpid] -> _np_closure[nps.warp.src[warpid]] via nps.warp.src[warpid] || mode=in_scope scope=compound_statement:7840:9232
+[L279] T1 | nps.fg.src[_np_i] -> _np_closure[nps.fg.src[_np_i]] via nps.fg.src[_np_i] || mode=in_scope scope=compound_statement:9587:10365
+
+triangle_kernel-nontex.cu
+Metric | T1     | T2    | T3    | T4     | Total  
+-------+--------+-------+-------+--------+--------
+Count  | 1      | 0     | 0     | 1      | 2      
+Ratio  | 50.00% | 0.00% | 0.00% | 50.00% | 100.00%
+Details
+[L123-124] T4 | nps.fg.src[_np_i] -> _np_closure[nps.fg.src[_np_i]] via nps.fg.src[_np_i] ; nps.fg.src[_np_i] -> _np_closure[nps.fg.src[_np_i]] via nps.fg.src[_np_i] || mode=in_scope scope=compound_statement:4102:4742
+[L285] T1 | nps.fg.src[_np_i] -> _np_closure[nps.fg.src[_np_i]] via nps.fg.src[_np_i] || mode=in_scope scope=compound_statement:8761:9224
+
+triangle_kernel.cu
+Metric | T1     | T2    | T3    | T4     | Total  
+-------+--------+-------+-------+--------+--------
+Count  | 1      | 0     | 0     | 1      | 2      
+Ratio  | 50.00% | 0.00% | 0.00% | 50.00% | 100.00%
+Details
+[L123-124] T4 | nps.fg.src[_np_i] -> _np_closure[nps.fg.src[_np_i]] via nps.fg.src[_np_i] ; nps.fg.src[_np_i] -> _np_closure[nps.fg.src[_np_i]] via nps.fg.src[_np_i] || mode=in_scope scope=compound_statement:4112:4752
+[L285] T1 | nps.fg.src[_np_i] -> _np_closure[nps.fg.src[_np_i]] via nps.fg.src[_np_i] || mode=in_scope scope=compound_statement:8777:9240
+
+================================================
+Overall Summary
+Metric | T1     | T2    | T3     | T4     | Total  
+-------+--------+-------+--------+--------+--------
+Count  | 13     | 0     | 5      | 2      | 20     
+Ratio  | 65.00% | 0.00% | 25.00% | 10.00% | 100.00%

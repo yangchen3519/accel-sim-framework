@@ -1,0 +1,104 @@
+kernel_bc_kernel.cu
+Metric | T1    | T2     | T3    | T4     | Total  
+-------+-------+--------+-------+--------+--------
+Count  | 0     | 3      | 0     | 2      | 5      
+Ratio  | 0.00% | 60.00% | 0.00% | 40.00% | 100.00%
+Details
+[L24-27] T2 | col[edge] -> d[w] via w || mode=in_scope scope=compound_statement:868:943
+[L24-30] T4 | col[edge] -> d[w] via w ; col[edge] -> d[w] via w || mode=in_scope scope=compound_statement:809:1059
+[L24-31] T2 | col[edge] -> rho[w] via w || mode=in_scope scope=compound_statement:981:1049
+[L55-56] T2 | col[edge] -> d[w] via w || mode=in_scope scope=compound_statement:1807:1985
+[L55-57] T4 | col[edge] -> rho[w] via w ; col[edge] -> sigma[w] via w || mode=in_scope scope=compound_statement:1874:1975
+
+kernel_color_kernel_max.cu
+Metric | T1    | T2      | T3    | T4    | Total  
+-------+-------+---------+-------+-------+--------
+Count  | 0     | 3       | 0     | 0     | 3      
+Ratio  | 0.00% | 100.00% | 0.00% | 0.00% | 100.00%
+Details
+[L21] T2 | col[edge] -> color_array[col[edge]] via col[edge] || mode=in_scope scope=compound_statement:718:964
+[L23] T2 | col[edge] -> node_value[col[edge]] via col[edge] || mode=in_scope scope=compound_statement:786:954
+[L24] T2 | col[edge] -> node_value[col[edge]] via col[edge] || mode=in_scope scope=compound_statement:868:940
+
+kernel_color_kernel_maxmin.cu
+Metric | T1    | T2     | T3    | T4     | Total  
+-------+-------+--------+-------+--------+--------
+Count  | 0     | 3      | 0     | 1      | 4      
+Ratio  | 0.00% | 75.00% | 0.00% | 25.00% | 100.00%
+Details
+[L25] T2 | col[edge] -> color_array[col[edge]] via col[edge] || mode=in_scope scope=compound_statement:834:1206
+[L27-30] T4 | col[edge] -> node_value[col[edge]] via col[edge] ; col[edge] -> node_value[col[edge]] via col[edge] || mode=in_scope scope=compound_statement:902:1196
+[L28] T2 | col[edge] -> node_value[col[edge]] via col[edge] || mode=in_scope scope=compound_statement:984:1056
+[L31] T2 | col[edge] -> node_value[col[edge]] via col[edge] || mode=in_scope scope=compound_statement:1110:1182
+
+kernel_fw_kernel.cu
+Metric | T1    | T2    | T3    | T4    | Total
+-------+-------+-------+-------+-------+------
+Count  | 0     | 0     | 0     | 0     | 0    
+Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
+Details
+(none)
+
+kernel_fw_kernel_block.cu
+Metric | T1    | T2    | T3    | T4    | Total
+-------+-------+-------+-------+-------+------
+Count  | 0     | 0     | 0     | 0     | 0    
+Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
+Details
+(none)
+
+kernel_mis_kernel.cu
+Metric | T1    | T2     | T3    | T4     | Total  
+-------+-------+--------+-------+--------+--------
+Count  | 0     | 3      | 0     | 1      | 4      
+Ratio  | 0.00% | 75.00% | 0.00% | 25.00% | 100.00%
+Details
+[L38] T4 | col[edge] -> c_array[col[edge]] via col[edge] ; col[edge] -> node_value[col[edge]] via col[edge] || mode=in_scope scope=compound_statement:1122:1279
+[L39] T2 | col[edge] -> node_value[col[edge]] via col[edge] || mode=in_scope scope=compound_statement:1203:1269
+[L65] T2 | col[edge] -> c_array[col[edge]] via col[edge] || mode=in_scope scope=compound_statement:1989:2100
+[L66] T2 | col[edge] -> cu_array[col[edge]] via col[edge] || mode=in_scope scope=compound_statement:2033:2090
+
+kernel_prk_kernel.cu
+Metric | T1    | T2      | T3    | T4    | Total  
+-------+-------+---------+-------+-------+--------
+Count  | 0     | 1       | 0     | 0     | 1      
+Ratio  | 0.00% | 100.00% | 0.00% | 0.00% | 100.00%
+Details
+[L22-23] T2 | col[edge] -> page_rank2[nid] via nid || mode=in_scope scope=compound_statement:730:873
+
+kernel_prk_kernel_spmv.cu
+Metric | T1     | T2     | T3    | T4     | Total  
+-------+--------+--------+-------+--------+--------
+Count  | 1      | 2      | 0     | 1      | 4      
+Ratio  | 25.00% | 50.00% | 0.00% | 25.00% | 100.00%
+Details
+[L13-17] T1 | row[tid] -> data[j] via j || mode=in_scope scope=compound_statement:639:690
+[L17] T2 | col[j] -> x[col[j]] via col[j] || mode=in_scope scope=compound_statement:639:690
+[L41-46] T4 | row[tid] -> col[edge] via edge ; row[tid] -> data[edge] via edge || mode=in_scope scope=compound_statement:1438:1548
+[L45-46] T2 | col[edge] -> col_cnt[nid] via nid || mode=in_scope scope=compound_statement:1438:1548
+
+kernel_sssp_kernel_csr.cu
+Metric | T1     | T2     | T3    | T4    | Total  
+-------+--------+--------+-------+-------+--------
+Count  | 2      | 2      | 0     | 0     | 4      
+Ratio  | 50.00% | 50.00% | 0.00% | 0.00% | 100.00%
+Details
+[L15-20] T1 | row[tid] -> data[i] via i || mode=in_scope scope=compound_statement:675:800
+[L15-21] T1 | row[tid] -> data[i] via i || mode=in_scope scope=compound_statement:726:790
+[L20] T2 | col[i] -> x[col[i]] via col[i] || mode=in_scope scope=compound_statement:675:800
+[L21] T2 | col[i] -> x[col[i]] via col[i] || mode=in_scope scope=compound_statement:726:790
+
+kernel_sssp_kernel_ell.cu
+Metric | T1      | T2    | T3    | T4    | Total  
+-------+---------+-------+-------+-------+--------
+Count  | 1       | 0     | 0     | 0     | 1      
+Ratio  | 100.00% | 0.00% | 0.00% | 0.00% | 100.00%
+Details
+[L20] T1 | col[mat_offset] -> x[col[mat_offset]] via col[mat_offset] || mode=in_scope scope=compound_statement:624:878
+
+================================================
+Overall Summary
+Metric | T1     | T2     | T3    | T4     | Total  
+-------+--------+--------+-------+--------+--------
+Count  | 4      | 17     | 0     | 5      | 26     
+Ratio  | 15.38% | 65.38% | 0.00% | 19.23% | 100.00%

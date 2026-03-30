@@ -1,0 +1,130 @@
+cuda_kernel.cu
+Metric | T1    | T2    | T3      | T4    | Total  
+-------+-------+-------+---------+-------+--------
+Count  | 0     | 0     | 1       | 0     | 1      
+Ratio  | 0.00% | 0.00% | 100.00% | 0.00% | 100.00%
+Details
+[L109] T3 | prefix_q[q_i] -> dst[prefix_q[q_i] + local_shift] via prefix_q[q_i] + local_shift || mode=in_scope scope=compound_statement:4278:4519
+
+cuda_main.cu
+Metric | T1    | T2    | T3    | T4    | Total
+-------+-------+-------+-------+-------+------
+Count  | 0     | 0     | 0     | 0     | 0    
+Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
+Details
+(none)
+
+cuda_base_kernel.cu
+Metric | T1    | T2    | T3    | T4      | Total  
+-------+-------+-------+-------+---------+--------
+Count  | 0     | 0     | 0     | 1       | 1      
+Ratio  | 0.00% | 0.00% | 0.00% | 100.00% | 100.00%
+Details
+[L84-86] T4 | q1[tid] -> g_color[pid] via pid ; q1[tid] -> g_cost[pid] via pid || mode=in_scope scope=compound_statement:3470:4568
+
+cuda_base_main.cu
+Metric | T1    | T2    | T3    | T4    | Total
+-------+-------+-------+-------+-------+------
+Count  | 0     | 0     | 0     | 0     | 0    
+Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
+Details
+(none)
+
+cuda_jds_kernels.cu
+Metric | T1    | T2     | T3     | T4     | Total  
+-------+-------+--------+--------+--------+--------
+Count  | 1     | 3      | 6      | 3      | 13     
+Ratio  | 7.69% | 23.08% | 46.15% | 23.08% | 100.00%
+Details
+[L16-17] T3 | jds_ptr_int[0] -> d_data[j] via j || mode=in_scope scope=compound_statement:308:1195
+[L16-18] T3 | jds_ptr_int[0] -> d_index[j] via j || mode=in_scope scope=compound_statement:308:1195
+[L16-18] T4 | jds_ptr_int[0] -> d_data[j] via j ; jds_ptr_int[0] -> d_index[j] via j || mode=in_scope scope=compound_statement:308:1195
+[L16-25] T3 | jds_ptr_int[0] -> d_index[j] via j || mode=in_scope scope=compound_statement:519:1094
+[L16-32] T3 | jds_ptr_int[0] -> d_data[j] via j || mode=in_scope scope=compound_statement:664:947
+[L16-35] T3 | jds_ptr_int[0] -> d_index[j] via j || mode=in_scope scope=compound_statement:664:947
+[L16-35] T4 | jds_ptr_int[0] -> d_data[j] via j ; jds_ptr_int[0] -> d_index[j] via j || mode=in_scope scope=compound_statement:664:947
+[L16-49] T3 | jds_ptr_int[0] -> d_data[j] via j || mode=in_scope scope=compound_statement:519:1094
+[L16-49] T4 | jds_ptr_int[0] -> d_index[j] via j ; jds_ptr_int[0] -> d_data[j] via j || mode=in_scope scope=compound_statement:519:1094
+[L18-19] T2 | d_index[j] -> x_vec[i] via i || mode=in_scope scope=compound_statement:308:1195
+[L18-37] T2 | d_index[j] -> x_vec[i] via i || mode=in_scope scope=compound_statement:664:947
+[L18-50] T2 | d_index[j] -> x_vec[i] via i || mode=in_scope scope=compound_statement:519:1094
+[L62] T1 | d_perm[ix] -> dst_vector[d_perm[ix]] via d_perm[ix] || mode=in_scope scope=compound_statement:308:1195
+
+cuda_main.cu
+Metric | T1    | T2    | T3    | T4    | Total
+-------+-------+-------+-------+-------+------
+Count  | 0     | 0     | 0     | 0     | 0    
+Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
+Details
+(none)
+
+cuda_base_jds_kernels.cu
+Metric | T1     | T2     | T3     | T4     | Total  
+-------+--------+--------+--------+--------+--------
+Count  | 1      | 1      | 2      | 1      | 5      
+Ratio  | 20.00% | 20.00% | 40.00% | 20.00% | 100.00%
+Details
+[L16-17] T3 | jds_ptr_int[k] -> d_index[j] via j || mode=in_scope scope=compound_statement:403:566
+[L16-19] T3 | jds_ptr_int[k] -> d_data[j] via j || mode=in_scope scope=compound_statement:403:566
+[L16-19] T4 | jds_ptr_int[k] -> d_index[j] via j ; jds_ptr_int[k] -> d_data[j] via j || mode=in_scope scope=compound_statement:403:566
+[L17-20] T2 | d_index[j] -> x_vec[in] via in || mode=in_scope scope=compound_statement:403:566
+[L25] T1 | d_perm[ix] -> dst_vector[d_perm[ix]] via d_perm[ix] || mode=in_scope scope=compound_statement:278:643
+
+cuda_base_main.cu
+Metric | T1    | T2    | T3    | T4    | Total
+-------+-------+-------+-------+-------+------
+Count  | 0     | 0     | 0     | 0     | 0    
+Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
+Details
+(none)
+
+cuda_base_tex_jds_kernels.cu
+Metric | T1     | T2    | T3     | T4     | Total  
+-------+--------+-------+--------+--------+--------
+Count  | 1      | 0     | 2      | 1      | 4      
+Ratio  | 25.00% | 0.00% | 50.00% | 25.00% | 100.00%
+Details
+[L16-17] T3 | jds_ptr_int[k] -> d_index[j] via j || mode=in_scope scope=compound_statement:405:585
+[L16-19] T3 | jds_ptr_int[k] -> d_data[j] via j || mode=in_scope scope=compound_statement:405:585
+[L16-19] T4 | jds_ptr_int[k] -> d_index[j] via j ; jds_ptr_int[k] -> d_data[j] via j || mode=in_scope scope=compound_statement:405:585
+[L25] T1 | d_perm[ix] -> dst_vector[d_perm[ix]] via d_perm[ix] || mode=in_scope scope=compound_statement:280:662
+
+cuda_base_tex_main.cu
+Metric | T1    | T2    | T3    | T4    | Total
+-------+-------+-------+-------+-------+------
+Count  | 0     | 0     | 0     | 0     | 0    
+Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
+Details
+(none)
+
+cuda_tex_jds_kernels.cu
+Metric | T1     | T2    | T3     | T4     | Total  
+-------+--------+-------+--------+--------+--------
+Count  | 1      | 0     | 6      | 3      | 10     
+Ratio  | 10.00% | 0.00% | 60.00% | 30.00% | 100.00%
+Details
+[L13-63] T1 | d_perm[ix] -> dst_vector[pt] via pt || mode=in_scope scope=compound_statement:323:1319
+[L16-17] T3 | jds_ptr_int[0] -> d_data[j] via j || mode=in_scope scope=compound_statement:323:1319
+[L16-18] T3 | jds_ptr_int[0] -> d_index[j] via j || mode=in_scope scope=compound_statement:323:1319
+[L16-18] T4 | jds_ptr_int[0] -> d_data[j] via j ; jds_ptr_int[0] -> d_index[j] via j || mode=in_scope scope=compound_statement:323:1319
+[L16-25] T3 | jds_ptr_int[0] -> d_index[j] via j || mode=in_scope scope=compound_statement:576:1224
+[L16-33] T3 | jds_ptr_int[0] -> d_data[j] via j || mode=in_scope scope=compound_statement:726:1039
+[L16-36] T3 | jds_ptr_int[0] -> d_index[j] via j || mode=in_scope scope=compound_statement:726:1039
+[L16-36] T4 | jds_ptr_int[0] -> d_data[j] via j ; jds_ptr_int[0] -> d_index[j] via j || mode=in_scope scope=compound_statement:726:1039
+[L16-50] T3 | jds_ptr_int[0] -> d_data[j] via j || mode=in_scope scope=compound_statement:576:1224
+[L16-50] T4 | jds_ptr_int[0] -> d_index[j] via j ; jds_ptr_int[0] -> d_data[j] via j || mode=in_scope scope=compound_statement:576:1224
+
+cuda_tex_main.cu
+Metric | T1    | T2    | T3    | T4    | Total
+-------+-------+-------+-------+-------+------
+Count  | 0     | 0     | 0     | 0     | 0    
+Ratio  | 0.00% | 0.00% | 0.00% | 0.00% | 0.00%
+Details
+(none)
+
+================================================
+Overall Summary
+Metric | T1     | T2     | T3     | T4     | Total  
+-------+--------+--------+--------+--------+--------
+Count  | 4      | 4      | 17     | 9      | 34     
+Ratio  | 11.76% | 11.76% | 50.00% | 26.47% | 100.00%
